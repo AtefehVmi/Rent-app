@@ -1,0 +1,39 @@
+"use client";
+
+import React from "react";
+
+import Logo from "public/icons/logo-white.svg";
+import SidebarList from "./SidebarList";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+const Sidebar = () => {
+  const pathname = usePathname();
+
+  return (
+    <div className="h-fit md:min-h-screen md:max-h-screen w-full max-w-44 bg-black flex flex-col">
+      <div className="flex justify-center mt-8">
+        <Logo className="my-3.25" />
+      </div>
+
+      <nav className="px-[11px]">
+        <ul className="mt-12 flex flex-col gap-1">
+          {SidebarList.map((item) => (
+            <li key={item.key}>
+              <Link
+                href={item.href}
+                className={`flex items-center gap-2 px-[18px] py-2.5 cursor-pointer rounded-lg 
+  ${pathname === item.href ? "bg-primary-200" : "hover:bg-primary-200"}`}
+              >
+                <item.src />
+                <p className="text-primary-50 text-sm">{item.text}</p>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  );
+};
+
+export default Sidebar;
