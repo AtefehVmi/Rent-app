@@ -2,6 +2,7 @@ import orderListIcon from "public/icons/order-list.svg";
 import company from "public/icons/company.svg";
 import driver from "public/icons/user.svg";
 import tickets from "public/icons/ticket.svg";
+import UserIcon from "public/icons/user-filled.svg";
 
 export default [
   {
@@ -32,6 +33,6 @@ export default [
     text: "User List",
     key: "user",
     href: "/users",
-    src: driver,
+    src: UserIcon,
   },
 ];
