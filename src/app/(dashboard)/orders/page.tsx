@@ -1,3 +1,4 @@
+import OrdersTable from "@/modules/Orders/OrdersTable";
 import Heading from "@/modules/Shared/Heading";
 
 const OrdersPage = () => {
@@ -13,6 +14,8 @@ const OrdersPage = () => {
         ]}
         title="Order’s List"
       />
+
+      <OrdersTable className={"mt-5"} />
     </div>
   );
 };
