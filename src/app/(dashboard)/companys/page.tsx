@@ -1,3 +1,4 @@
+import CompanyTable from "@/modules/Company/CompanyTable";
 import Heading from "@/modules/Shared/Heading";
 
 const Company = () => {
@@ -12,6 +13,8 @@ const Company = () => {
         ]}
         title="Company’s List"
       />
+
+      <CompanyTable className={"mt-5"} />
     </div>
   );
 };
