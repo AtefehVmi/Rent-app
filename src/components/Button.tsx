@@ -7,7 +7,7 @@ import Loader from "./Loader";
 type Url = string | UrlObject;
 
 type CustomProps = {
-  variant?: "primary";
+  variant?: "primary" | "outlined" | "secondary";
   className?: string;
   loading?: boolean;
   disabled?: boolean;
@@ -40,11 +40,15 @@ const Button = ({
   ...props
 }: PropsType) => {
   const baseStyle =
-    "flex items-center justify-center gap-2.5 cursor-pointer text-center text-sm leading-4 font-semibold disabled:cursor-default";
+    "flex items-center justify-center gap-2.5 cursor-pointer text-center text-sm leading-4 disabled:cursor-default";
 
   const variantStyle = cn(
     variant === "primary" &&
-      "bg-black text-white hover:shadow-button disabled:bg-gray-500 disabled:text-gray-900 disabled:cursor-not-allowed rounded py-2.5 px-6"
+      "bg-black text-white hover:shadow-button disabled:bg-gray-500 disabled:text-gray-900 disabled:cursor-not-allowed rounded py-2.5 px-6",
+    variant === "outlined" &&
+      "bg-white border border-black hover:shadow-button disabled:bg-gray-500 disabled:text-gray-900 disabled:cursor-not-allowed rounded disabled:border-gray-900 py-2.5 px-6",
+    variant === "secondary" &&
+      "bg-accent-100 border border-accent-100 text-white hover:shadow-button disabled:bg-gray-500 disabled:text-gray-900 disabled:cursor-not-allowed rounded disabled:border-gray-900 py-2.5 px-6"
   );
 
   const isDisabled = loading || disabled;

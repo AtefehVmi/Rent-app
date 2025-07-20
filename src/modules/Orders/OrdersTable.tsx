@@ -7,6 +7,8 @@ import { createColumnHelper } from "@tanstack/react-table";
 import { useRouter, useSearchParams } from "next/navigation";
 import EyeIcon from "public/icons/eye.svg";
 import TrashIcon from "public/icons/trash.svg";
+import TrashModal from "../Shared/TrashModal";
+import { useState } from "react";
 
 const columnHelper = createColumnHelper<any>();
 
@@ -52,6 +54,8 @@ const OrdersTable = ({
 }) => {
   const params = useSearchParams();
   const router = useRouter();
+  const [open, setOpen] = useState(false);
+
   const limit = params.get("limit") ? parseInt(params.get("limit")!) : 8;
   const offset = params.get("offset") ? parseInt(params.get("offset")!) : 0;
 
@@ -154,9 +158,15 @@ const OrdersTable = ({
               <EyeIcon className="text-gray-700 hover:text-gray-1000" />
             </button>
 
-            <button className="cursor-pointer">
+            <button onClick={() => setOpen(true)} className="cursor-pointer">
               <TrashIcon className="text-gray-700 hover:text-gray-1000" />
             </button>
+
+            <TrashModal
+              open={open}
+              onClose={() => setOpen(false)}
+              title="User"
+            />
           </div>
         );
       },
