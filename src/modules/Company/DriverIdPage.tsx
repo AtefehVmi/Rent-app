@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import Heading from "../Shared/Heading";
+import CompanyDriverTable from "./CompanyDriverTable";
 
 const DriverIdPage = () => {
   const pathname = usePathname();
@@ -19,6 +20,8 @@ const DriverIdPage = () => {
         ]}
         title={driverId}
       />
+
+      <CompanyDriverTable className={"mt-5"} />
     </div>
   );
 };
