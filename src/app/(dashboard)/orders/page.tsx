@@ -5,6 +5,7 @@ const OrdersPage = () => {
   return (
     <div>
       <Heading
+        onGoingFilter={true}
         options={[
           { label: "All", value: "all" },
           { label: "Completed", value: "completed" },

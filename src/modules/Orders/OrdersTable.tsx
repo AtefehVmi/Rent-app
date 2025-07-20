@@ -31,7 +31,7 @@ const mockData = [
   },
   {
     order_id: "ORD-1004",
-    status: "completed",
+    status: "on Way",
     timestamp: "2025-07-18 15:30",
     id_rate: "user456_driver789",
   },
@@ -78,16 +78,19 @@ const OrdersTable = ({ className }: { className?: String }) => {
 
         const successStatuses = ["Completed"];
         const dangerStatuses = ["Canceled"];
+        const infoStatuses = ["On Way"];
 
         return (
           <div
             className={cn(
-              "flex items-center w-fit gap-1",
+              "flex items-center w-fit px-2.5 py-1.5 border rounded-lg",
               successStatuses.includes(value)
-                ? "text-success"
+                ? "text-success border-success"
                 : dangerStatuses.includes(value)
-                ? "text-danger"
-                : "text-black"
+                ? "text-danger border-danger"
+                : infoStatuses.includes(value)
+                ? "text-info border-info"
+                : "text-black border-black"
             )}
           >
             <p className="text-sm">{value || "null"}</p>
@@ -134,11 +137,11 @@ const OrdersTable = ({ className }: { className?: String }) => {
               className="cursor-pointer"
               aria-label="View details"
             >
-              <EyeIcon />
+              <EyeIcon className="text-gray-700 hover:text-gray-1000" />
             </button>
 
             <button className="cursor-pointer">
-              <TrashIcon />
+              <TrashIcon className="text-gray-700 hover:text-gray-1000" />
             </button>
           </div>
         );

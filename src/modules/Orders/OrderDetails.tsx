@@ -5,11 +5,13 @@ import { useMemo, useState } from "react";
 import cn from "@/utils/cn";
 import DetailsTab from "./DetailsTab";
 import Map from "@/components/Map";
+import DriverContent from "./DriverContent";
+import ClientContent from "./ClientContent";
 
 const tabs = [
   { title: "Order Details", key: "details", content: <DetailsTab /> },
-  { title: "Driver", key: "driver" },
-  { title: "Client", key: "client" },
+  { title: "Driver", key: "driver", content: <DriverContent /> },
+  { title: "Client", key: "client", content: <ClientContent /> },
 ];
 
 const OrderDetails = () => {

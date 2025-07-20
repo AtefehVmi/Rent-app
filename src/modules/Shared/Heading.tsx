@@ -4,15 +4,17 @@ import React, { useState } from "react";
 import SearchIcon from "public/icons/search.svg";
 import Autocomplete from "@/components/Autocomplete";
 import SearchInput from "@/components/SearchInput";
+import BurgerMenuIcon from "public/icons/menu-burger.svg";
+import BurgerMenu from "./BurgerMenu";
 
 type Options = {
   label: string;
   value: string;
 };
 
-type Props = { title: string; options: Options[] };
+type Props = { title: string; options: Options[]; onGoingFilter?: boolean };
 
-const Heading: React.FC<Props> = ({ title, options }) => {
+const Heading: React.FC<Props> = ({ title, options, onGoingFilter }) => {
   const [option, setOption] = useState(options[0]);
 
   return (
@@ -35,6 +37,8 @@ const Heading: React.FC<Props> = ({ title, options }) => {
           value={option.value}
           onChange={setOption}
         />
+
+        {onGoingFilter && <BurgerMenu />}
       </div>
     </div>
   );
