@@ -18,30 +18,40 @@ const mockData = [
     status: "completed",
     timestamp: "2025-07-18 12:45",
     id_rate: "user123_driver456",
+    origin: "123 Main St, City A",
+    destination: "456 Elm St, City B",
   },
   {
     order_id: "ORD-1002",
     status: "pending",
     timestamp: "2025-07-18 13:10",
     id_rate: "user234_driver567",
+    origin: "789 Oak Ave, City C",
+    destination: "321 Pine Rd, City D",
   },
   {
     order_id: "ORD-1003",
     status: "canceled",
     timestamp: "2025-07-18 14:05",
     id_rate: "user345_driver678",
+    origin: "555 Cedar Blvd, City E",
+    destination: "777 Birch Ln, City F",
   },
   {
     order_id: "ORD-1004",
-    status: "on Way",
+    status: "on way",
     timestamp: "2025-07-18 15:30",
     id_rate: "user456_driver789",
+    origin: "888 Spruce St, City G",
+    destination: "999 Maple Dr, City H",
   },
   {
     order_id: null,
     status: "completed",
     timestamp: "2025-07-18 16:00",
     id_rate: "user567_driver890",
+    origin: "222 Palm Ct, City I",
+    destination: "333 Redwood Ave, City J",
   },
 ];
 
@@ -84,42 +94,38 @@ const OrdersTable = ({
         </div>
       ),
     }),
-    columnHelper.accessor("status", {
+    columnHelper.accessor("origin", {
       header: () => (
         <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
-          Status Badge
+          Origin Address
         </p>
       ),
-      cell: (info) => {
-        const value =
-          info.getValue().charAt(0).toUpperCase() + info.getValue().slice(1);
-
-        const successStatuses = ["Completed"];
-        const dangerStatuses = ["Canceled"];
-        const infoStatuses = ["On Way"];
-
-        return (
-          <div
-            className={cn(
-              "flex items-center w-fit px-2.5 py-1.5 border rounded-lg",
-              successStatuses.includes(value)
-                ? "text-success border-success"
-                : dangerStatuses.includes(value)
-                ? "text-danger border-danger"
-                : infoStatuses.includes(value)
-                ? "text-info border-info"
-                : "text-black border-black"
-            )}
-          >
-            <p className="text-sm">{value || "null"}</p>
-          </div>
-        );
-      },
+      cell: (info) => (
+        <div className="whitespace-nowrap">
+          <p className="text-sm text-black">
+            {info.getValue() === null ? "-" : info.getValue()}
+          </p>
+        </div>
+      ),
+    }),
+    columnHelper.accessor("destination", {
+      header: () => (
+        <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
+          Destination Address
+        </p>
+      ),
+      cell: (info) => (
+        <div className="whitespace-nowrap">
+          <p className="text-sm text-black">
+            {info.getValue() === null ? "-" : info.getValue()}
+          </p>
+        </div>
+      ),
     }),
     columnHelper.accessor("timestamp", {
       header: () => (
         <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
-          Timestamps(pickup, completion)
+          Order Start
         </p>
       ),
       cell: (info) => (
@@ -131,7 +137,7 @@ const OrdersTable = ({
     columnHelper.accessor("id_rate", {
       header: () => (
         <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
-          User and Driver ID(vehicle and rate)
+          User and Driver ID
         </p>
       ),
       cell: (info) => (
@@ -142,6 +148,44 @@ const OrdersTable = ({
         </div>
       ),
     }),
+    ...(filterByStatus?.toLowerCase() !== "on way"
+      ? [
+          columnHelper.accessor("status", {
+            header: () => (
+              <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
+                Status Badge
+              </p>
+            ),
+            cell: (info) => {
+              const value = info.getValue();
+              const normalizedValue = value.toLowerCase();
+
+              const successStatuses = ["completed"];
+              const dangerStatuses = ["canceled"];
+              const infoStatuses = ["on way"];
+
+              return (
+                <div
+                  className={cn(
+                    "flex items-center w-fit px-2.5 py-1.5 border rounded-lg",
+                    successStatuses.includes(normalizedValue)
+                      ? "text-success border-success"
+                      : dangerStatuses.includes(normalizedValue)
+                      ? "text-danger border-danger"
+                      : infoStatuses.includes(normalizedValue)
+                      ? "text-info border-info"
+                      : "text-black border-black"
+                  )}
+                >
+                  <p className="text-sm">
+                    {value.charAt(0).toUpperCase() + value.slice(1)}
+                  </p>
+                </div>
+              );
+            },
+          }),
+        ]
+      : []),
     columnHelper.display({
       id: "actions",
       header: () => null,
