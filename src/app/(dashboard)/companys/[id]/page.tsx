@@ -1,4 +1,6 @@
+import CompanyTabgroup from "@/modules/Company/CompanyTabgroup";
+
 const CompanyDetails = () => {
-  return <div></div>;
+  return <CompanyTabgroup />;
 };
 export default CompanyDetails;
