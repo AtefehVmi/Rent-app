@@ -18,6 +18,10 @@ const Navbar = () => {
   const pathname = usePathname();
 
   const pageTitle = useMemo(() => {
+    if (pathname.startsWith("/orders/") && pathname !== "/orders") {
+      return "Order’s List > Order Details";
+    }
+
     return pageTitles[pathname] || "Order’s List";
   }, [pathname]);
 

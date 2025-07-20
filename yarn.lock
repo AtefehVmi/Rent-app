@@ -1481,6 +1481,24 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@googlemaps/js-api-loader@npm:^1.16.6":
+  version: 1.16.10
+  resolution: "@googlemaps/js-api-loader@npm:1.16.10"
+  checksum: 10c0/0b8eb8de6aeb7473df3ca044638356486a711910518ee4439b8c703e8b6db4b273b464b08fa5a9255cc9e96df45fc74c4b4de94de427c92d3f5f59ab60b211cb
+  languageName: node
+  linkType: hard
+
+"@googlemaps/react-wrapper@npm:^1.2.0":
+  version: 1.2.0
+  resolution: "@googlemaps/react-wrapper@npm:1.2.0"
+  dependencies:
+    "@googlemaps/js-api-loader": "npm:^1.16.6"
+  peerDependencies:
+    react: ">=16.8.0"
+  checksum: 10c0/538550a1c3ad540f137f03776aea712002f0a48af027f53db199a8cdf8e44cefceb063acd076a77e2193006812780a74f9151ff1f24f2c0232ddf3b327a97442
+  languageName: node
+  linkType: hard
+
 "@headlessui/react@npm:^2.2.4":
   version: 2.2.4
   resolution: "@headlessui/react@npm:2.2.4"
@@ -2459,6 +2477,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@types/google.maps@npm:^3.58.1":
+  version: 3.58.1
+  resolution: "@types/google.maps@npm:3.58.1"
+  checksum: 10c0/0247c61d2aeb216d04ab9392602ef41d58328c6336ed4e9a4e9e69834002e82c116a34def2bf4ceb31c4292f14899815058da4bb8d803147295c6b47c1162621
+  languageName: node
+  linkType: hard
+
 "@types/node@npm:^20":
   version: 20.19.9
   resolution: "@types/node@npm:20.19.9"
@@ -2922,6 +2947,13 @@ __metadata:
   version: 2.0.3
   resolution: "esutils@npm:2.0.3"
   checksum: 10c0/9a2fe69a41bfdade834ba7c42de4723c97ec776e40656919c62cbd13607c45e127a003f05f724a1ea55e5029a4cf2de444b13009f2af71271e42d93a637137c7
+  languageName: node
+  linkType: hard
+
+"fast-equals@npm:^5.2.2":
+  version: 5.2.2
+  resolution: "fast-equals@npm:5.2.2"
+  checksum: 10c0/2bfeac6317a8959a00e2134749323557e5df6dea3af24e4457297733eace8ce4313fcbca2cf4532f3a6792607461e80442cd8d3af148d5c2e4e98ad996d6e5b5
   languageName: node
   linkType: hard
 
@@ -3930,15 +3962,18 @@ __metadata:
   dependencies:
     "@emotion/react": "npm:^11.14.0"
     "@emotion/styled": "npm:^11.14.1"
+    "@googlemaps/react-wrapper": "npm:^1.2.0"
     "@headlessui/react": "npm:^2.2.4"
     "@mui/material": "npm:^7.2.0"
     "@svgr/webpack": "npm:^8.1.0"
     "@tailwindcss/postcss": "npm:^4"
     "@tanstack/react-table": "npm:^8.21.3"
+    "@types/google.maps": "npm:^3.58.1"
     "@types/node": "npm:^20"
     "@types/react": "npm:^19"
     "@types/react-dom": "npm:^19"
     clsx: "npm:^2.1.1"
+    fast-equals: "npm:^5.2.2"
     mui-tel-input: "npm:^9.0.1"
     next: "npm:15.4.2"
     react: "npm:19.1.0"

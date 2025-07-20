@@ -14,6 +14,7 @@ type CustomProps = {
   label?: string;
   description?: string | React.ReactNode;
   allocateSpaceForDescription?: boolean;
+  inputColor?: boolean;
 };
 
 export type InputTextProps = CustomProps &
@@ -33,6 +34,7 @@ const InputText = (props: InputTextProps) => {
     allocateSpaceForDescription = false,
     onFocus,
     onBlur,
+    inputColor,
     ...rest
   } = props;
 
@@ -68,9 +70,10 @@ const InputText = (props: InputTextProps) => {
       description ? "visible" : "invisible"
     ),
     inputWrapper: cn(
-      "relative flex justify-center items-center py-6 rounded-lg border",
+      "relative flex justify-center items-center py-6 rounded-lg",
       // focus && "border-white"
-      error ? "border-error-main" : focus ? "" : "border-gray-400"
+      error ? "border-error-main" : focus ? "" : "border-gray-400",
+      inputColor ? "bg-gray-200 border-0" : "bg-transparent border"
     ),
     input: cn(
       "px-3 w-full h-full absolute text-sm rounded-lg",
