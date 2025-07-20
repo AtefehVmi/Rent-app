@@ -3,31 +3,56 @@
 import Image from "next/image";
 import UserImage from "public/img/user-image.png";
 import DotsMenuIcon from "public/icons/menu-dots.svg";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { useMemo } from "react";
 
-const pageTitles: Record<string, string> = {
-  "/orders": "Order’s List",
-  "/companys": "Company’s List",
-  "/drivers": "Driver’s List",
-  "/tickets": "Tickets",
-  "/users": "User's List",
+const baseTitles: Record<string, string> = {
+  orders: "Order’s List",
+  companys: "Company’s List",
+  drivers: "Driver’s List",
+  tickets: "Tickets",
+  users: "User's List",
 };
 
 const Navbar = () => {
   const pathname = usePathname();
+  const searchParams = useSearchParams();
 
   const pageTitle = useMemo(() => {
-    if (pathname.startsWith("/orders/") && pathname !== "/orders") {
-      return "Order’s List > Order Details";
+    const segments = pathname.split("/").filter(Boolean);
+    if (segments.length === 0) return "Order’s List";
+
+    const root = segments[0];
+    const parts = [];
+
+    if (baseTitles[root]) {
+      parts.push(baseTitles[root]);
+    } else {
+      parts.push(root.charAt(0).toUpperCase() + root.slice(1));
     }
 
-    if (pathname.startsWith("/companys/") && pathname !== "/companys") {
-      return "Company’s List > Company Details";
+    if (root === "companys") {
+      if (segments.length > 1) {
+        parts.push("Company Details");
+      }
+
+      if (
+        segments.length === 2 &&
+        searchParams.get("tab") === "active_drivers"
+      ) {
+        parts.push("Active Drivers");
+      }
+
+      if (segments.length === 3) {
+        parts.push("Active Drivers");
+        parts.push("Driver’s Order");
+      }
+    } else if (root === "orders" && segments.length > 1) {
+      parts.push("Order Details");
     }
 
-    return pageTitles[pathname] || "Order’s List";
-  }, [pathname]);
+    return parts.join(" > ");
+  }, [pathname, searchParams]);
 
   return (
     <div className="h-18 w-full flex items-center justify-between border-b border-gray-400">
@@ -48,4 +73,5 @@ const Navbar = () => {
     </div>
   );
 };
+
 export default Navbar;

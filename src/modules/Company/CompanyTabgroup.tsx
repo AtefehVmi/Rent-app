@@ -4,6 +4,7 @@ import cn from "@/utils/cn";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useMemo } from "react";
 import CompanyDetailsContent from "./CompanyDetialsContent";
+import ActiveDriversContent from "./ActiveDriversContent";
 
 const tabs = [
   {
@@ -14,7 +15,7 @@ const tabs = [
   {
     title: "Active Drivers",
     key: "active_drivers",
-    content: <></>,
+    content: <ActiveDriversContent />,
   },
 ];
 
