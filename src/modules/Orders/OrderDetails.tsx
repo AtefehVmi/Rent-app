@@ -45,7 +45,7 @@ const OrderDetails = () => {
               key={tab.key}
               onClick={() => handleTabClick(tab.key)}
               className={cn(
-                "p-2.5 text-sm border-b-2 cursor-pointer",
+                "p-2.5 text-sm border-b cursor-pointer",
                 activeTab === tab.key
                   ? "border-accent-100 font-semibold text-gray-1100"
                   : "border-transparent hover:text-black/80 text-gray-1000"

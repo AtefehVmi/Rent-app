@@ -22,6 +22,10 @@ const Navbar = () => {
       return "Order’s List > Order Details";
     }
 
+    if (pathname.startsWith("/companys/") && pathname !== "/companys") {
+      return "Company’s List > Company Details";
+    }
+
     return pageTitles[pathname] || "Order’s List";
   }, [pathname]);
 

@@ -212,12 +212,12 @@ const CompanyTable = ({ className }: { className?: String }) => {
       id: "actions",
       header: () => null,
       cell: ({ row }) => {
-        const orderId = row.original.order_id;
+        const companyId = row.original.company;
 
         return (
           <div className="flex items-center gap-3">
             <button
-              onClick={() => router.push(`/orders/${orderId}`)}
+              onClick={() => router.push(`/companys/${companyId}`)}
               className="cursor-pointer"
               aria-label="View details"
             >

@@ -43,13 +43,27 @@ const mockData = [
   },
 ];
 
-const OrdersTable = ({ className }: { className?: String }) => {
+const OrdersTable = ({
+  className,
+  filterByStatus,
+}: {
+  className?: String;
+  filterByStatus?: string;
+}) => {
   const params = useSearchParams();
   const router = useRouter();
   const limit = params.get("limit") ? parseInt(params.get("limit")!) : 8;
   const offset = params.get("offset") ? parseInt(params.get("offset")!) : 0;
 
-  const paginatedData = mockData.slice(offset, offset + limit);
+  let filteredData = mockData;
+
+  if (filterByStatus) {
+    filteredData = mockData.filter(
+      (item) => item.status.toLowerCase() === filterByStatus.toLowerCase()
+    );
+  }
+
+  const paginatedData = filteredData.slice(offset, offset + limit);
 
   const columns = [
     columnHelper.accessor("order_id", {

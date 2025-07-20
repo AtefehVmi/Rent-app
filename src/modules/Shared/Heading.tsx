@@ -12,9 +12,9 @@ type Options = {
   value: string;
 };
 
-type Props = { title: string; options: Options[]; onGoingFilter?: boolean };
+type Props = { title: string; options: Options[] };
 
-const Heading: React.FC<Props> = ({ title, options, onGoingFilter }) => {
+const Heading: React.FC<Props> = ({ title, options }) => {
   const [option, setOption] = useState(options[0]);
 
   return (
@@ -37,8 +37,6 @@ const Heading: React.FC<Props> = ({ title, options, onGoingFilter }) => {
           value={option.value}
           onChange={setOption}
         />
-
-        {onGoingFilter && <BurgerMenu />}
       </div>
     </div>
   );
