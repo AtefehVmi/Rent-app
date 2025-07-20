@@ -8,8 +8,9 @@ import {
   ColumnDef,
 } from "@tanstack/react-table";
 // import NoDataImage from "public/images/no-data.png";
-import Image from "next/image";
 import cn from "@/utils/cn";
+import NodataImage from "public/img/no-records.png";
+import Image from "next/image";
 
 interface TableProps<T extends object> {
   data: T[];
@@ -88,11 +89,14 @@ const Table = <T extends object>({
               <td colSpan={table.getAllColumns().length}>
                 <div
                   className={cn(
-                    "flex items-center justify-center text-black",
+                    "flex flex-col items-center justify-center text-black my-auto",
                     noDataClassName
                   )}
                 >
-                  no data to show
+                  <Image quality={100} src={NodataImage} alt="" />
+                  <p className="mt-3 text-gray-1000 text-base">
+                    No records found
+                  </p>
                 </div>
               </td>
             </tr>

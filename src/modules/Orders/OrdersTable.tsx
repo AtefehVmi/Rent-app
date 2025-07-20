@@ -1,8 +1,10 @@
 "use client";
 
+import Pagination from "@/components/Pagination";
 import Table from "@/components/Table";
 import cn from "@/utils/cn";
 import { createColumnHelper } from "@tanstack/react-table";
+import { useSearchParams } from "next/navigation";
 import EyeIcon from "public/icons/eye.svg";
 import TrashIcon from "public/icons/trash.svg";
 
@@ -133,9 +135,26 @@ const mockData = [
 ];
 
 const OrdersTable = ({ className }: { className?: String }) => {
+  const params = useSearchParams();
+  const limit = params.get("limit") ? parseInt(params.get("limit")!) : 8;
+  const offset = params.get("offset") ? parseInt(params.get("offset")!) : 0;
+
+  const paginatedData = mockData.slice(offset, offset + limit);
+
   return (
     <div className={cn(className)}>
-      <Table className="mt-5" data={mockData} columns={columns} />
+      <Table
+        noDataClassName="h-[486px]"
+        className="mt-5"
+        data={paginatedData}
+        columns={columns}
+      />
+      <Pagination
+        totalCount={mockData.length}
+        limit={limit}
+        offset={offset}
+        isDataAvailable={mockData?.length >= limit}
+      />
     </div>
   );
 };
