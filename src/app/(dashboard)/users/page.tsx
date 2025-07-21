@@ -1,4 +1,5 @@
 import Heading from "@/modules/Shared/Heading";
+import UsersTable from "@/modules/User/UserTable";
 
 const UsersPage = () => {
   return (
@@ -13,6 +14,8 @@ const UsersPage = () => {
         ]}
         title="User’s List"
       />
+
+      <UsersTable className={"mt-5"} />
     </div>
   );
 };
