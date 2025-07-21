@@ -5,13 +5,14 @@ import Table from "@/components/Table";
 import cn from "@/utils/cn";
 import { createColumnHelper } from "@tanstack/react-table";
 import { useRouter, useSearchParams } from "next/navigation";
-import { JSX } from "react";
+import { JSX, useState } from "react";
 import EyeIcon from "public/icons/eye.svg";
 import TrashIcon from "public/icons/trash.svg";
 import GoldMemberIcon from "public/icons/diamonds.svg";
 import BusinessMemberIcon from "public/icons/badge.svg";
 import BasicMemberIcon from "public/icons/layers.svg";
 import NoDataImage from "public/img/no-driver.png";
+import TrashModal from "../Shared/TrashModal";
 
 const columnHelper = createColumnHelper<any>();
 
@@ -91,6 +92,10 @@ const DriverTable = ({
 }) => {
   const params = useSearchParams();
   const router = useRouter();
+  const [open, setOpen] = useState(false);
+  const [selectedCompanyId, setSelectedCompanyId] = useState<string | null>(
+    null
+  );
 
   const limit = params.get("limit") ? parseInt(params.get("limit")!) : 8;
   const offset = params.get("offset") ? parseInt(params.get("offset")!) : 0;
@@ -104,6 +109,16 @@ const DriverTable = ({
   }
 
   const paginatedData = filteredData.slice(offset, offset + limit);
+
+  const handleDeleteClick = (orderId: string | null) => {
+    setSelectedCompanyId(orderId);
+    setOpen(true);
+  };
+
+  const closeModal = () => {
+    setOpen(false);
+    setSelectedCompanyId(null);
+  };
 
   const columns = [
     columnHelper.accessor("driver_id", {
@@ -229,9 +244,18 @@ const DriverTable = ({
               <EyeIcon className="text-gray-700 hover:text-gray-1000" />
             </button>
 
-            <button className="cursor-pointer">
+            <button
+              onClick={() => handleDeleteClick(driverId)}
+              className="cursor-pointer"
+            >
               <TrashIcon className="text-gray-700 hover:text-gray-1000" />
             </button>
+
+            <TrashModal
+              open={open && selectedCompanyId == driverId}
+              onClose={closeModal}
+              title="Driver"
+            />
           </div>
         );
       },

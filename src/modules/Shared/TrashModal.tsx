@@ -34,8 +34,11 @@ const TrashModal: React.FC<Props> = ({ className, open, onClose, title }) => {
         )}
       >
         <div className="flex items-center justify-end px-4 py-3">
-          <div className="rounded-full shadow-modal-button">
-            <CrossIcon className="cursor-pointer m-2.75" onClick={onClose} />
+          <div
+            onClick={onClose}
+            className="rounded-full shadow-modal-button cursor-pointer"
+          >
+            <CrossIcon className="m-2.75" />
           </div>
         </div>
 
