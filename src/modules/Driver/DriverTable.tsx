@@ -11,6 +11,7 @@ import TrashIcon from "public/icons/trash.svg";
 import GoldMemberIcon from "public/icons/diamonds.svg";
 import BusinessMemberIcon from "public/icons/badge.svg";
 import BasicMemberIcon from "public/icons/layers.svg";
+import NoDataImage from "public/img/no-driver.png";
 
 const columnHelper = createColumnHelper<any>();
 
@@ -240,6 +241,7 @@ const DriverTable = ({
   return (
     <div className={cn(className)}>
       <Table
+        noData={NoDataImage}
         noDataClassName="h-[486px]"
         className="mt-5"
         data={paginatedData}

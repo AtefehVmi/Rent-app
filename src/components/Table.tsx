@@ -10,7 +10,7 @@ import {
 // import NoDataImage from "public/images/no-data.png";
 import cn from "@/utils/cn";
 import NodataImage from "public/img/no-records.png";
-import Image from "next/image";
+import Image, { StaticImageData } from "next/image";
 
 interface TableProps<T extends object> {
   data: T[];
@@ -20,6 +20,7 @@ interface TableProps<T extends object> {
   className?: string;
   noDataClassName?: string;
   tableHeight?: string;
+  noData?: StaticImageData;
 }
 
 const Table = <T extends object>({
@@ -29,6 +30,7 @@ const Table = <T extends object>({
   className,
   noDataClassName,
   tableHeight,
+  noData,
 }: TableProps<T>) => {
   const table = useReactTable({
     data,
@@ -93,7 +95,11 @@ const Table = <T extends object>({
                     noDataClassName
                   )}
                 >
-                  <Image quality={100} src={NodataImage} alt="" />
+                  <Image
+                    quality={100}
+                    src={noData ? noData : NodataImage}
+                    alt=""
+                  />
                   <p className="mt-3 text-gray-1000 text-base">
                     No records found
                   </p>

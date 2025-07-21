@@ -4,7 +4,8 @@ import Pagination from "@/components/Pagination";
 import Table from "@/components/Table";
 import cn from "@/utils/cn";
 import { createColumnHelper } from "@tanstack/react-table";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
+import NoDataImage from "public/img/no-driver.png";
 
 const columnHelper = createColumnHelper<any>();
 
@@ -83,7 +84,6 @@ const DriverOrdersTable = ({
   filterByStatus?: string;
 }) => {
   const params = useSearchParams();
-  const router = useRouter();
 
   const limit = params.get("limit") ? parseInt(params.get("limit")!) : 8;
   const offset = params.get("offset") ? parseInt(params.get("offset")!) : 0;
@@ -208,6 +208,7 @@ const DriverOrdersTable = ({
   return (
     <div className={cn(className)}>
       <Table
+        noData={NoDataImage}
         noDataClassName="h-[486px]"
         className="mt-5"
         data={paginatedData}
