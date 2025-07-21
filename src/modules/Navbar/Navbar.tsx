@@ -6,49 +6,52 @@ import DotsMenuIcon from "public/icons/menu-dots.svg";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useMemo } from "react";
 
-const baseTitles: Record<string, string> = {
-  orders: "Order’s List",
-  companys: "Company’s List",
-  drivers: "Driver’s List",
-  tickets: "Tickets",
-  users: "User's List",
-};
-
 const Navbar = () => {
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
   const pageTitle = useMemo(() => {
     const segments = pathname.split("/").filter(Boolean);
-    if (segments.length === 0) return "Order’s List";
+    const parts: string[] = [];
 
-    const root = segments[0];
-    const parts = [];
+    const baseTitles: Record<string, string> = {
+      dashboard: "Dashboard",
+      users: "User’s List",
+      drivers: "Driver’s List",
+      companys: "Company’s List",
+      orders: "Order’s List",
+    };
 
-    if (baseTitles[root]) {
-      parts.push(baseTitles[root]);
-    } else {
-      parts.push(root.charAt(0).toUpperCase() + root.slice(1));
-    }
+    if (segments.length > 0) {
+      const root = segments[0];
+      const baseTitle =
+        baseTitles[root] ||
+        `${root.charAt(0).toUpperCase()}${root.slice(1)}’s List`;
+      parts.push(baseTitle);
 
-    if (root === "companys") {
-      if (segments.length > 1) {
-        parts.push("Company Details");
+      for (let i = 1; i < segments.length; i++) {
+        const detailsLabel =
+          root === "users"
+            ? "User Details"
+            : root === "drivers"
+            ? "Driver Details"
+            : root === "orders"
+            ? "Order Details"
+            : root === "companys"
+            ? "Company Details"
+            : "Details";
+        if (!parts.includes(detailsLabel)) {
+          parts.push(detailsLabel);
+        }
       }
 
-      if (
-        segments.length === 2 &&
-        searchParams.get("tab") === "active_drivers"
-      ) {
+      const tab = searchParams.get("tab");
+      if (tab === "orders" && root === "drivers") {
+        parts.push("Order’s List");
+      }
+      if (tab === "active_drivers" && root === "companys") {
         parts.push("Active Drivers");
       }
-
-      if (segments.length === 3) {
-        parts.push("Active Drivers");
-        parts.push("Driver’s Order");
-      }
-    } else if (root === "orders" && segments.length > 1) {
-      parts.push("Order Details");
     }
 
     return parts.join(" > ");
@@ -65,7 +68,6 @@ const Navbar = () => {
             <p className="text-xs text-gray-1000">Admin</p>
           </div>
         </div>
-
         <button className="cursor-pointer">
           <DotsMenuIcon />
         </button>
