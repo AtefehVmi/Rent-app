@@ -4,8 +4,10 @@ import cn from "@/utils/cn";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useMemo } from "react";
 import ProfileDetails from "./ProfileDetails";
+import Heading from "../Shared/Heading";
+import UserOrdersTable from "./UserOrdersTable";
 
-const tabs = [
+const tabs = (title: string) => [
   {
     title: "Profile",
     key: "profile",
@@ -14,7 +16,21 @@ const tabs = [
   {
     title: "Orders",
     key: "orders",
-    content: <></>,
+    content: (
+      <>
+        <Heading
+          title={title}
+          options={[
+            { label: "All", value: "all" },
+            { label: "In Progress", value: "in_progress" },
+            { label: "Completed", value: "completed" },
+            { label: "Canceled", value: "canceled" },
+            { label: "Scheduled", value: "scheduled" },
+          ]}
+        />
+        <UserOrdersTable className="mt-5" />
+      </>
+    ),
   },
   {
     title: "Transactions",
@@ -28,7 +44,10 @@ const UserDetailTabgroup = () => {
   const router = useRouter();
   const pathname = usePathname();
 
-  const activeTab = searchParams.get("tab") || tabs[0].key;
+  const segments = pathname.split("/").filter(Boolean);
+  const userId = segments[segments.length - 1].split("?")[0]; // gets 'USR001'
+
+  const activeTab = searchParams.get("tab") || "profile";
 
   const handleTabClick = (tabKey: string) => {
     const newParams = new URLSearchParams(searchParams.toString());
@@ -37,13 +56,13 @@ const UserDetailTabgroup = () => {
   };
 
   const activeTabContent = useMemo(() => {
-    return tabs.find((tab) => tab.key === activeTab)?.content ?? null;
-  }, [activeTab]);
+    return tabs(userId).find((tab) => tab.key === activeTab)?.content ?? null;
+  }, [activeTab, userId]);
 
   return (
     <div>
       <div className="flex items-center gap-7 border-b border-gray-300 w-full">
-        {tabs.map((tab) => (
+        {tabs(userId).map((tab) => (
           <button
             onClick={() => handleTabClick(tab.key)}
             key={tab.key}
@@ -63,4 +82,5 @@ const UserDetailTabgroup = () => {
     </div>
   );
 };
+
 export default UserDetailTabgroup;
