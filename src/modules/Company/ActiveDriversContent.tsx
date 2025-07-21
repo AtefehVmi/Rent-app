@@ -11,7 +11,8 @@ import Pagination from "@/components/Pagination";
 import GoldMemberIcon from "public/icons/diamonds.svg";
 import BusinessMemberIcon from "public/icons/badge.svg";
 import BasicMemberIcon from "public/icons/layers.svg";
-import { JSX } from "react";
+import { JSX, useState } from "react";
+import TrashModal from "../Shared/TrashModal";
 
 const columnHelper = createColumnHelper<any>();
 
@@ -101,10 +102,25 @@ const mockData = [
 const ActiveDriversContent = () => {
   const params = useSearchParams();
   const router = useRouter();
+  const [open, setOpen] = useState(false);
+  const [selectedCompanyId, setSelectedCompanyId] = useState<string | null>(
+    null
+  );
+
   const limit = params.get("limit") ? parseInt(params.get("limit")!) : 8;
   const offset = params.get("offset") ? parseInt(params.get("offset")!) : 0;
 
   const paginatedData = mockData.slice(offset, offset + limit);
+
+  const handleDeleteClick = (orderId: string | null) => {
+    setSelectedCompanyId(orderId);
+    setOpen(true);
+  };
+
+  const closeModal = () => {
+    setOpen(false);
+    setSelectedCompanyId(null);
+  };
 
   const columns = [
     columnHelper.accessor("driver_id", {
@@ -229,7 +245,6 @@ const ActiveDriversContent = () => {
         const driverId = row.original.driver_id;
         const companyName = row.original.company_name;
 
-        // URL encode the company name
         const encodedCompanyName = encodeURIComponent(companyName);
 
         return (
@@ -244,9 +259,18 @@ const ActiveDriversContent = () => {
               <EyeIcon className="text-gray-700 hover:text-gray-1000" />
             </button>
 
-            <button className="cursor-pointer">
+            <button
+              onClick={() => handleDeleteClick(companyName)}
+              className="cursor-pointer"
+            >
               <TrashIcon className="text-gray-700 hover:text-gray-1000" />
             </button>
+
+            <TrashModal
+              open={open && selectedCompanyId == companyName}
+              onClose={closeModal}
+              title="Company"
+            />
           </div>
         );
       },
