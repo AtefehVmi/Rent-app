@@ -4,18 +4,16 @@ import React, { useState } from "react";
 import SearchIcon from "public/icons/search.svg";
 import Autocomplete from "@/components/Autocomplete";
 import SearchInput from "@/components/SearchInput";
-import BurgerMenuIcon from "public/icons/menu-burger.svg";
-import BurgerMenu from "./BurgerMenu";
 
 type Options = {
   label: string;
   value: string;
 };
 
-type Props = { title: string; options: Options[] };
+type Props = { title: string; options?: Options[] };
 
 const Heading: React.FC<Props> = ({ title, options }) => {
-  const [option, setOption] = useState(options[0]);
+  const [option, setOption] = useState(options?.[0]);
 
   return (
     <div className="flex items-center justify-between w-full">
@@ -31,12 +29,14 @@ const Heading: React.FC<Props> = ({ title, options }) => {
             </div>
           }
         />
-        <Autocomplete
-          className="w-[110px]"
-          options={options}
-          value={option.value}
-          onChange={setOption}
-        />
+        {options?.length && option && (
+          <Autocomplete
+            className="w-[110px]"
+            options={options}
+            value={option.value}
+            onChange={setOption}
+          />
+        )}
       </div>
     </div>
   );
