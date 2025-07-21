@@ -65,6 +65,7 @@ const OrdersTable = ({
   const params = useSearchParams();
   const router = useRouter();
   const [open, setOpen] = useState(false);
+  const [selectedOrderId, setSelectedOrderId] = useState<string | null>(null);
 
   const limit = params.get("limit") ? parseInt(params.get("limit")!) : 8;
   const offset = params.get("offset") ? parseInt(params.get("offset")!) : 0;
@@ -78,6 +79,16 @@ const OrdersTable = ({
   }
 
   const paginatedData = filteredData.slice(offset, offset + limit);
+
+  const handleDeleteClick = (orderId: string | null) => {
+    setSelectedOrderId(orderId);
+    setOpen(true);
+  };
+
+  const closeModal = () => {
+    setOpen(false);
+    setSelectedOrderId(null);
+  };
 
   const columns = [
     columnHelper.accessor("order_id", {
@@ -202,14 +213,17 @@ const OrdersTable = ({
               <EyeIcon className="text-gray-700 hover:text-gray-1000" />
             </button>
 
-            <button onClick={() => setOpen(true)} className="cursor-pointer">
+            <button
+              onClick={() => handleDeleteClick(orderId)}
+              className="cursor-pointer"
+            >
               <TrashIcon className="text-gray-700 hover:text-gray-1000" />
             </button>
 
             <TrashModal
-              open={open}
-              onClose={() => setOpen(false)}
-              title="User"
+              open={open && selectedOrderId == orderId}
+              onClose={closeModal}
+              title="Order"
             />
           </div>
         );
