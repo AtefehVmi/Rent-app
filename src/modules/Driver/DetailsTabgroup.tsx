@@ -4,6 +4,10 @@ import cn from "@/utils/cn";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useMemo } from "react";
 import DriverDetailsContent from "./DriverDetailsContent";
+import DriverOrderTab from "./DriverOrderTab";
+import LocationIcon from "public/icons/location.svg";
+import Button from "@/components/Button";
+import EyeIcon from "public/icons/eye-outlined.svg";
 
 const tabs = [
   {
@@ -14,7 +18,7 @@ const tabs = [
   {
     title: "Orders",
     key: "orders",
-    content: <></>,
+    content: <DriverOrderTab />,
   },
   {
     title: "Location",
@@ -42,6 +46,50 @@ const DetailsTabgroup = () => {
 
   return (
     <div>
+      {activeTab === "orders" && (
+        <div className="bg-accent-100 rounded px-3 py-1.75 flex items-center justify-between w-full mb-6 relative overflow-hidden">
+          <div className="absolute bg-white/10 h-[225px] w-[225px] -right-[62px] -bottom-[41px] rounded-full"></div>
+          <div className="absolute bg-white/20 h-[152px] w-[152px] -right-[25px] -bottom-[4px] rounded-full"></div>
+
+          <div className="flex items-center gap-2">
+            <LocationIcon />
+            <p className="text-white text-base">Current Trip</p>
+          </div>
+
+          <div className="flex items-center gap-4">
+            <div className="flex items-center gap-1">
+              <p className="text-xs text-gray-600">Origin :</p>
+              <p className="text-sm font-medium text-white">LA-ST15-House 2</p>
+            </div>
+
+            <div className="bg-white/20 w-px h-4"></div>
+
+            <div className="flex items-center gap-1">
+              <p className="text-xs text-gray-600">Destination :</p>
+              <p className="text-sm font-medium text-white">LA-ST15-House 2</p>
+            </div>
+
+            <div className="bg-white/20 w-px h-4"></div>
+
+            <div className="flex items-center gap-1">
+              <p className="text-xs text-gray-600">User :</p>
+              <p className="text-sm font-medium text-white">John Lee</p>
+            </div>
+
+            <div className="bg-white/20 w-px h-4"></div>
+
+            <div className="flex items-center gap-1">
+              <p className="text-xs text-gray-600">Vehicle :</p>
+              <p className="text-sm font-medium text-white">Toyota</p>
+            </div>
+          </div>
+
+          <Button Icon={EyeIcon} className="z-10">
+            View
+          </Button>
+        </div>
+      )}
+
       <div className="flex items-center gap-7 border-b border-gray-300 w-full">
         {tabs.map((tab) => (
           <button
