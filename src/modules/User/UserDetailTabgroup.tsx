@@ -60,7 +60,7 @@ const UserDetailTabgroup = () => {
   const pathname = usePathname();
 
   const segments = pathname.split("/").filter(Boolean);
-  const userId = segments[segments.length - 1].split("?")[0]; // gets 'USR001'
+  const userId = segments[segments.length - 1].split("?")[0];
 
   const activeTab = searchParams.get("tab") || "profile";
 

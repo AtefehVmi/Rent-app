@@ -1,4 +1,6 @@
-const DriverDetails = () => {
-  return <div>hi</div>;
+import DetailsTabgroup from "@/modules/Driver/DetailsTabgroup";
+
+const DriverDetailsPage = () => {
+  return <DetailsTabgroup />;
 };
-export default DriverDetails;
+export default DriverDetailsPage;
