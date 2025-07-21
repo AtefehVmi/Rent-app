@@ -8,6 +8,7 @@ import DriverOrderTab from "./DriverOrderTab";
 import LocationIcon from "public/icons/location.svg";
 import Button from "@/components/Button";
 import EyeIcon from "public/icons/eye-outlined.svg";
+import LocationTab from "./LocationTab";
 
 const tabs = [
   {
@@ -23,7 +24,7 @@ const tabs = [
   {
     title: "Location",
     key: "location",
-    content: <></>,
+    content: <LocationTab />,
   },
 ];
 
