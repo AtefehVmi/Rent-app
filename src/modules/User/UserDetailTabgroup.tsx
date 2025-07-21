@@ -6,6 +6,7 @@ import { useMemo } from "react";
 import ProfileDetails from "./ProfileDetails";
 import Heading from "../Shared/Heading";
 import UserOrdersTable from "./UserOrdersTable";
+import TransactionsTable from "./TransactionsTable";
 
 const tabs = (title: string) => [
   {
@@ -35,7 +36,21 @@ const tabs = (title: string) => [
   {
     title: "Transactions",
     key: "transactions",
-    content: <></>,
+    content: (
+      <>
+        <Heading
+          title={"Transaction"}
+          options={[
+            { label: "All", value: "all" },
+            { label: "In Progress", value: "in_progress" },
+            { label: "Completed", value: "completed" },
+            { label: "Canceled", value: "canceled" },
+            { label: "Scheduled", value: "scheduled" },
+          ]}
+        />
+        <TransactionsTable />
+      </>
+    ),
   },
 ];
 
