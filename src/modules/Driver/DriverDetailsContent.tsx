@@ -9,17 +9,21 @@ const DriverDetailsContent = () => {
   return (
     <div>
       <div className="bg-gray-200 rounded-lg py-5 px-6">
-        <div className="flex items-center">
-          <div className="h-22 w-22 border-2 border-accent-100 rounded-full bg-gray-400"></div>
+        <div className="flex flex-col md:flex-row md:items-center justify-between">
+          <div className="flex items-center gap-4.5">
+            <div className="h-16 md:h-22 w-16 md:w-22 border-2 border-accent-100 rounded-full bg-gray-400"></div>
 
-          <div className="pl-4.5 grow">
-            <p className="text-gray-1100 text-lg font-medium">Sam Perry</p>
-            <p className="mt-1 text-gray-1000 text-sm">
-              Samperry1998@gmail.com
-            </p>
+            <div>
+              <p className="text-gray-1100 text-base md:text-lg font-medium">
+                Sam Perry
+              </p>
+              <p className="mt-1 text-gray-1000 text-xs md:text-sm">
+                Samperry1998@gmail.com
+              </p>
+            </div>
           </div>
 
-          <div>
+          <div className="mt-4.5 md:mt-0">
             <div className="flex items-center gap-1 py-1">
               {memebrTier === "Gold Memebr" ? (
                 <GoldMemberIcon />

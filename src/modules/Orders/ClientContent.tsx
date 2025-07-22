@@ -2,7 +2,7 @@ import InputText from "@/components/Input";
 
 const ClientContent = () => {
   return (
-    <div className="grid md:grid-cols-2 gap-3">
+    <div className="grid lg:grid-cols-2 gap-3">
       <InputText inputColor label="Name" />
       <InputText inputColor label="Last Name" />
       <InputText inputColor label="User Id" />

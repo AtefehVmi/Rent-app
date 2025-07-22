@@ -2,7 +2,7 @@ import InputText from "@/components/Input";
 
 const DetailsTab = () => {
   return (
-    <div className="grid md:grid-cols-2 gap-3">
+    <div className="grid lg:grid-cols-2 gap-3">
       <InputText inputColor label="Order ID" />
       <InputText inputColor label="Status Badge" />
       <InputText inputColor label="Timestamps - Pickup" />

@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import SearchIcon from "public/icons/search.svg";
 import Autocomplete from "@/components/Autocomplete";
 import SearchInput from "@/components/SearchInput";
+import cn from "@/utils/cn";
 
 type Options = {
   label: string;
@@ -22,7 +23,7 @@ const Heading: React.FC<Props> = ({ title, options }) => {
       </p>
       <div className="flex items-center gap-2 w-full md:w-fit">
         <SearchInput
-          className="w-1/2 md:w-[149px]"
+          className={cn(!option ? "w-full" : "w-1/2", "md:w-[149px]")}
           placeholder="Search"
           endAdornment={
             <div className="flex items-center gap-2">

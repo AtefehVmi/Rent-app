@@ -36,14 +36,14 @@ const LocationTab = () => {
       </div>
 
       {currentStatus === "Online" ? (
-        <div className="mt-5 grid grid-cols-2 gap-4">
+        <div className="mt-5 grid md:grid-cols-2 gap-4">
           <Map
             location={locationData}
             setLocation={setLocationData}
-            className={"md:w-[580px] w-[280px] h-[504px]"}
+            className={"md:w-[580px] w-[280px] h-[280px] md:h-[504px]"}
           />
 
-          <div className="border border-gray-200 bg-white rounded-lg grid grid-cols-2 gap-x-4 gap-y-3 py-5 px-4.5 max-h-[480px] overflow-auto">
+          <div className="border border-gray-200 bg-white rounded-lg grid lg:grid-cols-2 gap-x-4 gap-y-3 py-5 px-4.5 max-h-[480px] overflow-auto">
             <InputText inputColor={true} readOnly label="Shipment Number" />
             <InputText inputColor={true} readOnly label="Origin Address" />
             <InputText inputColor={true} readOnly label="Destination Address" />

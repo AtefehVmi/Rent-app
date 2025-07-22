@@ -9,6 +9,7 @@ import DriverTable from "./DriverTable";
 const tabs = [
   {
     title: "Online Drivers",
+    mobileTitle: "Online Driver’s List",
     key: "online",
     content: (
       <>
@@ -20,6 +21,7 @@ const tabs = [
   },
   {
     title: "All Drivers",
+    mobileTitle: "All Driver’s List",
     key: "all",
     content: (
       <>
@@ -43,12 +45,16 @@ const DriverTabgroup = () => {
     router.push(`${pathname}?${newParams.toString()}`);
   };
 
-  const activeTabContent = useMemo(() => {
-    return tabs.find((tab) => tab.key === activeTab)?.content ?? null;
+  const activeTabObject = useMemo(() => {
+    return tabs.find((tab) => tab.key === activeTab);
   }, [activeTab]);
 
   return (
     <div>
+      <p className="text-black text-lg font-bold mb-6 block md:hidden">
+        {activeTabObject?.mobileTitle}
+      </p>
+
       <div className="flex items-center gap-7 border-b border-gray-300 w-full">
         {tabs.map((tab) => (
           <button
@@ -66,7 +72,7 @@ const DriverTabgroup = () => {
         ))}
       </div>
 
-      <div className="pt-5.5">{activeTabContent}</div>
+      <div className="pt-5.5">{activeTabObject?.content}</div>
     </div>
   );
 };
