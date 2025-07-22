@@ -11,6 +11,10 @@ const DriverIdPage = () => {
 
   return (
     <div>
+      <p className="text-black text-lg font-bold mb-6 block md:hidden">
+        {`Company’s List > Company Details > Active Drivers > Driver’s Order`}
+      </p>
+
       <Heading
         options={[
           { label: "All", value: "all" },

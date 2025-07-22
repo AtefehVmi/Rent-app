@@ -9,11 +9,13 @@ import ActiveDriversContent from "./ActiveDriversContent";
 const tabs = [
   {
     title: "Details",
+    mobileTitle: "Company’s List > Company Details",
     key: "details",
     content: <CompanyDetailsContent />,
   },
   {
     title: "Active Drivers",
+    mobileTitle: "Company’s List > Company Details > Active Drivers",
     key: "active_drivers",
     content: <ActiveDriversContent />,
   },
@@ -32,12 +34,16 @@ const CompanyTabgroup = () => {
     router.push(`${pathname}?${newParams.toString()}`);
   };
 
-  const activeTabContent = useMemo(() => {
-    return tabs.find((tab) => tab.key === activeTab)?.content ?? null;
+  const activeTabObject = useMemo(() => {
+    return tabs.find((tab) => tab.key === activeTab);
   }, [activeTab]);
 
   return (
     <div>
+      <p className="text-black text-lg font-bold mb-6 block md:hidden">
+        {activeTabObject?.mobileTitle}
+      </p>
+
       <div className="flex items-center gap-7 border-b border-gray-300 w-full">
         {tabs.map((tab) => (
           <button
@@ -55,7 +61,7 @@ const CompanyTabgroup = () => {
         ))}
       </div>
 
-      <div className="pt-6">{activeTabContent}</div>
+      <div className="pt-6">{activeTabObject?.content}</div>
     </div>
   );
 };

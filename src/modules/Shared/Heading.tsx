@@ -22,7 +22,7 @@ const Heading: React.FC<Props> = ({ title, options }) => {
       </p>
       <div className="flex items-center gap-2 w-full md:w-fit">
         <SearchInput
-          className="w-full md:w-[149px]"
+          className="w-1/2 md:w-[149px]"
           placeholder="Search"
           endAdornment={
             <div className="flex items-center gap-2">
@@ -33,7 +33,7 @@ const Heading: React.FC<Props> = ({ title, options }) => {
         />
         {options?.length && option && (
           <Autocomplete
-            className="w-[110px]"
+            className="w-1/2 md:w-[110px]"
             options={options}
             value={option.value}
             onChange={setOption}

@@ -23,16 +23,18 @@ const CompanyDetailsContent = () => {
       </div>
 
       <div className="mt-4 rounded-lg border border-gray-200 p-6">
-        <p className="text-gray-1100 font-bold text-xl">Information Company</p>
+        <p className="text-gray-1100 font-bold text-base md:text-xl">
+          Information Company
+        </p>
 
         <div className="mt-6">
-          <div className="grid grid-cols-3 gap-4">
+          <div className="grid md:grid-cols-3 gap-4">
             <InputText inputColor={true} label="Company's Name" />
             <InputText inputColor={true} label="Brand" />
             <InputText inputColor={true} label="Type" />
           </div>
 
-          <div className="grid grid-cols-2 gap-4 mt-8">
+          <div className="grid md:grid-cols-2 gap-4 mt-8">
             <InputText inputColor={true} label="Staff No" />
             <InputText inputColor={true} label="Partner Tier" />
           </div>

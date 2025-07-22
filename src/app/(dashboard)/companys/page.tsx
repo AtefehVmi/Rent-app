@@ -4,6 +4,10 @@ import Heading from "@/modules/Shared/Heading";
 const Company = () => {
   return (
     <div>
+      <p className="text-black text-lg font-bold mb-6 block md:hidden">
+        Company’s List
+      </p>
+
       <Heading
         options={[
           { label: "All", value: "all" },
