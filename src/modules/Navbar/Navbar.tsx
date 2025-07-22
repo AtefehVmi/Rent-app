@@ -29,28 +29,45 @@ const Navbar = () => {
         `${root.charAt(0).toUpperCase()}${root.slice(1)}’s List`;
       parts.push(baseTitle);
 
-      for (let i = 1; i < segments.length; i++) {
-        const detailsLabel =
-          root === "users"
-            ? "User Details"
-            : root === "drivers"
-            ? "Driver Details"
-            : root === "orders"
-            ? "Order Details"
-            : root === "companys"
-            ? "Company Details"
-            : "Details";
-        if (!parts.includes(detailsLabel)) {
+      if (root === "companys") {
+        if (segments.length >= 2) {
+          parts.push("Company Details");
+
+          if (segments.length === 3) {
+            parts.push("Active Drivers");
+            parts.push("Driver’s Order");
+          } else {
+            const tab = searchParams.get("tab");
+            if (tab === "active_drivers") {
+              parts.push("Active Drivers");
+            } else if (tab) {
+              parts.push(tab.charAt(0).toUpperCase() + tab.slice(1));
+            }
+          }
+        }
+      } else if (root === "drivers") {
+        if (segments.length >= 2) {
+          parts.push("Driver Details");
+          const tab = searchParams.get("tab");
+          if (tab) {
+            parts.push(tab.charAt(0).toUpperCase() + tab.slice(1));
+          }
+        }
+      } else {
+        if (segments.length >= 2) {
+          const detailsLabel =
+            root === "users"
+              ? "User Details"
+              : root === "orders"
+              ? "Order Details"
+              : "Details";
           parts.push(detailsLabel);
         }
-      }
 
-      const tab = searchParams.get("tab");
-      if (tab === "orders" && root === "drivers") {
-        parts.push("Order’s List");
-      }
-      if (tab === "active_drivers" && root === "companys") {
-        parts.push("Active Drivers");
+        const tab = searchParams.get("tab");
+        if (tab) {
+          parts.push(tab.charAt(0).toUpperCase() + tab.slice(1));
+        }
       }
     }
 

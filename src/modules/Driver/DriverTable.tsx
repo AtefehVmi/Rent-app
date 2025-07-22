@@ -13,6 +13,7 @@ import BusinessMemberIcon from "public/icons/badge.svg";
 import BasicMemberIcon from "public/icons/layers.svg";
 import NoDataImage from "public/img/no-driver.png";
 import TrashModal from "../Shared/TrashModal";
+import BurgerMenu from "../Shared/BurgerMenu";
 
 const columnHelper = createColumnHelper<any>();
 
@@ -250,6 +251,11 @@ const DriverTable = ({
             >
               <TrashIcon className="text-gray-700 hover:text-gray-1000" />
             </button>
+
+            <BurgerMenu
+              link={`/drivers/${driverId}?tab=orders`}
+              userId={driverId}
+            />
 
             <TrashModal
               open={open && selectedCompanyId == driverId}

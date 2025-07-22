@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import Heading from "../Shared/Heading";
-import DriverOrdersTable from "./DriverOrdersTable";
+import CompanyDriverTable from "../Company/CompanyDriverTable";
 
 const DriverOrderTab = () => {
   const pathname = usePathname();
@@ -21,7 +21,7 @@ const DriverOrderTab = () => {
           { label: "Scheduled", value: "scheduled" },
         ]}
       />
-      <DriverOrdersTable className="mt-5" />
+      <CompanyDriverTable className="mt-5" />
     </div>
   );
 };

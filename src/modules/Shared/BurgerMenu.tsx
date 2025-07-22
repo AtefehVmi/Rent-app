@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import BurgerMenuIcon from "public/icons/menu-burger.svg";
+import BurgerMenuIcon from "public/icons/menu-dots.svg";
+import { useRouter } from "next/navigation";
 
-const BurgerMenu = () => {
+const BurgerMenu = ({ userId, link }: { userId: string; link: string }) => {
   const [isOpen, setIsOpen] = useState(false);
   const statusRef = useRef<HTMLDivElement>(null);
+  const router = useRouter();
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -29,20 +31,27 @@ const BurgerMenu = () => {
   return (
     <div ref={statusRef} className="relative">
       <button
-        onClick={() => setIsOpen(!isOpen)}
-        className="cursor-pointer p-2.5 relative hover:bg-gray-400 rounded-lg"
+        onClick={() => setIsOpen((prev) => !prev)}
+        className="cursor-pointer relative"
       >
-        <BurgerMenuIcon />
+        <BurgerMenuIcon className="text-gray-700 hover:text-gray-1000" />
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 top-12 w-[116px] shadow-dropdown rounded-lg z-[1000px] bg-white cursor-pointer hover:bg-gray-400">
-          <p className="text-gray-900 text-sm py-2 px-2.5 hover:text-gray-1000">
-            On Going Order
+        <div className="z-10 absolute right-0 top-7 w-[98px] shadow-dropdown rounded-lg bg-white">
+          <p
+            onClick={() => {
+              router.push(link);
+              setIsOpen(false);
+            }}
+            className="text-gray-900 text-sm py-2 px-2.5 cursor-pointer hover:bg-gray-100 hover:text-gray-1000"
+          >
+            Orders
           </p>
         </div>
       )}
     </div>
   );
 };
+
 export default BurgerMenu;

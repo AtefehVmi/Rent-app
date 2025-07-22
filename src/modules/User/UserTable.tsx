@@ -10,6 +10,7 @@ import TrashIcon from "public/icons/trash.svg";
 import TrashModal from "../Shared/TrashModal";
 import { useState } from "react";
 import DotsMenu from "public/icons/menu-dots.svg";
+import BurgerMenu from "../Shared/BurgerMenu";
 
 const columnHelper = createColumnHelper<any>();
 
@@ -209,9 +210,7 @@ const UsersTable = ({
               <TrashIcon className="text-gray-700 hover:text-gray-1000" />
             </button>
 
-            <button className="cursor-pointer">
-              <DotsMenu className="text-gray-700 hover:text-gray-1000" />
-            </button>
+            <BurgerMenu link={`/users/${userId}?tab=orders`} userId={userId} />
 
             <TrashModal
               open={open && selectedUserId == userId}
