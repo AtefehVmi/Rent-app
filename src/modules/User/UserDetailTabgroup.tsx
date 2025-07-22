@@ -8,14 +8,16 @@ import Heading from "../Shared/Heading";
 import UserOrdersTable from "./UserOrdersTable";
 import TransactionsTable from "./TransactionsTable";
 
-const tabs = (title: string) => [
+const getTabs = (title: string) => [
   {
     title: "Profile",
+    mobileTitle: "User's list > User Detail",
     key: "profile",
     content: <ProfileDetails />,
   },
   {
     title: "Orders",
+    mobileTitle: "User's list > User Detail > Orders",
     key: "orders",
     content: (
       <>
@@ -35,11 +37,12 @@ const tabs = (title: string) => [
   },
   {
     title: "Transactions",
+    mobileTitle: "User's list > User Detail > Transactions",
     key: "transactions",
     content: (
       <>
         <Heading
-          title={"Transaction"}
+          title={"Transactions"}
           options={[
             { label: "All", value: "all" },
             { label: "In Progress", value: "in_progress" },
@@ -60,7 +63,7 @@ const UserDetailTabgroup = () => {
   const pathname = usePathname();
 
   const segments = pathname.split("/").filter(Boolean);
-  const userId = segments[segments.length - 1].split("?")[0];
+  const userId = segments[segments.length - 1]?.split("?")[0] ?? "";
 
   const activeTab = searchParams.get("tab") || "profile";
 
@@ -70,14 +73,21 @@ const UserDetailTabgroup = () => {
     router.push(`${pathname}?${newParams.toString()}`);
   };
 
-  const activeTabContent = useMemo(() => {
-    return tabs(userId).find((tab) => tab.key === activeTab)?.content ?? null;
-  }, [activeTab, userId]);
+  const tabItems = useMemo(() => getTabs(userId), [userId]);
+
+  const activeTabObject = useMemo(
+    () => tabItems.find((tab) => tab.key === activeTab),
+    [tabItems, activeTab]
+  );
 
   return (
     <div>
+      <p className="text-black text-lg font-bold block md:hidden mb-6">
+        {activeTabObject?.mobileTitle}
+      </p>
+
       <div className="flex items-center gap-7 border-b border-gray-300 w-full">
-        {tabs(userId).map((tab) => (
+        {tabItems.map((tab) => (
           <button
             onClick={() => handleTabClick(tab.key)}
             key={tab.key}
@@ -93,7 +103,7 @@ const UserDetailTabgroup = () => {
         ))}
       </div>
 
-      <div className="pt-5.5">{activeTabContent}</div>
+      <div className="pt-5.5">{activeTabObject?.content}</div>
     </div>
   );
 };

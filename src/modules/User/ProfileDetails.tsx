@@ -10,20 +10,21 @@ const ProfileDetails = () => {
 
   return (
     <>
-      <div className="grid grid-cols-18 gap-4">
-        <div className="col-span-10 bg-gray-200 rounded-lg py-5 px-6">
-          <div className="flex items-center">
-            <div className="h-22 w-22 border-2 border-accent-100 rounded-full bg-gray-400"></div>
-
-            <div className="pl-4.5 grow">
-              <p className="text-gray-1100 text-lg font-medium">Sam Perry</p>
-              <p className="mt-1 text-gray-1000 text-sm">
-                Samperry1998@gmail.com
-              </p>
+      <div className="grid md:grid-cols-10 lg:grid-cols-18 gap-4">
+        <div className="md:col-span-10 bg-gray-200 rounded-lg py-5 px-6">
+          <div className="flex flex-col md:flex-row md:items-center justify-between">
+            <div className="flex items-center gap-4">
+              <div className="h-16 w-16 md:h-22 md:w-22 border-2 border-accent-100 rounded-full bg-gray-400"></div>
+              <div className="md:pl-4.5">
+                <p className="text-gray-1100 text-lg font-medium">Sam Perry</p>
+                <p className="mt-1 text-gray-1000 text-sm">
+                  Samperry1998@gmail.com
+                </p>
+              </div>
             </div>
 
             <div>
-              <div className="flex items-center gap-1 py-1">
+              <div className="flex items-center gap-1 py-1 mt-4.5 md:mt-0">
                 {memebrTier === "Gold Memebr" ? (
                   <GoldMemberIcon />
                 ) : memebrTier === "Basic Memeber" ? (
@@ -47,10 +48,10 @@ const ProfileDetails = () => {
           </div>
         </div>
 
-        <div className="col-span-4">
+        <div className="md:col-span-4 h-32 md:h-full">
           <TotalTopupCard />
         </div>
-        <div className="col-span-4">
+        <div className="md:col-span-4 h-32 md:h-full">
           <TripsDoneCard />
         </div>
       </div>

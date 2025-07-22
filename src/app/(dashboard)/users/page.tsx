@@ -4,6 +4,10 @@ import UsersTable from "@/modules/User/UserTable";
 const UsersPage = () => {
   return (
     <div>
+      <p className="text-black text-lg font-bold block md:hidden mb-6">
+        User’s List
+      </p>
+
       <Heading
         options={[
           { label: "All", value: "all" },

@@ -51,7 +51,7 @@ const Autocomplete = ({ options, className = "", value, onChange }: Props) => {
           </Combobox.Button>
 
           {filteredOptions.length > 0 && (
-            <Combobox.Options className="absolute z-10 w-[140px] mt-1 whitespace-nowrap bg-white border border-gray-200 rounded-lg shadow-md max-h-60 overflow-auto text-sm right-0">
+            <Combobox.Options className="absolute z-40 w-[140px] mt-1 whitespace-nowrap bg-white border border-gray-200 rounded-lg shadow-md max-h-60 overflow-auto text-sm right-0">
               {filteredOptions.map((option) => (
                 <Combobox.Option
                   key={option.value}

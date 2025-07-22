@@ -6,7 +6,7 @@ const ClientInfoCard = ({ className }: { className?: string }) => {
     <div className={cn(className, "border border-gray-200 rounded-lg p-6")}>
       <p className="text-gray-1100 font-bold text-xl">Client Information</p>
 
-      <div className="mt-8 grid grid-cols-3 gap-x-4 gap-y-6">
+      <div className="mt-8 grid md:grid-cols-3 gap-x-4 gap-y-6">
         <InputText inputColor={true} readOnly label="Code" />
         <InputText inputColor={true} readOnly label="ID" />
         <InputText inputColor={true} readOnly label="Gender" />
