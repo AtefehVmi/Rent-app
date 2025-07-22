@@ -5,10 +5,10 @@ import Table from "@/components/Table";
 import cn from "@/utils/cn";
 import { createColumnHelper } from "@tanstack/react-table";
 import { useRouter, useSearchParams } from "next/navigation";
-import EyeIcon from "public/icons/eye.svg";
 import TrashIcon from "public/icons/trash.svg";
 import TrashModal from "../Shared/TrashModal";
 import { useState } from "react";
+import DownloadIcon from "public/icons/download.svg";
 
 const columnHelper = createColumnHelper<any>();
 
@@ -212,16 +212,25 @@ const TransactionsTable = ({
       id: "actions",
       header: () => null,
       cell: ({ row }) => {
-        const userId = row.original.user_id;
+        function downloadRowData(rowData: object, fileName: string) {
+          const dataStr = JSON.stringify(rowData, null, 2);
+          const blob = new Blob([dataStr], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = `Vanmanoo_transaction.txt`;
+          link.click();
+          URL.revokeObjectURL(url);
+        }
 
         return (
           <div className="flex items-center gap-3">
             <button
-              onClick={() => router.push(`/users/${userId}`)}
+              onClick={() => downloadRowData(row.original, row.original.code)}
               className="cursor-pointer"
-              aria-label="View details"
+              aria-label="Download row"
             >
-              <EyeIcon className="text-gray-700 hover:text-gray-1000" />
+              <DownloadIcon className="text-gray-700 hover:text-gray-1000" />
             </button>
 
             <button onClick={() => setOpen(true)} className="cursor-pointer">
