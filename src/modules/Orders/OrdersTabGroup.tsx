@@ -9,19 +9,11 @@ import OrdersTable from "./OrdersTable";
 const tabs = [
   {
     title: "On Going Orders",
+    mobileTitle: "On Going Order’s List",
     key: "ongoing",
     content: (
       <>
-        <Heading
-          options={[
-            { label: "All", value: "all" },
-            { label: "Completed", value: "completed" },
-            { label: "On Way", value: "oneway" },
-            { label: "Canceled", value: "canceled" },
-            { label: "Scheduled", value: "scheduled" },
-          ]}
-          title="On Going Order’s List"
-        />
+        <Heading title="On Going Order’s List" />
 
         <OrdersTable filterByStatus="on way" className={"mt-5"} />
       </>
@@ -29,6 +21,7 @@ const tabs = [
   },
   {
     title: "All Orders",
+    mobileTitle: "Order’s List",
     key: "all",
     content: (
       <>
@@ -61,12 +54,16 @@ const OrdersTabGroup = () => {
     router.push(`${pathname}?${newParams.toString()}`);
   };
 
-  const activeTabContent = useMemo(() => {
-    return tabs.find((tab) => tab.key === activeTab)?.content ?? null;
+  const activeTabObject = useMemo(() => {
+    return tabs.find((tab) => tab.key === activeTab);
   }, [activeTab]);
 
   return (
     <div>
+      <p className="text-black text-lg font-bold mb-6 block md:hidden">
+        {activeTabObject?.mobileTitle}
+      </p>
+
       <div className="flex items-center gap-7 border-b border-gray-300 w-full">
         {tabs.map((tab) => (
           <button
@@ -84,7 +81,7 @@ const OrdersTabGroup = () => {
         ))}
       </div>
 
-      <div className="pt-5.5">{activeTabContent}</div>
+      <div className="pt-5.5">{activeTabObject?.content}</div>
     </div>
   );
 };

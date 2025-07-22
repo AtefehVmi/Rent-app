@@ -17,10 +17,12 @@ const Heading: React.FC<Props> = ({ title, options }) => {
 
   return (
     <div className="flex items-center justify-between w-full">
-      <p className="text-black text-base font-medium">{title}</p>
-      <div className="flex items-center gap-2">
+      <p className="text-black text-base font-medium hidden md:block">
+        {title}
+      </p>
+      <div className="flex items-center gap-2 w-full md:w-fit">
         <SearchInput
-          className="w-[149px]"
+          className="w-full md:w-[149px]"
           placeholder="Search"
           endAdornment={
             <div className="flex items-center gap-2">

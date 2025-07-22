@@ -28,7 +28,7 @@ const TrashModal: React.FC<Props> = ({ className, open, onClose, title }) => {
       <DialogPanel
         as="form"
         className={cn(
-          "max-w-91 lg:w-full",
+          "w-80 md:w-91",
           "bg-white border border-black/10 rounded-xl shadow-dropdown",
           className
         )}
@@ -42,7 +42,7 @@ const TrashModal: React.FC<Props> = ({ className, open, onClose, title }) => {
           </div>
         </div>
 
-        <div className="mt-13.5 flex flex-col items-center justify-center">
+        <div className="flex flex-col items-center justify-center">
           <div className="bg-danger/10 rounded-full">
             <Image
               src={TrashImage}
@@ -56,7 +56,7 @@ const TrashModal: React.FC<Props> = ({ className, open, onClose, title }) => {
           </p>
         </div>
 
-        <div className="mt-12 border-t border-primary-50 p-6 flex items-center gap-2.5">
+        <div className="mt-8 border-t border-primary-50 p-6 flex items-center gap-2.5">
           <Button variant="outlined" onClick={onClose} className="w-1/2">
             No, cancel
           </Button>

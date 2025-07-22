@@ -78,7 +78,7 @@ const Navbar = () => {
   }, [pathname, searchParams]);
 
   return (
-    <div className="relative h-18 w-full flex items-center justify-between border-b border-gray-400">
+    <div className="relative h-18 w-full flex items-center justify-between border-b border-gray-400 py-2">
       <p className="text-black text-xl font-bold pl-5.5 hidden md:block">
         {pageTitle}
       </p>

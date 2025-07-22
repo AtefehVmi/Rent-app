@@ -7,15 +7,13 @@ import {
   useReactTable,
   ColumnDef,
 } from "@tanstack/react-table";
-// import NoDataImage from "public/images/no-data.png";
 import cn from "@/utils/cn";
 import NodataImage from "public/img/no-records.png";
 import Image, { StaticImageData } from "next/image";
 
 interface TableProps<T extends object> {
   data: T[];
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  columns: ColumnDef<T, any>[];
+  columns: ColumnDef<T, any>[]; // eslint-disable-line @typescript-eslint/no-explicit-any
   isLoading?: boolean;
   className?: string;
   noDataClassName?: string;
@@ -41,13 +39,13 @@ const Table = <T extends object>({
   return (
     <div
       className={cn(
-        "overflow-auto scrollbar-hide table-fixed",
-        className,
-        tableHeight ?? "h-full"
+        "overflow-auto scrollbar-hide",
+        tableHeight ? tableHeight : "max-h-full",
+        className
       )}
     >
-      <table className={cn("w-full text-left overflow-x-auto")}>
-        <thead className="bg-gray-400 border-b border-gray-600">
+      <table className="w-full text-left min-w-[500px] overflow-auto">
+        <thead className="bg-gray-400 border-b border-gray-600 sticky top-0 z-10">
           {table.getHeaderGroups().map((headerGroup) => (
             <tr key={headerGroup.id}>
               {headerGroup.headers.map((header) => (
@@ -77,7 +75,7 @@ const Table = <T extends object>({
             table.getRowModel().rows.map((row) => (
               <tr
                 key={row.id}
-                className="border-b border-gray-400 rounded-xl overflow-hidden [&>td]:py-3 [&>td]:px-3 mb-2"
+                className="border-b border-gray-400 [&>td]:py-3 [&>td]:px-3"
               >
                 {row.getVisibleCells().map((cell) => (
                   <td key={cell.id}>
@@ -91,14 +89,17 @@ const Table = <T extends object>({
               <td colSpan={table.getAllColumns().length}>
                 <div
                   className={cn(
-                    "flex flex-col items-center justify-center text-black my-auto",
+                    "flex flex-col items-center justify-center py-12 text-black",
                     noDataClassName
                   )}
                 >
                   <Image
+                    height={120}
+                    width={120}
                     quality={100}
-                    src={noData ? noData : NodataImage}
-                    alt=""
+                    src={noData || NodataImage}
+                    alt="No data"
+                    className="object-contain"
                   />
                   <p className="mt-3 text-gray-1000 text-base">
                     No records found

@@ -6,13 +6,11 @@ const DashboardLayout: React.FC<{ children?: React.ReactNode }> = ({
   children,
 }) => {
   return (
-    <div className="flex w-full h-screen">
+    <div className="flex w-full h-screen overflow-hidden">
       <Sidebar className="hidden md:block" />
-      <div className="grow flex flex-col min-h-screen">
+      <div className="grow flex flex-col overflow-auto">
         <Navbar />
-        <main className="flex-1 overflow-auto scrollbar-hide p-5.5">
-          {children}
-        </main>
+        <main className="p-5.5">{children}</main>
       </div>
     </div>
   );

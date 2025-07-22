@@ -234,7 +234,7 @@ const OrdersTable = ({
   return (
     <div className={cn(className)}>
       <Table
-        noDataClassName="h-[486px]"
+        noDataClassName="h-[432px] md:h-[486px]"
         className="mt-5"
         data={paginatedData}
         columns={columns}
