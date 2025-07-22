@@ -6,12 +6,18 @@ import Logo from "public/icons/logo-white.svg";
 import SidebarList from "./SidebarList";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import cn from "@/utils/cn";
 
-const Sidebar = () => {
+const Sidebar = ({ className }: { className?: string }) => {
   const pathname = usePathname();
 
   return (
-    <div className="h-fit md:min-h-screen md:max-h-screen w-full max-w-44 bg-black flex flex-col">
+    <div
+      className={cn(
+        "h-fit md:min-h-screen md:max-h-screen w-full max-w-44 bg-black flex flex-col",
+        className
+      )}
+    >
       <div className="flex justify-center mt-8">
         <Logo className="my-3.25" />
       </div>

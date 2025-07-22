@@ -5,6 +5,9 @@ import UserImage from "public/img/user-image.png";
 import DotsMenuIcon from "public/icons/menu-dots.svg";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useMemo } from "react";
+import BurgerMenuIcon from "public/icons/menu-burger.svg";
+import LogoImage from "public/icons/logo-black.svg";
+import SidebarMenu from "../Sidebar/SidebarMenu";
 
 const Navbar = () => {
   const pathname = usePathname();
@@ -75,9 +78,18 @@ const Navbar = () => {
   }, [pathname, searchParams]);
 
   return (
-    <div className="h-18 w-full flex items-center justify-between border-b border-gray-400">
-      <p className="text-black text-xl font-bold pl-5.5">{pageTitle}</p>
-      <div className="flex items-center gap-8 pr-6">
+    <div className="relative h-18 w-full flex items-center justify-between border-b border-gray-400">
+      <p className="text-black text-xl font-bold pl-5.5 hidden md:block">
+        {pageTitle}
+      </p>
+
+      <div className="flex items-center gap-1 pl-2.5 md:hidden">
+        <SidebarMenu />
+
+        <LogoImage />
+      </div>
+
+      <div className="flex items-center gap-8 pr-2.5 md:pr-6">
         <div className="flex items-center gap-3">
           <Image quality={100} src={UserImage} alt="" />
           <div>
