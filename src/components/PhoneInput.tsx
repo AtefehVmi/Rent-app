@@ -24,12 +24,24 @@ const PhoneInput = ({ value, onChange }: PhoneInputProps) => {
             height: 49,
             borderRadius: "6px",
             fontSize: "13px",
+            borderColor: "#E6E6E6",
+            "&:hover .MuiOutlinedInput-notchedOutline": {
+              borderColor: "#0AA37F7D",
+            },
+            // Focus state
+            "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
+              borderColor: "#0AA37FBD",
+              boxShadow: "0 0 0 1px #0AA37FBD",
+            },
+            "&.Mui-disabled": {
+              backgroundColor: "#F2F2F2",
+              "& .MuiOutlinedInput-notchedOutline": {
+                borderColor: "#E6E6E6",
+              },
+            },
           },
           "& .MuiInputBase-input": {
             padding: "8px 12px",
-          },
-          "& .MuiOutlinedInput-notchedOutline": {
-            borderColor: "#E6E6E6",
           },
         }}
       />
