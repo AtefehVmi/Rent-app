@@ -33,7 +33,7 @@ const Sidebar = ({ className }: { className?: string }) => {
       pathname.startsWith(item.href) ? "bg-primary-200" : "hover:bg-primary-200"
     }`}
               >
-                <item.src />
+                <item.src className="text-white" />
                 <p className="text-primary-50 text-sm">{item.text}</p>
               </Link>
             </li>

@@ -39,7 +39,7 @@ const BurgerMenu = ({ userId, link }: { userId: string; link: string }) => {
 
       {isOpen && (
         <div className="z-10 absolute right-0 top-7 w-[98px] shadow-dropdown rounded-lg bg-white">
-          <p
+          <button
             onClick={() => {
               router.push(link);
               setIsOpen(false);
@@ -47,7 +47,7 @@ const BurgerMenu = ({ userId, link }: { userId: string; link: string }) => {
             className="text-gray-900 text-sm py-2 px-2.5 cursor-pointer hover:bg-gray-100 hover:text-gray-1000"
           >
             Orders
-          </p>
+          </button>
         </div>
       )}
     </div>

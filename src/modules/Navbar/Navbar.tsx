@@ -5,9 +5,9 @@ import UserImage from "public/img/user-image.png";
 import DotsMenuIcon from "public/icons/menu-dots.svg";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useMemo } from "react";
-import BurgerMenuIcon from "public/icons/menu-burger.svg";
 import LogoImage from "public/icons/logo-black.svg";
 import SidebarMenu from "../Sidebar/SidebarMenu";
+import ProfileDropdown from "./ProfileDropdown";
 
 const Navbar = () => {
   const pathname = usePathname();
@@ -97,9 +97,7 @@ const Navbar = () => {
             <p className="text-xs text-gray-1000">Admin</p>
           </div>
         </div>
-        <button className="cursor-pointer">
-          <DotsMenuIcon />
-        </button>
+        <ProfileDropdown />
       </div>
     </div>
   );

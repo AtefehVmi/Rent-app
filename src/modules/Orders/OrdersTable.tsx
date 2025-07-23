@@ -14,44 +14,94 @@ const columnHelper = createColumnHelper<any>();
 
 const mockData = [
   {
-    order_id: "ORD-1001",
-    status: "completed",
-    timestamp: "2025-07-18 12:45",
-    id_rate: "user123_driver456",
-    origin: "123 Main St, City A",
-    destination: "456 Elm St, City B",
+    order_id: "ORD1001",
+    origin: "123 Main St, Springfield",
+    destination: "456 Oak Ave, Shelbyville",
+    timestamp: "2025-07-21 09:30 AM",
+    user: "alice",
+    driver: "bob",
+    status: "Completed",
   },
   {
-    order_id: "ORD-1002",
-    status: "pending",
-    timestamp: "2025-07-18 13:10",
-    id_rate: "user234_driver567",
-    origin: "789 Oak Ave, City C",
-    destination: "321 Pine Rd, City D",
+    order_id: "ORD1002",
+    origin: "789 Elm St, Capital City",
+    destination: "321 Pine St, Springfield",
+    timestamp: "2025-07-20 01:15 PM",
+    user: "charlie",
+    driver: "diana",
+    status: "Canceled",
   },
   {
-    order_id: "ORD-1003",
-    status: "canceled",
-    timestamp: "2025-07-18 14:05",
-    id_rate: "user345_driver678",
-    origin: "555 Cedar Blvd, City E",
-    destination: "777 Birch Ln, City F",
+    order_id: "ORD1003",
+    origin: "1600 Pennsylvania Ave, DC",
+    destination: "742 Evergreen Terrace, Springfield",
+    timestamp: "2025-07-19 05:45 PM",
+    user: "eve",
+    driver: "frank",
+    status: "On way",
   },
   {
-    order_id: "ORD-1004",
-    status: "on way",
-    timestamp: "2025-07-18 15:30",
-    id_rate: "user456_driver789",
-    origin: "888 Spruce St, City G",
-    destination: "999 Maple Dr, City H",
+    order_id: "ORD1004",
+    origin: "10 Downing St, London",
+    destination: "221B Baker St, London",
+    timestamp: "2025-07-18 11:00 AM",
+    user: "grace",
+    driver: "hank",
+    status: "Completed",
   },
   {
-    order_id: null,
-    status: "completed",
-    timestamp: "2025-07-18 16:00",
-    id_rate: "user567_driver890",
-    origin: "222 Palm Ct, City I",
-    destination: "333 Redwood Ave, City J",
+    order_id: "ORD1005",
+    origin: "Empire State Building, NY",
+    destination: "Statue of Liberty, NY",
+    timestamp: "2025-07-17 02:30 PM",
+    user: "ian",
+    driver: "jill",
+    status: "Completed",
+  },
+  {
+    order_id: "ORD1006",
+    origin: "Wall St, NY",
+    destination: "Times Square, NY",
+    timestamp: "2025-07-16 10:00 AM",
+    user: "kate",
+    driver: "leo",
+    status: "Canceled",
+  },
+  {
+    order_id: "ORD1007",
+    origin: "Hollywood Blvd, LA",
+    destination: "Santa Monica Pier, LA",
+    timestamp: "2025-07-15 03:15 PM",
+    user: "mia",
+    driver: "nathan",
+    status: "On way",
+  },
+  {
+    order_id: "ORD1008",
+    origin: "Golden Gate Bridge, SF",
+    destination: "Pier 39, SF",
+    timestamp: "2025-07-14 04:00 PM",
+    user: "oliver",
+    driver: "pam",
+    status: "Completed",
+  },
+  {
+    order_id: "ORD1009",
+    origin: "Broadway, NY",
+    destination: "Central Park, NY",
+    timestamp: "2025-07-13 12:45 PM",
+    user: "quinn",
+    driver: "rachel",
+    status: "Completed",
+  },
+  {
+    order_id: "ORD1010",
+    origin: "Lake Shore Dr, Chicago",
+    destination: "Magnificent Mile, Chicago",
+    timestamp: "2025-07-12 08:30 AM",
+    user: "steve",
+    driver: "tina",
+    status: "Canceled",
   },
 ];
 
@@ -145,10 +195,24 @@ const OrdersTable = ({
         </div>
       ),
     }),
-    columnHelper.accessor("id_rate", {
+    columnHelper.accessor("user", {
       header: () => (
         <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
-          User and Driver ID
+          User
+        </p>
+      ),
+      cell: (info) => (
+        <div className="whitespace-nowrap">
+          <p className="text-sm text-black">
+            {info.getValue().charAt(0).toUpperCase() + info.getValue().slice(1)}
+          </p>
+        </div>
+      ),
+    }),
+    columnHelper.accessor("driver", {
+      header: () => (
+        <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
+          Driver
         </p>
       ),
       cell: (info) => (
