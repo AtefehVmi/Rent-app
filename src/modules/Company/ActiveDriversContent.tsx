@@ -13,6 +13,7 @@ import BusinessMemberIcon from "public/icons/badge.svg";
 import BasicMemberIcon from "public/icons/layers.svg";
 import { JSX, useState } from "react";
 import TrashModal from "../Shared/TrashModal";
+import DotsIcon from "public/icons/menu-dots.svg";
 
 const columnHelper = createColumnHelper<any>();
 
@@ -250,9 +251,7 @@ const ActiveDriversContent = () => {
         return (
           <div className="flex items-center gap-3">
             <button
-              onClick={() =>
-                router.push(`/companys/${encodedCompanyName}/${driverId}`)
-              }
+              onClick={() => router.push(`/drivers/${driverId}`)}
               className="cursor-pointer"
               aria-label="View details"
             >
@@ -264,6 +263,15 @@ const ActiveDriversContent = () => {
               className="cursor-pointer"
             >
               <TrashIcon className="text-gray-700 hover:text-gray-1000" />
+            </button>
+
+            <button
+              className="cursor-pointer"
+              onClick={() =>
+                router.push(`/companys/${encodedCompanyName}/${driverId}`)
+              }
+            >
+              <DotsIcon className="text-gray-700 hover:text-gray-1000" />
             </button>
 
             <TrashModal

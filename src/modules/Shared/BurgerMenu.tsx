@@ -44,7 +44,7 @@ const BurgerMenu = ({ userId, link }: { userId: string; link: string }) => {
               router.push(link);
               setIsOpen(false);
             }}
-            className="text-gray-900 text-sm py-2 px-2.5 cursor-pointer hover:bg-gray-100 hover:text-gray-1000"
+            className="text-gray-900 text-sm py-2 px-2.5 cursor-pointer hover:bg-gray-100 hover:text-gray-1000 w-full text-left"
           >
             Orders
           </button>
