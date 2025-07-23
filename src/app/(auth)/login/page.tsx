@@ -1,11 +1,38 @@
+"use client";
+
 import Button from "@/components/Button";
 import InputText from "@/components/Input";
 import Link from "next/link";
 import LogoIcon from "public/icons/logo.svg";
+import z, { email } from "zod";
+import { SubmitHandler, useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+
+const loginSchema = z.object({
+  email: z.email({ message: "Invalid email address" }),
+  password: z.string().min(6, "Password must be at least 6 characters"),
+});
+
+type LoginSchema = z.infer<typeof loginSchema>;
 
 const LoginPage = () => {
+  const {
+    register,
+    handleSubmit,
+    setValue,
+    formState: { errors },
+    watch,
+    trigger,
+  } = useForm<LoginSchema>({ resolver: zodResolver(loginSchema) });
+
+  const onSubmit: SubmitHandler<LoginSchema> = async (data) => {};
+  const values = watch();
+
   return (
-    <form className="flex items-center h-screen">
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      className="flex items-center h-screen"
+    >
       <div className="w-[560px] mx-auto">
         <LogoIcon />
 
@@ -13,11 +40,27 @@ const LoginPage = () => {
           <p className="text-black font-bold text-lg">Welcome back!</p>
 
           <InputText
+            error={!!errors.email?.message}
+            description={errors.email?.message}
+            value={values.email}
+            {...register("email")}
+            onChange={({ target: { value } }) => {
+              setValue("email", value);
+              trigger("email");
+            }}
             label="Email"
             className="mt-6 w-full"
             placeholder="Enter Email"
           />
           <InputText
+            error={!!errors.password?.message}
+            description={errors.password?.message}
+            value={values.password}
+            {...register("password")}
+            onChange={({ target: { value } }) => {
+              setValue("password", value);
+              trigger("password");
+            }}
             label="Password"
             className="mt-6 w-full"
             placeholder="Enter Password"
