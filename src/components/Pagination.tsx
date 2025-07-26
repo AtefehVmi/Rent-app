@@ -148,10 +148,28 @@ const Pagination = ({
       <div className="flex items-center gap-12 text-[#B9B9B9]">
         <div className="text-xs">
           <span className="px-2.5">Items per page: </span>
-          <NativeSelect value={currentLimit} onChange={handleSetLimit}>
-            {[10, 15, 20, 25, 30].map((rows) => (
+          <NativeSelect
+            sx={{
+              border: "none",
+              backgroundColor: "transparent",
+              padding: 0,
+              color: "#47413D",
+              "& select": {
+                padding: "4px 8px",
+                color: "#47413D",
+                backgroundColor: "transparent",
+                appearance: "none",
+                WebkitAppearance: "none",
+                MozAppearance: "none",
+                borderBottom: "1px solid #47413D",
+              },
+            }}
+            value={currentLimit}
+            onChange={handleSetLimit}
+          >
+            {[10, 25, 50, 100].map((rows) => (
               <option key={rows} value={rows}>
-                {rows} items
+                {rows}
               </option>
             ))}
           </NativeSelect>
