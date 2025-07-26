@@ -67,15 +67,14 @@ const LoginPage = () => {
           />
 
           <div className="flex items-center justify-between mt-8">
-            <Link
-              href={"/sign-up"}
-              className="text-gray-1100 text-sm font-medium"
-            >
-              Don’t have an account?
-              <span className="text-accent-100 text-gr underline underline-offset-2 cursor-pointer">
-                Sign up
-              </span>
-            </Link>
+            <div className="text-gray-1100 text-sm font-medium">
+              Don’t have an account?{" "}
+              <Link href={"/sign-up"}>
+                <button className="text-accent-100 text-gr underline underline-offset-2 cursor-pointer">
+                  Sign up
+                </button>
+              </Link>
+            </div>
 
             <Button>Log in</Button>
           </div>

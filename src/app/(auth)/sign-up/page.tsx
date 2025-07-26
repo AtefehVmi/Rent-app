@@ -68,7 +68,7 @@ const SignUpPage = () => {
               className="mt-6 w-full"
               placeholder="Enter Email"
             />
-            <PhoneInput value={phone} onChange={setPhone} />
+            <PhoneInput className="mt-6" value={phone} onChange={setPhone} />
             <InputText
               label="Password"
               className="mt-6 w-full col-span-2"
@@ -77,16 +77,14 @@ const SignUpPage = () => {
           </div>
 
           <div className="flex items-center justify-between mt-8">
-            <Link
-              href={"/login"}
-              className="text-gray-1100 text-sm font-medium"
-            >
-              Already have an account ?
-              <span className="text-accent-100 text-gr underline underline-offset-2 cursor-pointer">
-                {" "}
-                Login
-              </span>
-            </Link>
+            <div className="text-gray-1100 text-sm font-medium">
+              Already have an account ?{" "}
+              <Link href={"/login"}>
+                <button className="text-accent-100 text-gr underline underline-offset-2 cursor-pointer">
+                  Login
+                </button>
+              </Link>
+            </div>
 
             <Button>Sign Up</Button>
           </div>

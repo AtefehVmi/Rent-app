@@ -9,6 +9,7 @@ import SecurityIcon from "public/icons/lock.svg";
 import ProfileIcon from "public/icons/user.svg";
 import Button from "@/components/Button";
 import SignoutIcon from "public/icons/sign-out.svg";
+import Link from "next/link";
 
 const ProfileDropdown = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -54,15 +55,19 @@ const ProfileDropdown = () => {
           </div>
 
           <div className="mt-4 border border-primary-50 rounded-lg py-3 px-2">
-            <button className="rounded p-2 flex items-center gap-3 cursor-pointer hover:bg-gray-200 w-full hover:*:text-black">
-              <ProfileIcon className="text-gray-1000" />
-              <p className="text-gray-1000 text-sm">Profile</p>
-            </button>
+            <Link href={"/profile"}>
+              <button className="rounded p-2 flex items-center gap-3 cursor-pointer hover:bg-gray-200 w-full hover:*:text-black">
+                <ProfileIcon className="text-gray-1000" />
+                <p className="text-gray-1000 text-sm">Profile</p>
+              </button>
+            </Link>
 
-            <button className="rounded p-2 flex items-center gap-3 cursor-pointer hover:bg-gray-200 w-full hover:*:text-black">
-              <SecurityIcon className="text-gray-1000" />
-              <p className="text-gray-1000 text-sm">Security</p>
-            </button>
+            <Link href={"/profile?tab=security"}>
+              <button className="rounded p-2 flex items-center gap-3 cursor-pointer hover:bg-gray-200 w-full hover:*:text-black">
+                <SecurityIcon className="text-gray-1000" />
+                <p className="text-gray-1000 text-sm">Security</p>
+              </button>
+            </Link>
           </div>
 
           <Button className="w-full mt-4" RightIcon={SignoutIcon}>
