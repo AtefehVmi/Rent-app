@@ -52,26 +52,26 @@ const SignUpPage = () => {
             Please Enter your personal information.
           </p>
 
-          <div className="grid grid-cols-2 gap-[18px]">
+          <div className="grid md:grid-cols-2 gap-2 md:gap-4.5 mt-6">
             <InputText
               label="First name"
-              className="mt-6 w-full"
+              className="w-full"
               placeholder="Enter First name"
             />
             <InputText
               label="Last name"
-              className="mt-6 w-full"
+              className="w-full"
               placeholder="Enter Last name"
             />
             <InputText
               label="Email"
-              className="mt-6 w-full"
+              className="w-full"
               placeholder="Enter Email"
             />
-            <PhoneInput className="mt-6" value={phone} onChange={setPhone} />
+            <PhoneInput value={phone} onChange={setPhone} />
             <InputText
               label="Password"
-              className="mt-6 w-full col-span-2"
+              className="w-full md:col-span-2"
               placeholder="Enter Password"
             />
           </div>

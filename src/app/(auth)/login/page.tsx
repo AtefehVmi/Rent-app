@@ -36,7 +36,7 @@ const LoginPage = () => {
       <div className="w-[560px] mx-auto">
         <LogoIcon />
 
-        <div className="mt-12">
+        <div className="mt-12 flex flex-col gap-6">
           <p className="text-black font-bold text-lg">Welcome back!</p>
 
           <InputText
@@ -49,7 +49,7 @@ const LoginPage = () => {
               trigger("email");
             }}
             label="Email"
-            className="mt-6 w-full"
+            className="w-full"
             placeholder="Enter Email"
           />
           <InputText
@@ -62,7 +62,7 @@ const LoginPage = () => {
               trigger("password");
             }}
             label="Password"
-            className="mt-6 w-full"
+            className="w-full"
             placeholder="Enter Password"
           />
 
