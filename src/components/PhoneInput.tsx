@@ -10,6 +10,7 @@ type PhoneInputProps = {
   error?: boolean;
   disabled?: boolean;
   className?: string;
+  description?: string;
 };
 
 const inputStyles: SxProps = {
@@ -19,17 +20,20 @@ const inputStyles: SxProps = {
     borderRadius: "6px",
     fontSize: "13px",
     backgroundColor: "transparent",
+    transition: "all 0.2s ease",
     "& .MuiOutlinedInput-notchedOutline": {
       borderColor: "#E6E6E6",
     },
-    "&.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline": {
+    "&:hover .MuiOutlinedInput-notchedOutline": {
       borderColor: "#0AA37F7D !important",
     },
     "&:hover": {
       boxShadow: "0 0 0 1px #0AA37F7D",
     },
     "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
-      borderColor: "#0AA37FBD",
+      borderColor: "#0AA37FBD !important",
+    },
+    "&.Mui-focused": {
       boxShadow: "0 0 0 1px #0AA37FBD",
     },
     "&.Mui-disabled": {
@@ -39,7 +43,7 @@ const inputStyles: SxProps = {
       },
     },
     "&.Mui-error .MuiOutlinedInput-notchedOutline": {
-      borderColor: "#FF4D4F",
+      borderColor: "#FF4D4F !important",
     },
   },
   "& .MuiInputBase-input": {
@@ -53,7 +57,6 @@ const PhoneInput = ({
   error = false,
   disabled = false,
   className,
-  ...rest
 }: PhoneInputProps) => {
   return (
     <div className={cn("w-full", className)}>
@@ -61,7 +64,6 @@ const PhoneInput = ({
         Phone number
       </label>
       <MuiTelInput
-        {...rest}
         value={value}
         onChange={onChange}
         defaultCountry="US"

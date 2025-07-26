@@ -10,7 +10,7 @@ import { useState } from "react";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { z } from "zod";
 
-export const signUpSchema = z.object({
+const signUpSchema = z.object({
   firstName: z.string().min(2, "First name is required"),
   lastName: z.string().min(2, "Last name is required"),
   email: z.email({ message: "Invalid email address" }),
@@ -36,6 +36,8 @@ const SignUpPage = () => {
 
   const onSubmit: SubmitHandler<SignUpFormData> = async (data) => {};
 
+  const values = watch();
+
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
@@ -54,22 +56,64 @@ const SignUpPage = () => {
 
           <div className="grid md:grid-cols-2 gap-2 md:gap-4.5 mt-6">
             <InputText
+              error={!!errors.firstName?.message}
+              description={errors.firstName?.message}
+              value={values.firstName}
+              {...register("firstName")}
+              onChange={({ target: { value } }) => {
+                setValue("firstName", value);
+                trigger("firstName");
+              }}
               label="First name"
               className="w-full"
               placeholder="Enter First name"
             />
             <InputText
+              error={!!errors.lastName?.message}
+              description={errors.lastName?.message}
+              value={values.lastName}
+              {...register("lastName")}
+              onChange={({ target: { value } }) => {
+                setValue("lastName", value);
+                trigger("lastName");
+              }}
               label="Last name"
               className="w-full"
               placeholder="Enter Last name"
             />
             <InputText
+              error={!!errors.email?.message}
+              description={errors.email?.message}
+              value={values.email}
+              {...register("email")}
+              onChange={({ target: { value } }) => {
+                setValue("email", value);
+                trigger("email");
+              }}
               label="Email"
               className="w-full"
               placeholder="Enter Email"
             />
-            <PhoneInput value={phone} onChange={setPhone} />
+            <PhoneInput
+              error={!!errors.phone?.message}
+              description={errors.phone?.message}
+              value={values.phone}
+              {...register("phone")}
+              onChange={(value: string) => {
+                setValue("phone", value);
+                trigger("phone");
+              }}
+            />
+
             <InputText
+              error={!!errors.password?.message}
+              description={errors.password?.message}
+              value={values.password}
+              {...register("password")}
+              onChange={({ target: { value } }) => {
+                setValue("password", value);
+                trigger("password");
+              }}
               label="Password"
               className="w-full md:col-span-2"
               placeholder="Enter Password"
