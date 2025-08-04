@@ -1,18 +1,15 @@
 "use client";
 
 import { useSearchParams, useRouter, usePathname } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import cn from "@/utils/cn";
 import DetailsTab from "./DetailsTab";
 import Map from "@/components/Map";
 import DriverContent from "./DriverContent";
 import ClientContent from "./ClientContent";
-
-const tabs = [
-  { title: "Order Details", key: "details", content: <DetailsTab /> },
-  { title: "Driver", key: "driver", content: <DriverContent /> },
-  { title: "Client", key: "client", content: <ClientContent /> },
-];
+import { useQuery } from "@tanstack/react-query";
+import { QUERY_KEYS } from "@/constants/keys";
+import { getOrdersList } from "@/services/api/order";
 
 const OrderDetails = () => {
   const searchParams = useSearchParams();
@@ -23,6 +20,32 @@ const OrderDetails = () => {
     lat: 0,
     lng: 0,
   });
+
+  const id = pathname.split("/").pop();
+  const orderId = Number(id);
+
+  const { data: order, isLoading } = useQuery({
+    queryKey: [...QUERY_KEYS.ORDERS, orderId],
+    queryFn: () => getOrdersList(),
+    select: (data) => data?.items.find((order) => order.id === orderId) ?? null,
+    enabled: !isNaN(orderId),
+  });
+
+  useEffect(() => {
+    if (order?.origin?.lat && order?.origin?.lng) {
+      setLocationData({ lat: order.origin.lat, lng: order.origin.lng });
+    }
+  }, [order]);
+
+  const tabs = [
+    {
+      title: "Order Details",
+      key: "details",
+      content: <DetailsTab data={order} isLoading={isLoading} />,
+    },
+    { title: "Driver", key: "driver", content: <DriverContent /> },
+    { title: "Client", key: "client", content: <ClientContent /> },
+  ];
 
   const activeTab = searchParams.get("tab") || tabs[0].key;
 

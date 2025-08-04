@@ -66,7 +66,7 @@ const Table = <T extends object>({
             <tr>
               <td
                 colSpan={table.getAllColumns().length}
-                className="py-4 px-4 text-center text-white/80 font-medium"
+                className="py-4 px-4 text-center text-black font-medium"
               >
                 <span>Loading...</span>
               </td>

@@ -9,45 +9,55 @@ import { useQuery } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/constants/keys";
 import { getOrdersList } from "@/services/api/order";
 
-const tabs = [
-  {
-    title: "On Going Orders",
-    mobileTitle: "On Going Order’s List",
-    key: "ongoing",
-    content: (
-      <>
-        <Heading title="On Going Order’s List" />
-
-        <OrdersTable filterByStatus="on way" className={"mt-5"} />
-      </>
-    ),
-  },
-  {
-    title: "All Orders",
-    mobileTitle: "Order’s List",
-    key: "all",
-    content: (
-      <>
-        <Heading
-          options={[
-            { label: "All", value: "all" },
-            { label: "Completed", value: "completed" },
-            { label: "On Way", value: "oneway" },
-            { label: "Canceled", value: "canceled" },
-            { label: "Scheduled", value: "scheduled" },
-          ]}
-          title="Order’s List"
-        />
-        <OrdersTable className={"mt-5"} />
-      </>
-    ),
-  },
-];
-
 const OrdersTabGroup = () => {
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
+
+  const { data: orders, isLoading } = useQuery({
+    queryKey: QUERY_KEYS.ORDERS,
+    queryFn: () => getOrdersList(),
+  });
+
+  const tabs = [
+    {
+      title: "On Going Orders",
+      mobileTitle: "On Going Order’s List",
+      key: "ongoing",
+      content: (
+        <>
+          <Heading title="On Going Order’s List" />
+
+          <OrdersTable
+            isLoading={isLoading}
+            data={orders}
+            filterByStatus="ON_HOLD"
+            className={"mt-5"}
+          />
+        </>
+      ),
+    },
+    {
+      title: "All Orders",
+      mobileTitle: "Order’s List",
+      key: "all",
+      content: (
+        <>
+          <Heading
+            options={[
+              { label: "All", value: "all" },
+              { label: "Completed", value: "completed" },
+              { label: "On Way", value: "oneway" },
+              { label: "Canceled", value: "canceled" },
+              { label: "Scheduled", value: "scheduled" },
+            ]}
+            title="Order’s List"
+          />
+          <OrdersTable isLoading={isLoading} data={orders} className={"mt-5"} />
+        </>
+      ),
+    },
+  ];
 
   const activeTab = searchParams.get("tab") || tabs[0].key;
 
@@ -60,12 +70,6 @@ const OrdersTabGroup = () => {
   const activeTabObject = useMemo(() => {
     return tabs.find((tab) => tab.key === activeTab);
   }, [activeTab]);
-
-  const { data } = useQuery({
-    queryKey: QUERY_KEYS.ORDERS,
-    queryFn: () => getOrdersList(),
-  });
-  console.log(data);
 
   return (
     <div>

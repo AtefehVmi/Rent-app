@@ -12,123 +12,35 @@ import { useState } from "react";
 
 const columnHelper = createColumnHelper<any>();
 
-const mockData = [
-  {
-    order_id: "ORD1001",
-    origin: "123 Main St, Springfield",
-    destination: "456 Oak Ave, Shelbyville",
-    timestamp: "2025-07-21 09:30 AM",
-    user: "alice",
-    driver: "bob",
-    status: "Completed",
-  },
-  {
-    order_id: "ORD1002",
-    origin: "789 Elm St, Capital City",
-    destination: "321 Pine St, Springfield",
-    timestamp: "2025-07-20 01:15 PM",
-    user: "charlie",
-    driver: "diana",
-    status: "Canceled",
-  },
-  {
-    order_id: "ORD1003",
-    origin: "1600 Pennsylvania Ave, DC",
-    destination: "742 Evergreen Terrace, Springfield",
-    timestamp: "2025-07-19 05:45 PM",
-    user: "eve",
-    driver: "frank",
-    status: "On way",
-  },
-  {
-    order_id: "ORD1004",
-    origin: "10 Downing St, London",
-    destination: "221B Baker St, London",
-    timestamp: "2025-07-18 11:00 AM",
-    user: "grace",
-    driver: "hank",
-    status: "Completed",
-  },
-  {
-    order_id: "ORD1005",
-    origin: "Empire State Building, NY",
-    destination: "Statue of Liberty, NY",
-    timestamp: "2025-07-17 02:30 PM",
-    user: "ian",
-    driver: "jill",
-    status: "Completed",
-  },
-  {
-    order_id: "ORD1006",
-    origin: "Wall St, NY",
-    destination: "Times Square, NY",
-    timestamp: "2025-07-16 10:00 AM",
-    user: "kate",
-    driver: "leo",
-    status: "Canceled",
-  },
-  {
-    order_id: "ORD1007",
-    origin: "Hollywood Blvd, LA",
-    destination: "Santa Monica Pier, LA",
-    timestamp: "2025-07-15 03:15 PM",
-    user: "mia",
-    driver: "nathan",
-    status: "On way",
-  },
-  {
-    order_id: "ORD1008",
-    origin: "Golden Gate Bridge, SF",
-    destination: "Pier 39, SF",
-    timestamp: "2025-07-14 04:00 PM",
-    user: "oliver",
-    driver: "pam",
-    status: "Completed",
-  },
-  {
-    order_id: "ORD1009",
-    origin: "Broadway, NY",
-    destination: "Central Park, NY",
-    timestamp: "2025-07-13 12:45 PM",
-    user: "quinn",
-    driver: "rachel",
-    status: "Completed",
-  },
-  {
-    order_id: "ORD1010",
-    origin: "Lake Shore Dr, Chicago",
-    destination: "Magnificent Mile, Chicago",
-    timestamp: "2025-07-12 08:30 AM",
-    user: "steve",
-    driver: "tina",
-    status: "Canceled",
-  },
-];
-
 const OrdersTable = ({
   className,
   filterByStatus,
+  data,
+  isLoading,
 }: {
   className?: String;
   filterByStatus?: string;
+  data: any;
+  isLoading?: boolean;
 }) => {
   const params = useSearchParams();
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [selectedOrderId, setSelectedOrderId] = useState<string | null>(null);
+  console.log(data);
 
   const limit = params.get("limit") ? parseInt(params.get("limit")!) : 8;
   const offset = params.get("offset") ? parseInt(params.get("offset")!) : 0;
 
-  let filteredData = mockData;
+  // let filteredData = data;
 
-  if (filterByStatus) {
-    filteredData = mockData.filter(
-      (item) => item.status.toLowerCase() === filterByStatus.toLowerCase()
-    );
-  }
+  // if (filterByStatus) {
+  //   filteredData = data?.filter(
+  //     (item: any) => item.status.toLowerCase() === filterByStatus.toLowerCase()
+  //   );
+  // }
 
-  const paginatedData = filteredData.slice(offset, offset + limit);
+  // const paginatedData = filteredData?.slice(offset, offset + limit);
 
   const handleDeleteClick = (orderId: string | null) => {
     setSelectedOrderId(orderId);
@@ -141,7 +53,7 @@ const OrdersTable = ({
   };
 
   const columns = [
-    columnHelper.accessor("order_id", {
+    columnHelper.accessor("id", {
       header: () => (
         <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
           Order ID
@@ -155,7 +67,7 @@ const OrdersTable = ({
         </div>
       ),
     }),
-    columnHelper.accessor("origin", {
+    columnHelper.accessor("origin_name", {
       header: () => (
         <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
           Origin Address
@@ -169,7 +81,7 @@ const OrdersTable = ({
         </div>
       ),
     }),
-    columnHelper.accessor("destination", {
+    columnHelper.accessor("destination_name", {
       header: () => (
         <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
           Destination Address
@@ -183,7 +95,7 @@ const OrdersTable = ({
         </div>
       ),
     }),
-    columnHelper.accessor("timestamp", {
+    columnHelper.accessor("started_at", {
       header: () => (
         <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
           Order Start
@@ -195,7 +107,7 @@ const OrdersTable = ({
         </div>
       ),
     }),
-    columnHelper.accessor("user", {
+    columnHelper.accessor("customer", {
       header: () => (
         <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
           User
@@ -223,21 +135,21 @@ const OrdersTable = ({
         </div>
       ),
     }),
-    ...(filterByStatus?.toLowerCase() !== "on way"
+    ...(filterByStatus !== "ON_HOLD"
       ? [
           columnHelper.accessor("status", {
             header: () => (
               <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
-                Status Badge
+                Status
               </p>
             ),
             cell: (info) => {
               const value = info.getValue();
               const normalizedValue = value.toLowerCase();
 
-              const successStatuses = ["completed"];
-              const dangerStatuses = ["canceled"];
-              const infoStatuses = ["on way"];
+              const successStatuses = ["COMPLETED"];
+              const dangerStatuses = ["CANCELED"];
+              const infoStatuses = ["ON_HOLD"];
 
               return (
                 <div
@@ -265,7 +177,7 @@ const OrdersTable = ({
       id: "actions",
       header: () => null,
       cell: ({ row }) => {
-        const orderId = row.original.order_id;
+        const orderId = row.original.id;
 
         return (
           <div className="flex items-center gap-3">
@@ -300,14 +212,15 @@ const OrdersTable = ({
       <Table
         noDataClassName="h-[432px] md:h-[486px]"
         className="mt-5"
-        data={paginatedData}
+        data={data ?? []}
         columns={columns}
+        isLoading={isLoading}
       />
       <Pagination
-        totalCount={mockData.length}
+        totalCount={data?.length}
         limit={limit}
         offset={offset}
-        isDataAvailable={mockData?.length >= limit}
+        isDataAvailable={data?.length >= limit}
       />
     </div>
   );
