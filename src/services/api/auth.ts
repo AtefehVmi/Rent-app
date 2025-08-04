@@ -1,0 +1,17 @@
+import axios from "axios";
+
+export async function login(params: {
+  email: string;
+  password: string;
+  captcha?: string | null;
+}): Promise<any> {
+  const { data } = await axios.post(
+    `${process.env.NEXT_PUBLIC_API_BASEURL}/users/email/sign-in/`,
+    {
+      email: params?.email,
+      password: params?.password,
+      ...(params.captcha && { captcha: params.captcha }),
+    }
+  );
+  return data;
+}

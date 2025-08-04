@@ -7,6 +7,10 @@ import LogoIcon from "public/icons/logo.svg";
 import z, { email } from "zod";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import useFetch from "@/hooks/useFetch";
+import { login } from "@/services/api/auth";
+import { toast } from "react-toastify";
+import { useRouter } from "next/navigation";
 
 const loginSchema = z.object({
   email: z.email({ message: "Invalid email address" }),
@@ -16,6 +20,8 @@ const loginSchema = z.object({
 type LoginSchema = z.infer<typeof loginSchema>;
 
 const LoginPage = () => {
+  const router = useRouter();
+
   const {
     register,
     handleSubmit,
@@ -23,9 +29,28 @@ const LoginPage = () => {
     formState: { errors },
     watch,
     trigger,
+    reset,
   } = useForm<LoginSchema>({ resolver: zodResolver(loginSchema) });
 
-  const onSubmit: SubmitHandler<LoginSchema> = async (data) => {};
+  const { loading, fetch: loginFetch } = useFetch(login, false, {
+    toastOnError: true,
+  });
+
+  const onSubmit: SubmitHandler<LoginSchema> = async (data) => {
+    try {
+      const payload = {
+        email: data.email,
+        password: data.password,
+      };
+
+      const res = await loginFetch(payload);
+      toast.success("Logged in successfully!");
+      router.push("/");
+      reset();
+    } catch (error) {
+      console.log("failed", error);
+    }
+  };
   const values = watch();
 
   return (
@@ -76,7 +101,9 @@ const LoginPage = () => {
               </Link>
             </div>
 
-            <Button>Log in</Button>
+            <Button loading={loading} type="submit">
+              Log in
+            </Button>
           </div>
         </div>
       </div>
