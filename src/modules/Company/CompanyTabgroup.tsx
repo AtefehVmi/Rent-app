@@ -8,6 +8,8 @@ import ActiveDriversContent from "./ActiveDriversContent";
 import { QUERY_KEYS } from "@/constants/keys";
 import { getCompaniesList } from "@/services/api/company";
 import { useQuery } from "@tanstack/react-query";
+import VehiclesTab from "./VehiclesTab";
+import CompanyOrdersTab from "./CompanyOrdersTab";
 
 const CompanyTabgroup = () => {
   const searchParams = useSearchParams();
@@ -36,6 +38,18 @@ const CompanyTabgroup = () => {
       mobileTitle: "Company’s List > Company Details > Active Drivers",
       key: "active_drivers",
       content: <ActiveDriversContent />,
+    },
+    {
+      title: "Vehicle",
+      mobileTitle: "Company’s List > Company Details > Vehicle",
+      key: "vehicle",
+      content: <VehiclesTab />,
+    },
+    {
+      title: "Orders",
+      mobileTitle: "Company’s List > Company Details > Orders",
+      key: "orders",
+      content: <CompanyOrdersTab />,
     },
   ];
 
