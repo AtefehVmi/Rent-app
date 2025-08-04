@@ -2,11 +2,9 @@ import { clientStorage } from "@/utils/clientStorage";
 import { createAppErrorMessage } from "@/utils/createAppErrorMessage";
 import { isServer } from "@/utils/isServer";
 import axios from "axios";
-import { Company, Employee, Order } from "./models";
 
 export const instance = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_BASEURL,
-  withCredentials: true,
 });
 
 instance.interceptors.request.use(
@@ -45,28 +43,3 @@ instance.interceptors.response.use(
     return Promise.reject(error);
   }
 );
-
-export async function getOrders(): Promise<Order> {
-  return await instance.get("/support/orders/");
-}
-
-export async function getCompanyInfo(params: {
-  page: number;
-  page_size: number | null;
-}): Promise<Company> {
-  return await instance.get("/support/company/", {
-    params,
-  });
-}
-
-export async function getCompanyEmployees(
-  params: {
-    page: number;
-    page_size: number | null;
-  },
-  id: number
-): Promise<Employee> {
-  return await instance.get(`/support/company/${id}/employees/`, {
-    params,
-  });
-}

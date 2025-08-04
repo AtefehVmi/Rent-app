@@ -5,6 +5,9 @@ import Heading from "../Shared/Heading";
 import { useMemo } from "react";
 import cn from "@/utils/cn";
 import OrdersTable from "./OrdersTable";
+import { useQuery } from "@tanstack/react-query";
+import { QUERY_KEYS } from "@/constants/keys";
+import { getOrdersList } from "@/services/api/order";
 
 const tabs = [
   {
@@ -57,6 +60,12 @@ const OrdersTabGroup = () => {
   const activeTabObject = useMemo(() => {
     return tabs.find((tab) => tab.key === activeTab);
   }, [activeTab]);
+
+  const { data } = useQuery({
+    queryKey: QUERY_KEYS.ORDERS,
+    queryFn: () => getOrdersList(),
+  });
+  console.log(data);
 
   return (
     <div>
