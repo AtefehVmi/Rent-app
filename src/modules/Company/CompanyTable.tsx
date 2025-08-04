@@ -26,12 +26,12 @@ const CompanyTable = ({ className }: { className?: String }) => {
     null
   );
 
-  const limit = params.get("limit") ? parseInt(params.get("limit")!) : 8;
+  const page_size = params.get("limit") ? parseInt(params.get("limit")!) : 10;
   const page = params.get("offset") ? parseInt(params.get("offset")!) : 1;
 
   const { data: companies } = useQuery({
-    queryKey: QUERY_KEYS.COMPANY_INFO,
-    queryFn: () => getCompaniesList({ page: page, page_size: limit }),
+    queryKey: [...QUERY_KEYS.COMPANY_INFO, page],
+    queryFn: () => getCompaniesList({ page: page, page_size: page_size }),
   });
 
   const handleDeleteClick = (orderId: string | null) => {
@@ -181,9 +181,9 @@ const CompanyTable = ({ className }: { className?: String }) => {
       />
       <Pagination
         totalCount={companies?.count}
-        limit={limit}
+        limit={page_size}
         offset={page}
-        isDataAvailable={(companies?.items?.length ?? 0) >= limit}
+        isDataAvailable={(companies?.items?.length ?? 0) >= page_size}
       />
     </div>
   );

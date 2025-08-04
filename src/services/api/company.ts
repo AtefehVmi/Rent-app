@@ -1,4 +1,4 @@
-import { Company, Employee } from "@/schema/companys";
+import { Company, Employee, Vehicles } from "@/schema/companys";
 import { instance } from "./instance";
 import { PaginatedResponse } from "@/schema/base";
 
@@ -12,13 +12,25 @@ export async function getCompaniesList(params?: {
 }
 
 export async function getCompanyEmployees(
-  params: {
+  id: number,
+  params?: {
     page: number;
     page_size: number | null;
-  },
-  id: number
+  }
 ): Promise<Employee> {
-  return await instance.get(`/support/company/${id}/employees/`, {
+  return await instance.get(`/support/companies/${id}/employees/`, {
+    params,
+  });
+}
+
+export async function getCompanyVehicles(
+  id: number,
+  params?: {
+    page: number;
+    page_size: number | null;
+  }
+): Promise<PaginatedResponse<Vehicles>> {
+  return await instance.get(`/support/companies/${id}/vehicles/`, {
     params,
   });
 }

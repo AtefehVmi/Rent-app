@@ -3,7 +3,7 @@
 import Table from "@/components/Table";
 import Heading from "../Shared/Heading";
 import { createColumnHelper } from "@tanstack/react-table";
-import { useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import EyeIcon from "public/icons/eye.svg";
 import TrashIcon from "public/icons/trash.svg";
 import cn from "@/utils/cn";
@@ -14,104 +14,33 @@ import BasicMemberIcon from "public/icons/layers.svg";
 import { JSX, useState } from "react";
 import TrashModal from "../Shared/TrashModal";
 import DotsIcon from "public/icons/menu-dots.svg";
+import { useQuery } from "@tanstack/react-query";
+import { QUERY_KEYS } from "@/constants/keys";
+import { getCompanyVehicles } from "@/services/api/company";
 
 const columnHelper = createColumnHelper<any>();
 
-const mockData = [
-  {
-    driver_id: "DRV-1001",
-    status: "online",
-    company_name: "Alpha Logistics",
-    account_tier: "Gold Member",
-    lifetime: 120,
-    vehicle: "Toyota Camry - 2019 - Blue",
-    email: "driver1@example.com",
-    order_id: "ORD-1001",
-  },
-  {
-    driver_id: "DRV-1002",
-    status: "offline",
-    company_name: "Beta Transport",
-    account_tier: "Business Member",
-    lifetime: 95,
-    vehicle: "Honda Accord - 2020 - White",
-    email: "driver2@example.com",
-    order_id: "ORD-1002",
-  },
-  {
-    driver_id: "DRV-1003",
-    status: "online",
-    company_name: "Gamma Movers",
-    account_tier: "Basic Member",
-    lifetime: 60,
-    vehicle: "Ford F-150 - 2018 - Black",
-    email: "driver3@example.com",
-    order_id: "ORD-1003",
-  },
-  {
-    driver_id: "DRV-1004",
-    status: "online",
-    company_name: "Delta Haulers",
-    account_tier: "Gold Member",
-    lifetime: 150,
-    vehicle: "Chevrolet Silverado - 2021 - Red",
-    email: "driver4@example.com",
-    order_id: "ORD-1004",
-  },
-  {
-    driver_id: "DRV-1005",
-    status: "offline",
-    company_name: "Epsilon Freight",
-    account_tier: "Business Member",
-    lifetime: 85,
-    vehicle: "Ram 1500 - 2019 - Silver",
-    email: "driver5@example.com",
-    order_id: "ORD-1005",
-  },
-  {
-    driver_id: "DRV-1006",
-    status: "online",
-    company_name: "Zeta Delivery",
-    account_tier: "Basic Member",
-    lifetime: 45,
-    vehicle: "Nissan Titan - 2017 - Gray",
-    email: "driver6@example.com",
-    order_id: "ORD-1006",
-  },
-  {
-    driver_id: "DRV-1007",
-    status: "online",
-    company_name: "Eta Logistics",
-    account_tier: "Gold Member",
-    lifetime: 130,
-    vehicle: "Toyota Tacoma - 2020 - Blue",
-    email: "driver7@example.com",
-    order_id: "ORD-1007",
-  },
-  {
-    driver_id: "DRV-1008",
-    status: "offline",
-    company_name: "Theta Movers",
-    account_tier: "Basic Member",
-    lifetime: 55,
-    vehicle: "Ford Ranger - 2019 - White",
-    email: "driver8@example.com",
-    order_id: "ORD-1008",
-  },
-];
-
 const VehiclesTab = () => {
   const params = useSearchParams();
+  const pathname = usePathname();
   const router = useRouter();
+
   const [open, setOpen] = useState(false);
   const [selectedCompanyId, setSelectedCompanyId] = useState<string | null>(
     null
   );
 
-  const limit = params.get("limit") ? parseInt(params.get("limit")!) : 8;
-  const offset = params.get("offset") ? parseInt(params.get("offset")!) : 0;
+  const id = pathname.split("/").pop();
+  const companyId = Number(id);
 
-  const paginatedData = mockData.slice(offset, offset + limit);
+  const page_size = params.get("limit") ? parseInt(params.get("limit")!) : 10;
+  const page = params.get("offset") ? parseInt(params.get("offset")!) : 1;
+
+  const { data: vehicles } = useQuery({
+    queryKey: [...QUERY_KEYS.VEHICLES, page_size, page],
+    queryFn: () =>
+      getCompanyVehicles(companyId, { page: page, page_size: page_size }),
+  });
 
   const handleDeleteClick = (orderId: string | null) => {
     setSelectedCompanyId(orderId);
@@ -124,7 +53,7 @@ const VehiclesTab = () => {
   };
 
   const columns = [
-    columnHelper.accessor("driver_id", {
+    columnHelper.accessor("id", {
       header: () => (
         <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
           Code
@@ -138,7 +67,7 @@ const VehiclesTab = () => {
         </div>
       ),
     }),
-    columnHelper.accessor("company_name", {
+    columnHelper.accessor("plate_number", {
       header: () => (
         <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
           Plate number
@@ -152,7 +81,7 @@ const VehiclesTab = () => {
         </div>
       ),
     }),
-    columnHelper.accessor("lifetime", {
+    columnHelper.accessor("model", {
       header: () => (
         <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
           Model
@@ -164,7 +93,7 @@ const VehiclesTab = () => {
         </div>
       ),
     }),
-    columnHelper.accessor("vehicle", {
+    columnHelper.accessor("brand", {
       header: () => (
         <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
           Brand
@@ -176,7 +105,7 @@ const VehiclesTab = () => {
         </div>
       ),
     }),
-    columnHelper.accessor("email", {
+    columnHelper.accessor("year", {
       header: () => (
         <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
           Date added
@@ -188,18 +117,18 @@ const VehiclesTab = () => {
         </div>
       ),
     }),
-    columnHelper.accessor("status", {
+    columnHelper.accessor("is_active", {
       header: () => (
         <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
           State
         </p>
       ),
       cell: (info) => {
-        const value =
-          info.getValue().charAt(0).toUpperCase() + info.getValue().slice(1);
+        const isActive = info.getValue() as boolean;
+        const value = isActive ? "In Use" : "Out of Service";
 
-        const successStatuses = ["Online"];
-        const dangerStatuses = ["Offline"];
+        const successStatuses = ["In Use"];
+        const dangerStatuses = ["Out of Service"];
 
         return (
           <div
@@ -212,7 +141,7 @@ const VehiclesTab = () => {
                 : "text-black border-black"
             )}
           >
-            <p className="text-sm">{value || "null"}</p>
+            <p className="text-sm">{value}</p>
           </div>
         );
       },
@@ -269,15 +198,15 @@ const VehiclesTab = () => {
       <Table
         noDataClassName="h-[486px]"
         className="mt-5"
-        data={paginatedData}
+        data={vehicles?.items ?? []}
         columns={columns}
       />
 
       <Pagination
-        totalCount={mockData.length}
-        limit={limit}
-        offset={offset}
-        isDataAvailable={mockData?.length >= limit}
+        totalCount={vehicles?.count}
+        limit={page_size}
+        offset={page}
+        isDataAvailable={(vehicles?.items?.length ?? 0) >= page_size}
       />
     </div>
   );
