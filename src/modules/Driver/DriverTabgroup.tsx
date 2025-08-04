@@ -6,36 +6,36 @@ import { useMemo } from "react";
 import cn from "@/utils/cn";
 import DriverTable from "./DriverTable";
 
-const tabs = [
-  {
-    title: "Online Drivers",
-    mobileTitle: "Online Driver’s List",
-    key: "online",
-    content: (
-      <>
-        <Heading title="Online Driver’s List" />
-
-        <DriverTable filterByStatus="Online" className={"mt-5"} />
-      </>
-    ),
-  },
-  {
-    title: "All Drivers",
-    mobileTitle: "All Driver’s List",
-    key: "all",
-    content: (
-      <>
-        <Heading title="Order’s List" />
-        <DriverTable className={"mt-5"} />
-      </>
-    ),
-  },
-];
-
 const DriverTabgroup = () => {
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
+
+  const tabs = [
+    {
+      title: "Online Drivers",
+      mobileTitle: "Online Driver’s List",
+      key: "online",
+      content: (
+        <>
+          <Heading title="Online Driver’s List" />
+
+          <DriverTable filterByStatus={true} className={"mt-5"} />
+        </>
+      ),
+    },
+    {
+      title: "All Drivers",
+      mobileTitle: "All Driver’s List",
+      key: "all",
+      content: (
+        <>
+          <Heading title="Order’s List" />
+          <DriverTable className={"mt-5"} />
+        </>
+      ),
+    },
+  ];
 
   const activeTab = searchParams.get("tab") || tabs[0].key;
 

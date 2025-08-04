@@ -1,0 +1,12 @@
+import { PaginatedResponse } from "@/schema/base";
+import { instance } from "./instance";
+import { Driver } from "@/schema/drivers";
+
+export async function getDrivers(params?: {
+  page: number;
+  page_size: number | null;
+}): Promise<PaginatedResponse<Driver>> {
+  return await instance.get(`/support/drivers/`, {
+    params,
+  });
+}

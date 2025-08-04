@@ -14,82 +14,19 @@ import BasicMemberIcon from "public/icons/layers.svg";
 import NoDataImage from "public/img/no-driver.png";
 import TrashModal from "../Shared/TrashModal";
 import BurgerMenu from "../Shared/BurgerMenu";
+import { Driver } from "@/schema/drivers";
+import { useQuery } from "@tanstack/react-query";
+import { QUERY_KEYS } from "@/constants/keys";
+import { getDrivers } from "@/services/api/driver";
 
 const columnHelper = createColumnHelper<any>();
 
-export const mockData = [
-  {
-    driver_id: "DRV001",
-    status: "online",
-    company: "Bolt Logistics",
-    partner: "Gold Member",
-    lifetime: 1402,
-    phone: "+1 (555) 123-4567",
-  },
-  {
-    driver_id: "DRV002",
-    status: "offline",
-    company: "QuickMove",
-    partner: "Business Member",
-    lifetime: 839,
-    phone: "+1 (555) 987-6543",
-  },
-  {
-    driver_id: "DRV003",
-    status: "online",
-    company: "GreenGo",
-    partner: "Basic Member",
-    lifetime: 652,
-    phone: "+1 (555) 222-3344",
-  },
-  {
-    driver_id: "DRV004",
-    status: "offline",
-    company: "FastFleet",
-    partner: "Gold Member",
-    lifetime: 2020,
-    phone: "+1 (555) 111-2233",
-  },
-  {
-    driver_id: "DRV005",
-    status: "offline",
-    company: "EcoTrans",
-    partner: "Business Member",
-    lifetime: 453,
-    phone: "johndoe@example.com",
-  },
-  {
-    driver_id: "DRV006",
-    status: "online",
-    company: "ZoomRides",
-    partner: "Basic Member",
-    lifetime: 1376,
-    phone: "driver.zoomer@transport.com",
-  },
-  {
-    driver_id: "DRV007",
-    status: "online",
-    company: "RocketDelivery",
-    partner: "Gold Member",
-    lifetime: 710,
-    phone: "+1 (555) 444-5566",
-  },
-  {
-    driver_id: "DRV008",
-    status: "offline",
-    company: "UrbanMovers",
-    partner: "Business Member",
-    lifetime: 935,
-    phone: "urban.driver@email.com",
-  },
-];
-
 const DriverTable = ({
   className,
-  filterByStatus,
+  filterByStatus = false,
 }: {
   className?: String;
-  filterByStatus?: string;
+  filterByStatus?: boolean;
 }) => {
   const params = useSearchParams();
   const router = useRouter();
@@ -98,18 +35,22 @@ const DriverTable = ({
     null
   );
 
-  const limit = params.get("limit") ? parseInt(params.get("limit")!) : 8;
-  const offset = params.get("offset") ? parseInt(params.get("offset")!) : 0;
+  const page_size = params.get("limit") ? parseInt(params.get("limit")!) : 8;
+  const page = params.get("offset") ? parseInt(params.get("offset")!) : 0;
 
-  let filteredData = mockData;
-
-  if (filterByStatus) {
-    filteredData = mockData.filter(
-      (item) => item.status.toLowerCase() === filterByStatus.toLowerCase()
-    );
-  }
-
-  const paginatedData = filteredData.slice(offset, offset + limit);
+  const { data: drivers, isLoading } = useQuery({
+    queryKey: [...QUERY_KEYS.DRIVERS, page, page_size, filterByStatus],
+    queryFn: () => getDrivers({ page, page_size }),
+    select: (data) => {
+      if (!filterByStatus) return data;
+      const filteredItems = data.items.filter((driver) => driver?.is_online);
+      return {
+        ...data,
+        items: filteredItems,
+        count: filteredItems.length,
+      };
+    },
+  });
 
   const handleDeleteClick = (orderId: string | null) => {
     setSelectedCompanyId(orderId);
@@ -122,7 +63,7 @@ const DriverTable = ({
   };
 
   const columns = [
-    columnHelper.accessor("driver_id", {
+    columnHelper.accessor("id", {
       header: () => (
         <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
           Driver ID
@@ -136,31 +77,26 @@ const DriverTable = ({
         </div>
       ),
     }),
-    columnHelper.accessor("status", {
+    columnHelper.accessor("is_online", {
       header: () => (
         <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
           Status
         </p>
       ),
       cell: (info) => {
-        const value =
-          info.getValue().charAt(0).toUpperCase() + info.getValue().slice(1);
-
-        const successStatuses = ["Online"];
-        const dangerStatuses = ["Offline"];
+        const isOnline = info.getValue();
+        const value = isOnline ? "Online" : "Offline";
 
         return (
           <div
             className={cn(
               "flex items-center w-fit px-2.5 py-1.5 border rounded-lg",
-              successStatuses.includes(value)
+              isOnline
                 ? "text-success border-success"
-                : dangerStatuses.includes(value)
-                ? "text-danger border-danger"
-                : "text-black border-black"
+                : "text-danger border-danger"
             )}
           >
-            <p className="text-sm">{value || "null"}</p>
+            <p className="text-sm">{value}</p>
           </div>
         );
       },
@@ -179,53 +115,41 @@ const DriverTable = ({
         </div>
       ),
     }),
-    columnHelper.accessor("partner", {
+    columnHelper.accessor("current_vehicle", {
       header: () => (
         <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
-          Account Tier
-        </p>
-      ),
-      cell: (info) => {
-        const value = info.getValue();
-        const tierIcons: Record<string, JSX.Element> = {
-          "Gold Member": <GoldMemberIcon className="text-[#FFD700]" />,
-          "Business Member": <BusinessMemberIcon className="text-[#00BFFF]" />,
-          "Basic Member": <BasicMemberIcon className="text-[#9CA3AF]" />,
-        };
-
-        return (
-          <div className="flex items-center gap-1 whitespace-nowrap">
-            {tierIcons[value] ?? null}
-            <span className="text-sm text-black">{value ?? "-"}</span>
-          </div>
-        );
-      },
-    }),
-    columnHelper.accessor("lifetime", {
-      header: () => (
-        <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
-          Lifetime Trip
+          Vehicle(model-year-color)
         </p>
       ),
       cell: (info) => (
         <div className="whitespace-nowrap">
-          <p className="text-sm text-black">
-            {info.getValue() === null ? "-" : info.getValue()}
-          </p>
+          <p className="text-sm text-black">{info.getValue()}</p>
         </div>
       ),
     }),
-    columnHelper.accessor("phone", {
+    columnHelper.accessor((row) => row.user.email, {
+      id: "email",
       header: () => (
         <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
-          Phone/Email
+          Email
         </p>
       ),
       cell: (info) => (
         <div className="whitespace-nowrap">
-          <p className="text-sm text-black">
-            {info.getValue() === null ? "-" : info.getValue()}
-          </p>
+          <p className="text-sm text-black">{info.getValue()}</p>
+        </div>
+      ),
+    }),
+    columnHelper.accessor((row) => row.user.phone_number, {
+      id: "phone_number",
+      header: () => (
+        <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
+          Phone
+        </p>
+      ),
+      cell: (info) => (
+        <div className="whitespace-nowrap">
+          <p className="text-sm text-black">{info.getValue()}</p>
         </div>
       ),
     }),
@@ -233,7 +157,7 @@ const DriverTable = ({
       id: "actions",
       header: () => null,
       cell: ({ row }) => {
-        const driverId = row.original.driver_id;
+        const driverId = row.original.id;
 
         return (
           <div className="flex items-center gap-3">
@@ -271,17 +195,18 @@ const DriverTable = ({
   return (
     <div className={cn(className)}>
       <Table
+        isLoading={isLoading}
         noData={NoDataImage}
         noDataClassName="h-[486px]"
         className="mt-5"
-        data={paginatedData}
+        data={drivers?.items ?? []}
         columns={columns}
       />
       <Pagination
-        totalCount={mockData.length}
-        limit={limit}
-        offset={offset}
-        isDataAvailable={mockData?.length >= limit}
+        totalCount={drivers?.count}
+        limit={page_size}
+        offset={page}
+        isDataAvailable={(drivers?.items?.length ?? 0) >= page_size}
       />
     </div>
   );

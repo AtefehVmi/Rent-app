@@ -4,4 +4,5 @@ export const QUERY_KEYS = {
   EMPLOYEES: ["employees"],
   VEHICLES: ["vehicles"],
   COMPANY_DRIVERS: ["company_drivers"],
+  DRIVERS: ["drivers"],
 };

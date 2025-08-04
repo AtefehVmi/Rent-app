@@ -230,8 +230,8 @@ const ActiveDriversContent = () => {
       id: "actions",
       header: () => null,
       cell: ({ row }) => {
-        const driverId = row.original.driver_id;
-        const companyName = row.original.company_name;
+        const driverId = row.original.id;
+        const companyName = row.original.company;
 
         const encodedCompanyName = encodeURIComponent(companyName);
 
