@@ -52,12 +52,9 @@ const CompanyDetailsContent = ({
             <>
               <div className="grid md:grid-cols-3 gap-4">
                 <SkeletonField label="Company's Name" />
-                <SkeletonField label="Brand" />
+                <SkeletonField label="Company's ID" />
                 <SkeletonField label="Type" />
-              </div>
-              <div className="grid md:grid-cols-2 gap-4 mt-8">
-                <SkeletonField label="Staff No" />
-                <SkeletonField label="Partner Tier" />
+                <SkeletonField label="Phone number" />
               </div>
             </>
           ) : (
@@ -69,17 +66,24 @@ const CompanyDetailsContent = ({
                   inputColor={true}
                   label="Company's Name"
                 />
-                <InputText readOnly inputColor={true} label="Brand" />
+                <InputText
+                  value={data?.id}
+                  readOnly
+                  inputColor={true}
+                  label="Company's ID"
+                />
                 <InputText
                   readOnly
                   value={data?.company_type}
                   inputColor={true}
                   label="Type"
                 />
-              </div>
-              <div className="grid md:grid-cols-2 gap-4 mt-8">
-                <InputText readOnly inputColor={true} label="Staff No" />
-                <InputText readOnly inputColor={true} label="Partner Tier" />
+                <InputText
+                  value={data?.tel_number}
+                  readOnly
+                  inputColor={true}
+                  label="Phone number"
+                />
               </div>
             </>
           )}
