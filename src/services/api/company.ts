@@ -2,7 +2,7 @@ import { Company, Employee } from "@/schema/companys";
 import { instance } from "./instance";
 import { PaginatedResponse } from "@/schema/base";
 
-export async function getCompaniesList(params: {
+export async function getCompaniesList(params?: {
   page: number;
   page_size: number | null;
 }): Promise<PaginatedResponse<Company>> {

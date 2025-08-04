@@ -17,22 +17,18 @@ export interface Employee {
 }
 
 export interface Company {
-  results: {
-    vehicles: Vehicles[];
-    employees: Employee[];
-    id: number;
-    name: string;
-    company_type: number;
-    registeration_number: string;
-    vat_number: string;
-    tel_number: string;
-    city: string;
-    zip_code: string;
-    street: string;
-    is_Active: boolean;
-    created: string;
-    updated: string;
-  }[];
-  total: number;
-  per_page: number;
+  vehicles: Vehicles[];
+  employees: Employee[];
+  id: number;
+  name: string;
+  company_type: number;
+  registeration_number: string;
+  vat_number: string;
+  tel_number: string;
+  city: string;
+  zip_code: string;
+  street: string;
+  is_Active: boolean;
+  created: string;
+  updated: string;
 }

@@ -5,26 +5,39 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useMemo } from "react";
 import CompanyDetailsContent from "./CompanyDetialsContent";
 import ActiveDriversContent from "./ActiveDriversContent";
-
-const tabs = [
-  {
-    title: "Details",
-    mobileTitle: "Company’s List > Company Details",
-    key: "details",
-    content: <CompanyDetailsContent />,
-  },
-  {
-    title: "Active Drivers",
-    mobileTitle: "Company’s List > Company Details > Active Drivers",
-    key: "active_drivers",
-    content: <ActiveDriversContent />,
-  },
-];
+import { QUERY_KEYS } from "@/constants/keys";
+import { getCompaniesList } from "@/services/api/company";
+import { useQuery } from "@tanstack/react-query";
 
 const CompanyTabgroup = () => {
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
+
+  const id = pathname.split("/").pop();
+  const companyId = Number(id);
+
+  const { data: company, isLoading } = useQuery({
+    queryKey: QUERY_KEYS.COMPANY_INFO,
+    queryFn: () => getCompaniesList(),
+    select: (data) =>
+      data?.items.find((company) => company.id === companyId) ?? null,
+  });
+
+  const tabs = [
+    {
+      title: "Details",
+      mobileTitle: "Company’s List > Company Details",
+      key: "details",
+      content: <CompanyDetailsContent data={company} isLoading={isLoading} />,
+    },
+    {
+      title: "Active Drivers",
+      mobileTitle: "Company’s List > Company Details > Active Drivers",
+      key: "active_drivers",
+      content: <ActiveDriversContent />,
+    },
+  ];
 
   const activeTab = searchParams.get("tab") || tabs[0].key;
 

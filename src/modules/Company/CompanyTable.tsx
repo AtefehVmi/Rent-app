@@ -141,7 +141,7 @@ const CompanyTable = ({ className }: { className?: String }) => {
       id: "actions",
       header: () => null,
       cell: ({ row }) => {
-        const companyId = row.original.company;
+        const companyId = row.original.id;
 
         return (
           <div className="flex items-center gap-3">
