@@ -20,7 +20,7 @@ const CompanyTabgroup = () => {
   const companyId = Number(id);
 
   const { data: company, isLoading } = useQuery({
-    queryKey: QUERY_KEYS.COMPANY_INFO,
+    queryKey: QUERY_KEYS.COMPANIES,
     queryFn: () => getCompaniesList(),
     select: (data) =>
       data?.items.find((company) => company.id === companyId) ?? null,

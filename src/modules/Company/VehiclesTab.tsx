@@ -36,7 +36,7 @@ const VehiclesTab = () => {
   const page_size = params.get("limit") ? parseInt(params.get("limit")!) : 10;
   const page = params.get("offset") ? parseInt(params.get("offset")!) : 1;
 
-  const { data: vehicles } = useQuery({
+  const { data: vehicles, isLoading } = useQuery({
     queryKey: [...QUERY_KEYS.VEHICLES, page_size, page],
     queryFn: () =>
       getCompanyVehicles(companyId, { page: page, page_size: page_size }),
@@ -196,6 +196,7 @@ const VehiclesTab = () => {
       />
 
       <Table
+        isLoading={isLoading}
         noDataClassName="h-[486px]"
         className="mt-5"
         data={vehicles?.items ?? []}

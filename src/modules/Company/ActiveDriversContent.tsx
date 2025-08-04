@@ -108,8 +108,8 @@ const ActiveDriversContent = () => {
     null
   );
 
-  const limit = params.get("limit") ? parseInt(params.get("limit")!) : 8;
-  const offset = params.get("offset") ? parseInt(params.get("offset")!) : 0;
+  const limit = params.get("limit") ? parseInt(params.get("limit")!) : 10;
+  const offset = params.get("offset") ? parseInt(params.get("offset")!) : 1;
 
   const paginatedData = mockData.slice(offset, offset + limit);
 

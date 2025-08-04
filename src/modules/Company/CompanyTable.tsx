@@ -30,7 +30,7 @@ const CompanyTable = ({ className }: { className?: String }) => {
   const page = params.get("offset") ? parseInt(params.get("offset")!) : 1;
 
   const { data: companies } = useQuery({
-    queryKey: [...QUERY_KEYS.COMPANY_INFO, page],
+    queryKey: [...QUERY_KEYS.COMPANIES, page],
     queryFn: () => getCompaniesList({ page: page, page_size: page_size }),
   });
 
@@ -45,10 +45,10 @@ const CompanyTable = ({ className }: { className?: String }) => {
   };
 
   const columns = [
-    columnHelper.accessor("name", {
+    columnHelper.accessor("id", {
       header: () => (
         <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
-          Company’s Name
+          Company’s ID
         </p>
       ),
       cell: (info) => (
@@ -59,10 +59,10 @@ const CompanyTable = ({ className }: { className?: String }) => {
         </div>
       ),
     }),
-    columnHelper.accessor("brand", {
+    columnHelper.accessor("name", {
       header: () => (
         <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
-          Brand
+          Company’s Name
         </p>
       ),
       cell: (info) => (
@@ -87,52 +87,16 @@ const CompanyTable = ({ className }: { className?: String }) => {
         </div>
       ),
     }),
-    columnHelper.accessor("staff_no", {
+    columnHelper.accessor("tel_number", {
       header: () => (
         <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
-          Staff No
+          Phone number
         </p>
       ),
       cell: (info) => (
         <div className="whitespace-nowrap">
           <p className="text-sm text-black">
-            {info.getValue() === null ? "-" : info.getValue()}
-          </p>
-        </div>
-      ),
-    }),
-    columnHelper.accessor("partner", {
-      header: () => (
-        <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
-          Partner Tier
-        </p>
-      ),
-      cell: (info) => {
-        const value = info.getValue();
-        const tierIcons: Record<string, JSX.Element> = {
-          "Gold Member": <GoldMemberIcon className="text-[#FFD700]" />,
-          "Business Member": <BusinessMemberIcon className="text-[#00BFFF]" />,
-          "Basic Member": <BasicMemberIcon className="text-[#9CA3AF]" />,
-        };
-
-        return (
-          <div className="flex items-center gap-1 whitespace-nowrap">
-            {tierIcons[value] ?? null}
-            <span className="text-sm text-black">{value ?? "-"}</span>
-          </div>
-        );
-      },
-    }),
-    columnHelper.accessor("active_driver", {
-      header: () => (
-        <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
-          Active Drivers
-        </p>
-      ),
-      cell: (info) => (
-        <div className="whitespace-nowrap">
-          <p className="text-sm text-black">
-            {info.getValue() === null ? "-" : info.getValue()}
+            {info.getValue() === null || " " ? "-" : info.getValue()}
           </p>
         </div>
       ),

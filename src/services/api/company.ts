@@ -17,7 +17,7 @@ export async function getCompanyEmployees(
     page: number;
     page_size: number | null;
   }
-): Promise<Employee> {
+): Promise<PaginatedResponse<Employee>> {
   return await instance.get(`/support/companies/${id}/employees/`, {
     params,
   });
