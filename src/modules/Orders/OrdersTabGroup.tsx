@@ -14,11 +14,6 @@ const OrdersTabGroup = () => {
   const router = useRouter();
   const pathname = usePathname();
 
-  const { data: orders, isLoading } = useQuery({
-    queryKey: QUERY_KEYS.ORDERS,
-    queryFn: () => getOrdersList(),
-  });
-
   const tabs = [
     {
       title: "On Going Orders",
@@ -28,12 +23,7 @@ const OrdersTabGroup = () => {
         <>
           <Heading title="On Going Order’s List" />
 
-          <OrdersTable
-            isLoading={isLoading}
-            data={orders}
-            filterByStatus="ON_HOLD"
-            className={"mt-5"}
-          />
+          <OrdersTable filterByStatus="ON_HOLD" className={"mt-5"} />
         </>
       ),
     },
@@ -53,7 +43,7 @@ const OrdersTabGroup = () => {
             ]}
             title="Order’s List"
           />
-          <OrdersTable isLoading={isLoading} data={orders} className={"mt-5"} />
+          <OrdersTable className={"mt-5"} />
         </>
       ),
     },

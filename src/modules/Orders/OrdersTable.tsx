@@ -9,28 +9,44 @@ import EyeIcon from "public/icons/eye.svg";
 import TrashIcon from "public/icons/trash.svg";
 import TrashModal from "../Shared/TrashModal";
 import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { QUERY_KEYS } from "@/constants/keys";
+import { getOrdersList } from "@/services/api/order";
 
 const columnHelper = createColumnHelper<any>();
 
 const OrdersTable = ({
   className,
   filterByStatus,
-  data,
-  isLoading,
 }: {
   className?: String;
   filterByStatus?: string;
-  data: any;
-  isLoading?: boolean;
 }) => {
   const params = useSearchParams();
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [selectedOrderId, setSelectedOrderId] = useState<string | null>(null);
-  console.log(data);
 
-  const limit = params.get("limit") ? parseInt(params.get("limit")!) : 10;
-  const offset = params.get("offset") ? parseInt(params.get("offset")!) : 1;
+  const page_size = params.get("limit") ? parseInt(params.get("limit")!) : 10;
+  const page = params.get("offset") ? parseInt(params.get("offset")!) : 1;
+
+  const { data: orders, isLoading } = useQuery({
+    queryKey: [...QUERY_KEYS.ORDERS, page, page_size, filterByStatus],
+    queryFn: () => getOrdersList({ page, page_size }),
+    select: (data) => {
+      if (filterByStatus === "ON_HOLD") {
+        const filteredItems = data.items.filter(
+          (item) => item.status === "ON_HOLD"
+        );
+        return {
+          ...data,
+          items: filteredItems,
+          count: filteredItems.length,
+        };
+      }
+      return data;
+    },
+  });
 
   const handleDeleteClick = (orderId: string | null) => {
     setSelectedOrderId(orderId);
@@ -202,15 +218,15 @@ const OrdersTable = ({
       <Table
         noDataClassName="h-[432px] md:h-[486px]"
         className="mt-5"
-        data={data ?? []}
+        data={orders?.items ?? []}
         columns={columns}
         isLoading={isLoading}
       />
       <Pagination
-        totalCount={data?.length}
-        limit={limit}
-        offset={offset}
-        isDataAvailable={data?.length >= limit}
+        totalCount={orders?.count}
+        limit={page_size}
+        offset={page}
+        isDataAvailable={(orders?.items?.length ?? 0) >= page_size}
       />
     </div>
   );
