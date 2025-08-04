@@ -12,101 +12,11 @@ import BusinessMemberIcon from "public/icons/badge.svg";
 import BasicMemberIcon from "public/icons/layers.svg";
 import { JSX, useState } from "react";
 import TrashModal from "../Shared/TrashModal";
+import { useQuery } from "@tanstack/react-query";
+import { QUERY_KEYS } from "@/constants/keys";
+import { getCompaniesList } from "@/services/api/company";
 
 const columnHelper = createColumnHelper<any>();
-
-const mockData = [
-  {
-    company: "Alpha Inc.",
-    brand: "AlphaBrand",
-    type: "Technology",
-    staff_no: 120,
-    partner: "Gold Member",
-    active_driver: 34,
-    order_id: "1001",
-  },
-  {
-    company: "Beta Corp.",
-    brand: "BetaLine",
-    type: "Logistics",
-    staff_no: 85,
-    partner: "Business Member",
-    active_driver: 27,
-    order_id: "1002",
-  },
-  {
-    company: "Gamma LLC",
-    brand: "GammaGear",
-    type: "Retail",
-    staff_no: 200,
-    partner: "Basic Member",
-    active_driver: 58,
-    order_id: "1003",
-  },
-  {
-    company: "Delta Co.",
-    brand: "DeltaForce",
-    type: "Manufacturing",
-    staff_no: 95,
-    partner: "Basic Member",
-    active_driver: 19,
-    order_id: "1004",
-  },
-  {
-    company: "Epsilon Ltd.",
-    brand: "EpsiTech",
-    type: "Consulting",
-    staff_no: 60,
-    partner: "Gold Member",
-    active_driver: 12,
-    order_id: "1005",
-  },
-  {
-    company: "Zeta Systems",
-    brand: "ZetaNet",
-    type: "Networking",
-    staff_no: 140,
-    partner: "Business Member",
-    active_driver: 49,
-    order_id: "1006",
-  },
-  {
-    company: "Eta Group",
-    brand: "EtaEdge",
-    type: "Finance",
-    staff_no: 210,
-    partner: "Gold Member",
-    active_driver: 71,
-    order_id: "1007",
-  },
-  {
-    company: "Theta Ltd.",
-    brand: "ThetaX",
-    type: "Healthcare",
-    staff_no: 75,
-    partner: "Business Member",
-    active_driver: 20,
-    order_id: "1008",
-  },
-  {
-    company: "Iota Enterprises",
-    brand: "IotaInnovate",
-    type: "Biotech",
-    staff_no: 50,
-    partner: "Basic Member",
-    active_driver: 5,
-    order_id: "1009",
-  },
-  {
-    company: "Kappa Inc.",
-    brand: "KappaWorks",
-    type: "Education",
-    staff_no: 130,
-    partner: "Gold Member",
-    active_driver: 38,
-    order_id: "1010",
-  },
-];
 
 const CompanyTable = ({ className }: { className?: String }) => {
   const params = useSearchParams();
@@ -117,9 +27,12 @@ const CompanyTable = ({ className }: { className?: String }) => {
   );
 
   const limit = params.get("limit") ? parseInt(params.get("limit")!) : 8;
-  const offset = params.get("offset") ? parseInt(params.get("offset")!) : 0;
+  const page = params.get("offset") ? parseInt(params.get("offset")!) : 1;
 
-  const paginatedData = mockData.slice(offset, offset + limit);
+  const { data: companies } = useQuery({
+    queryKey: QUERY_KEYS.COMPANY_INFO,
+    queryFn: () => getCompaniesList({ page: page, page_size: limit }),
+  });
 
   const handleDeleteClick = (orderId: string | null) => {
     setSelectedCompanyId(orderId);
@@ -132,7 +45,7 @@ const CompanyTable = ({ className }: { className?: String }) => {
   };
 
   const columns = [
-    columnHelper.accessor("company", {
+    columnHelper.accessor("name", {
       header: () => (
         <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
           Company’s Name
@@ -160,7 +73,7 @@ const CompanyTable = ({ className }: { className?: String }) => {
         </div>
       ),
     }),
-    columnHelper.accessor("type", {
+    columnHelper.accessor("company_type", {
       header: () => (
         <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
           Type
@@ -263,14 +176,14 @@ const CompanyTable = ({ className }: { className?: String }) => {
       <Table
         noDataClassName="h-[486px]"
         className="mt-5"
-        data={paginatedData}
+        data={companies?.items ?? []}
         columns={columns}
       />
       <Pagination
-        totalCount={mockData.length}
+        totalCount={companies?.count}
         limit={limit}
-        offset={offset}
-        isDataAvailable={mockData?.length >= limit}
+        offset={page}
+        isDataAvailable={(companies?.items?.length ?? 0) >= limit}
       />
     </div>
   );
