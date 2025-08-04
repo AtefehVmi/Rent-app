@@ -3,6 +3,7 @@ import "./globals.css";
 import { Roboto } from "next/font/google";
 import { Suspense } from "react";
 import { ToastContainer } from "react-toastify";
+import { ReactQueryClientProvider } from "@/providers";
 
 const roboto = Roboto({
   subsets: ["latin"],
@@ -26,7 +27,9 @@ export default function RootLayout({
       <body className={`${roboto.variable} antialiased`}>
         <ToastContainer position="bottom-center" autoClose={5000} />
 
-        <Suspense>{children}</Suspense>
+        <Suspense>
+          <ReactQueryClientProvider>{children}</ReactQueryClientProvider>
+        </Suspense>
       </body>
     </html>
   );
