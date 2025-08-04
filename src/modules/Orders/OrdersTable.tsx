@@ -29,18 +29,8 @@ const OrdersTable = ({
   const [selectedOrderId, setSelectedOrderId] = useState<string | null>(null);
   console.log(data);
 
-  const limit = params.get("limit") ? parseInt(params.get("limit")!) : 8;
-  const offset = params.get("offset") ? parseInt(params.get("offset")!) : 0;
-
-  // let filteredData = data;
-
-  // if (filterByStatus) {
-  //   filteredData = data?.filter(
-  //     (item: any) => item.status.toLowerCase() === filterByStatus.toLowerCase()
-  //   );
-  // }
-
-  // const paginatedData = filteredData?.slice(offset, offset + limit);
+  const limit = params.get("limit") ? parseInt(params.get("limit")!) : 10;
+  const offset = params.get("offset") ? parseInt(params.get("offset")!) : 1;
 
   const handleDeleteClick = (orderId: string | null) => {
     setSelectedOrderId(orderId);

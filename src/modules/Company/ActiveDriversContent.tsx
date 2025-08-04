@@ -3,7 +3,7 @@
 import Table from "@/components/Table";
 import Heading from "../Shared/Heading";
 import { createColumnHelper } from "@tanstack/react-table";
-import { useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import EyeIcon from "public/icons/eye.svg";
 import TrashIcon from "public/icons/trash.svg";
 import cn from "@/utils/cn";
@@ -14,6 +14,9 @@ import BasicMemberIcon from "public/icons/layers.svg";
 import { JSX, useState } from "react";
 import TrashModal from "../Shared/TrashModal";
 import DotsIcon from "public/icons/menu-dots.svg";
+import { useQuery } from "@tanstack/react-query";
+import { QUERY_KEYS } from "@/constants/keys";
+import { getCompanyDrivers } from "@/services/api/company";
 
 const columnHelper = createColumnHelper<any>();
 
@@ -102,16 +105,25 @@ const mockData = [
 
 const ActiveDriversContent = () => {
   const params = useSearchParams();
+  const pathname = usePathname();
   const router = useRouter();
+
   const [open, setOpen] = useState(false);
   const [selectedCompanyId, setSelectedCompanyId] = useState<string | null>(
     null
   );
 
-  const limit = params.get("limit") ? parseInt(params.get("limit")!) : 10;
-  const offset = params.get("offset") ? parseInt(params.get("offset")!) : 1;
+  const id = pathname.split("/").pop();
+  const companyId = Number(id);
 
-  const paginatedData = mockData.slice(offset, offset + limit);
+  const page_size = params.get("limit") ? parseInt(params.get("limit")!) : 10;
+  const page = params.get("offset") ? parseInt(params.get("offset")!) : 1;
+
+  const { data: drivers, isLoading } = useQuery({
+    queryKey: [...QUERY_KEYS.COMPANY_DRIVERS, companyId, page, page_size],
+    queryFn: () =>
+      getCompanyDrivers(companyId, { page: page, page_size: page_size }),
+  });
 
   const handleDeleteClick = (orderId: string | null) => {
     setSelectedCompanyId(orderId);
@@ -124,7 +136,7 @@ const ActiveDriversContent = () => {
   };
 
   const columns = [
-    columnHelper.accessor("driver_id", {
+    columnHelper.accessor("id", {
       header: () => (
         <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
           Driver ID
@@ -138,36 +150,31 @@ const ActiveDriversContent = () => {
         </div>
       ),
     }),
-    columnHelper.accessor("status", {
+    columnHelper.accessor("is_online", {
       header: () => (
         <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
-          Status Badge
+          Status
         </p>
       ),
       cell: (info) => {
-        const value =
-          info.getValue().charAt(0).toUpperCase() + info.getValue().slice(1);
-
-        const successStatuses = ["Online"];
-        const dangerStatuses = ["Offline"];
+        const isOnline = info.getValue();
+        const value = isOnline ? "Online" : "Offline";
 
         return (
           <div
             className={cn(
               "flex items-center w-fit px-2.5 py-1.5 border rounded-lg",
-              successStatuses.includes(value)
+              isOnline
                 ? "text-success border-success"
-                : dangerStatuses.includes(value)
-                ? "text-danger border-danger"
-                : "text-black border-black"
+                : "text-danger border-danger"
             )}
           >
-            <p className="text-sm">{value || "null"}</p>
+            <p className="text-sm">{value}</p>
           </div>
         );
       },
     }),
-    columnHelper.accessor("company_name", {
+    columnHelper.accessor("company", {
       header: () => (
         <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
           Company Name
@@ -181,41 +188,7 @@ const ActiveDriversContent = () => {
         </div>
       ),
     }),
-    columnHelper.accessor("account_tier", {
-      header: () => (
-        <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
-          Account Tier
-        </p>
-      ),
-      cell: (info) => {
-        const value = info.getValue();
-        const tierIcons: Record<string, JSX.Element> = {
-          "Gold Member": <GoldMemberIcon className="text-[#FFD700]" />,
-          "Business Member": <BusinessMemberIcon className="text-[#00BFFF]" />,
-          "Basic Member": <BasicMemberIcon className="text-[#9CA3AF]" />,
-        };
-
-        return (
-          <div className="flex items-center gap-1 whitespace-nowrap">
-            {tierIcons[value] ?? null}
-            <span className="text-sm text-black">{value ?? "-"}</span>
-          </div>
-        );
-      },
-    }),
-    columnHelper.accessor("lifetime", {
-      header: () => (
-        <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
-          Lifetime Trip
-        </p>
-      ),
-      cell: (info) => (
-        <div className="whitespace-nowrap">
-          <p className="text-sm text-black">{info.getValue()}</p>
-        </div>
-      ),
-    }),
-    columnHelper.accessor("vehicle", {
+    columnHelper.accessor("current_vehicle", {
       header: () => (
         <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
           Vehicle(model-year-color)
@@ -227,10 +200,24 @@ const ActiveDriversContent = () => {
         </div>
       ),
     }),
-    columnHelper.accessor("email", {
+    columnHelper.accessor((row) => row.user.email, {
+      id: "email",
       header: () => (
         <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
-          Phone/Email
+          Email
+        </p>
+      ),
+      cell: (info) => (
+        <div className="whitespace-nowrap">
+          <p className="text-sm text-black">{info.getValue()}</p>
+        </div>
+      ),
+    }),
+    columnHelper.accessor((row) => row.user.phone_number, {
+      id: "phone_number",
+      header: () => (
+        <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
+          Phone
         </p>
       ),
       cell: (info) => (
@@ -298,17 +285,18 @@ const ActiveDriversContent = () => {
       />
 
       <Table
+        isLoading={isLoading}
         noDataClassName="h-[486px]"
         className="mt-5"
-        data={paginatedData}
+        data={drivers?.items ?? []}
         columns={columns}
       />
 
       <Pagination
-        totalCount={mockData.length}
-        limit={limit}
-        offset={offset}
-        isDataAvailable={mockData?.length >= limit}
+        totalCount={drivers?.count}
+        limit={page_size}
+        offset={page}
+        isDataAvailable={(drivers?.items?.length ?? 0) >= page_size}
       />
     </div>
   );
