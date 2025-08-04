@@ -29,7 +29,7 @@ const CompanyTable = ({ className }: { className?: String }) => {
   const page_size = params.get("limit") ? parseInt(params.get("limit")!) : 10;
   const page = params.get("offset") ? parseInt(params.get("offset")!) : 1;
 
-  const { data: companies } = useQuery({
+  const { data: companies, isLoading } = useQuery({
     queryKey: [...QUERY_KEYS.COMPANIES, page],
     queryFn: () => getCompaniesList({ page: page, page_size: page_size }),
   });
@@ -138,6 +138,7 @@ const CompanyTable = ({ className }: { className?: String }) => {
   return (
     <div className={cn(className)}>
       <Table
+        isLoading={isLoading}
         noDataClassName="h-[486px]"
         className="mt-5"
         data={companies?.items ?? []}
