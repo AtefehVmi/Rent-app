@@ -1,5 +1,10 @@
 import { User } from "./userSchema";
 
+interface Documents {
+  driver: number;
+  license: string;
+  identification: string;
+}
 export interface Driver {
   company: string;
   id: number;
@@ -11,4 +16,5 @@ export interface Driver {
   is_active: boolean;
   created: string;
   user: User;
+  documents: Documents;
 }
