@@ -14,7 +14,7 @@ import BasicMemberIcon from "public/icons/layers.svg";
 import NoDataImage from "public/img/no-driver.png";
 import TrashModal from "../Shared/TrashModal";
 import BurgerMenu from "../Shared/BurgerMenu";
-import { Driver } from "@/schema/drivers";
+import { Driver } from "@/schema/driverSchema";
 import { useQuery } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/constants/keys";
 import { getDrivers } from "@/services/api/driver";

@@ -1,6 +1,6 @@
 import InputText from "@/components/Input";
 import SkeletonField from "@/components/SkeletonField";
-import { Company } from "@/schema/companys";
+import { Company } from "@/schema/companySchema";
 import Image from "next/image";
 import CompanyImage from "public/img/company-image.jpg";
 

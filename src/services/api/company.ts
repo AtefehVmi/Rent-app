@@ -1,7 +1,7 @@
-import { Company, Employee, Vehicles } from "@/schema/companys";
+import { Company, Employee, Vehicles } from "@/schema/companySchema";
 import { instance } from "./instance";
 import { PaginatedResponse } from "@/schema/base";
-import { Driver } from "@/schema/drivers";
+import { Driver } from "@/schema/driverSchema";
 
 export async function getCompaniesList(params?: {
   page: number;

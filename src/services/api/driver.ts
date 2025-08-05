@@ -1,6 +1,6 @@
 import { PaginatedResponse } from "@/schema/base";
 import { instance } from "./instance";
-import { Driver } from "@/schema/drivers";
+import { Driver } from "@/schema/driverSchema";
 
 export async function getDrivers(params?: {
   page: number;

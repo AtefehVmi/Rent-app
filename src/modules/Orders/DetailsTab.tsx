@@ -1,6 +1,6 @@
 import InputText from "@/components/Input";
 import SkeletonField from "@/components/SkeletonField";
-import { Order } from "@/schema/orders";
+import { Order } from "@/schema/orderSchema";
 
 const DetailsTab = ({
   data,

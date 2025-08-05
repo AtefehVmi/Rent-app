@@ -1,4 +1,4 @@
-import { Order } from "@/schema/orders";
+import { Order } from "@/schema/orderSchema";
 import { instance } from "./instance";
 import { PaginatedResponse } from "@/schema/base";
 

@@ -11,91 +11,11 @@ import TrashModal from "../Shared/TrashModal";
 import { useState } from "react";
 import DotsMenu from "public/icons/menu-dots.svg";
 import BurgerMenu from "../Shared/BurgerMenu";
+import { useQuery } from "@tanstack/react-query";
+import { QUERY_KEYS } from "@/constants/keys";
+import { getUsers } from "@/services/api/user";
 
 const columnHelper = createColumnHelper<any>();
-
-const mockData = [
-  {
-    user_id: "USR001",
-    username: "john_doe",
-    phone: "+1234567890",
-    email: "john@example.com",
-    status: "active",
-    order_id: "ORD001",
-  },
-  {
-    user_id: "USR002",
-    username: "jane_smith",
-    phone: "+1987654321",
-    email: "jane@example.com",
-    status: "banned",
-    order_id: "ORD002",
-  },
-  {
-    user_id: "USR003",
-    username: "michael_j",
-    phone: "+1122334455",
-    email: "michael@example.com",
-    status: "inactive",
-    order_id: "ORD003",
-  },
-  {
-    user_id: "USR004",
-    username: "lucy_hale",
-    phone: "+1222333444",
-    email: "lucy@example.com",
-    status: "active",
-    order_id: "ORD004",
-  },
-  {
-    user_id: "USR005",
-    username: "kevin_w",
-    phone: "+1444555666",
-    email: "kevin@example.com",
-    status: "banned",
-    order_id: "ORD005",
-  },
-  {
-    user_id: "USR006",
-    username: "anna_k",
-    phone: "+1555666777",
-    email: "anna@example.com",
-    status: "inactive",
-    order_id: "ORD006",
-  },
-  {
-    user_id: "USR007",
-    username: "tom_r",
-    phone: "+1666777888",
-    email: "tom@example.com",
-    status: "active",
-    order_id: "ORD007",
-  },
-  {
-    user_id: "USR008",
-    username: "emily_bl",
-    phone: "+1777888999",
-    email: "emily@example.com",
-    status: "active",
-    order_id: "ORD008",
-  },
-  {
-    user_id: "USR009",
-    username: "steve_h",
-    phone: "+1888999000",
-    email: "steve@example.com",
-    status: "banned",
-    order_id: "ORD009",
-  },
-  {
-    user_id: "USR010",
-    username: "nina_c",
-    phone: "+1999000111",
-    email: "nina@example.com",
-    status: "inactive",
-    order_id: "ORD010",
-  },
-];
 
 const UsersTable = ({
   className,
@@ -109,18 +29,13 @@ const UsersTable = ({
   const [open, setOpen] = useState(false);
   const [selectedUserId, setSelectedUserId] = useState<string | null>(null);
 
-  const limit = params.get("limit") ? parseInt(params.get("limit")!) : 8;
-  const offset = params.get("offset") ? parseInt(params.get("offset")!) : 0;
+  const page_size = params.get("limit") ? parseInt(params.get("limit")!) : 10;
+  const page = params.get("offset") ? parseInt(params.get("offset")!) : 1;
 
-  let filteredData = mockData;
-
-  if (filterByStatus) {
-    filteredData = mockData.filter(
-      (item) => item.status.toLowerCase() === filterByStatus.toLowerCase()
-    );
-  }
-
-  const paginatedData = filteredData.slice(offset, offset + limit);
+  const { data: users, isLoading } = useQuery({
+    queryKey: QUERY_KEYS.USERS,
+    queryFn: () => getUsers({ page: page, page_size: page_size }),
+  });
 
   const handleDeleteClick = (orderId: string | null) => {
     setSelectedUserId(orderId);
@@ -228,14 +143,15 @@ const UsersTable = ({
       <Table
         noDataClassName="h-[486px]"
         className="mt-5"
-        data={paginatedData}
+        data={users?.items ?? []}
         columns={columns}
+        isLoading={isLoading}
       />
       <Pagination
-        totalCount={mockData.length}
-        limit={limit}
-        offset={offset}
-        isDataAvailable={mockData?.length >= limit}
+        totalCount={users?.count}
+        limit={page_size}
+        offset={page}
+        isDataAvailable={(users?.items?.length ?? 0) >= page_size}
       />
     </div>
   );
