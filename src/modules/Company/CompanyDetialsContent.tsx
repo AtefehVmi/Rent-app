@@ -1,16 +1,26 @@
+"use client";
+
 import InputText from "@/components/Input";
 import SkeletonField from "@/components/SkeletonField";
+import { QUERY_KEYS } from "@/constants/keys";
 import { Company } from "@/schema/companySchema";
+import { getCompanyDetails } from "@/services/api/company";
+import { useQuery } from "@tanstack/react-query";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import CompanyImage from "public/img/company-image.jpg";
 
-const CompanyDetailsContent = ({
-  data,
-  isLoading,
-}: {
-  data?: Company | null;
-  isLoading?: boolean;
-}) => {
+const CompanyDetailsContent = () => {
+  const pathname = usePathname();
+
+  const id = pathname.split("/").pop();
+  const companyId = Number(id);
+
+  const { data, isLoading } = useQuery({
+    queryKey: QUERY_KEYS.COMPANY_DETAILS,
+    queryFn: () => getCompanyDetails(companyId),
+  });
+
   const loading = isLoading || !data;
 
   return (

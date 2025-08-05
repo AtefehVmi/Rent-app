@@ -12,6 +12,10 @@ export async function getCompaniesList(params?: {
   });
 }
 
+export async function getCompanyDetails(id: number): Promise<Company> {
+  return await instance.get(`/support/companies/${id}/`);
+}
+
 export async function getCompanyEmployees(
   id: number,
   params?: {

@@ -16,22 +16,12 @@ const CompanyTabgroup = () => {
   const router = useRouter();
   const pathname = usePathname();
 
-  const id = pathname.split("/").pop();
-  const companyId = Number(id);
-
-  const { data: company, isLoading } = useQuery({
-    queryKey: QUERY_KEYS.COMPANIES,
-    queryFn: () => getCompaniesList(),
-    select: (data) =>
-      data?.items.find((company) => company.id === companyId) ?? null,
-  });
-
   const tabs = [
     {
       title: "Details",
       mobileTitle: "Company’s List > Company Details",
       key: "details",
-      content: <CompanyDetailsContent data={company} isLoading={isLoading} />,
+      content: <CompanyDetailsContent />,
     },
     {
       title: "Active Drivers",
