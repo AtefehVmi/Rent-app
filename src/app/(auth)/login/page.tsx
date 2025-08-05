@@ -45,7 +45,7 @@ const LoginPage = () => {
 
       const res = await loginFetch(payload);
       toast.success("Logged in successfully!");
-      router.push("/");
+      router.push("/orders");
       reset();
     } catch (error) {
       console.log("failed", error);

@@ -1,13 +1,11 @@
 "use client";
 
-import Image from "next/image";
-import UserImage from "public/img/user-image.png";
-import DotsMenuIcon from "public/icons/menu-dots.svg";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useMemo } from "react";
 import LogoImage from "public/icons/logo-black.svg";
 import SidebarMenu from "../Sidebar/SidebarMenu";
 import ProfileDropdown from "./ProfileDropdown";
+import UserAccountInfo from "./UserAccountInfo";
 
 const Navbar = () => {
   const pathname = usePathname();
@@ -90,13 +88,7 @@ const Navbar = () => {
       </div>
 
       <div className="flex items-center gap-8 pr-2.5 md:pr-6">
-        <div className="flex items-center gap-3">
-          <Image quality={100} src={UserImage} alt="" />
-          <div>
-            <p className="text-black font-medium text-base">Brad Bond</p>
-            <p className="text-xs text-gray-1000">Admin</p>
-          </div>
-        </div>
+        <UserAccountInfo />
         <ProfileDropdown />
       </div>
     </div>

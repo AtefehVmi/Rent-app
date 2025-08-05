@@ -1,10 +1,11 @@
+import { Admin } from "@/schema/authSchema";
 import axios from "axios";
 
 export async function login(params: {
   email: string;
   password: string;
   captcha?: string | null;
-}): Promise<any> {
+}): Promise<Admin> {
   const { data } = await axios.post(
     `${process.env.NEXT_PUBLIC_API_BASEURL}/users/email/sign-in/`,
     {
