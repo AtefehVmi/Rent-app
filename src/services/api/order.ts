@@ -10,3 +10,7 @@ export async function getOrdersList(params?: {
     params,
   });
 }
+
+export async function getOrderDetails(id: number): Promise<Order> {
+  return await instance.get(`/support/orders/${id}/`);
+}
