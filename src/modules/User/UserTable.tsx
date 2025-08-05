@@ -48,7 +48,7 @@ const UsersTable = ({
   };
 
   const columns = [
-    columnHelper.accessor("user_id", {
+    columnHelper.accessor("id", {
       header: () => (
         <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
           User ID
@@ -76,7 +76,7 @@ const UsersTable = ({
         </div>
       ),
     }),
-    columnHelper.accessor("phone", {
+    columnHelper.accessor("phone_number", {
       header: () => (
         <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
           Phonenumber
@@ -98,7 +98,9 @@ const UsersTable = ({
       ),
       cell: (info) => (
         <div className="whitespace-nowrap">
-          <p className="text-sm text-black">{info.getValue()}</p>
+          <p className="text-sm text-black">
+            {info.getValue() === null || "" ? "-" : info.getValue()}
+          </p>
         </div>
       ),
     }),
