@@ -117,13 +117,6 @@ const CompanyTable = ({ className }: { className?: String }) => {
               <EyeIcon className="text-gray-700 hover:text-gray-1000" />
             </button>
 
-            <button
-              onClick={() => handleDeleteClick(companyId)}
-              className="cursor-pointer"
-            >
-              <TrashIcon className="text-gray-700 hover:text-gray-1000" />
-            </button>
-
             <TrashModal
               open={open && selectedCompanyId == companyId}
               onClose={closeModal}

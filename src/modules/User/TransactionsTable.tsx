@@ -233,10 +233,6 @@ const TransactionsTable = ({
               <DownloadIcon className="text-gray-700 hover:text-gray-1000" />
             </button>
 
-            <button onClick={() => setOpen(true)} className="cursor-pointer">
-              <TrashIcon className="text-gray-700 hover:text-gray-1000" />
-            </button>
-
             <TrashModal
               open={open}
               onClose={() => setOpen(false)}

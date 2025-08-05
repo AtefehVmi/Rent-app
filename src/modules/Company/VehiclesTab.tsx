@@ -165,13 +165,6 @@ const VehiclesTab = () => {
               <EyeIcon className="text-gray-700 hover:text-gray-1000" />
             </button>
 
-            <button
-              onClick={() => handleDeleteClick(companyName)}
-              className="cursor-pointer"
-            >
-              <TrashIcon className="text-gray-700 hover:text-gray-1000" />
-            </button>
-
             <TrashModal
               open={open && selectedCompanyId == companyName}
               onClose={closeModal}

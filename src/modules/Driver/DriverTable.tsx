@@ -169,13 +169,6 @@ const DriverTable = ({
               <EyeIcon className="text-gray-700 hover:text-gray-1000" />
             </button>
 
-            <button
-              onClick={() => handleDeleteClick(driverId)}
-              className="cursor-pointer"
-            >
-              <TrashIcon className="text-gray-700 hover:text-gray-1000" />
-            </button>
-
             <BurgerMenu
               link={`/drivers/${driverId}?tab=orders`}
               userId={driverId}

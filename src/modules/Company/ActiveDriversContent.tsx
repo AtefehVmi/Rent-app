@@ -246,17 +246,8 @@ const ActiveDriversContent = () => {
             </button>
 
             <button
-              onClick={() => handleDeleteClick(companyName)}
               className="cursor-pointer"
-            >
-              <TrashIcon className="text-gray-700 hover:text-gray-1000" />
-            </button>
-
-            <button
-              className="cursor-pointer"
-              onClick={() =>
-                router.push(`/companys/${encodedCompanyName}/${driverId}`)
-              }
+              onClick={() => router.push(`/drivers/${driverId}?tab=orders`)}
             >
               <DotsIcon className="text-gray-700 hover:text-gray-1000" />
             </button>
