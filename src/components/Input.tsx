@@ -55,7 +55,7 @@ const InputText = (props: InputTextProps) => {
     root: cn(
       "flex flex-col gap-2 text-black",
       fullWidth && "w-full",
-      focus ? "text-gray-1100" : "text-gray-1100",
+      focus ? "text-gray-1100" : "text-gray-1000",
       className
     ),
     label: cn(

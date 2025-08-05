@@ -19,17 +19,17 @@ const DriverInfoCard = ({
       </p>
 
       {isLoading ? (
-        <div className="mt-8 flex flex-col gap-8 md:grid grid-cols-3 gap-x-4 gap-y-6">
+        <div className="mt-8 flex flex-col gap-8 md:grid grid-cols-2 gap-x-4 gap-y-4">
           <SkeletonField label="Driver ID" />
           <SkeletonField label="Status" />
           <SkeletonField label="Account Tier" />
           <SkeletonField label="Lifetime Trip" />
           <SkeletonField label="Vehicle(Model-Year-Color)" />
           <SkeletonField label="Phone number" />
-          <SkeletonField label="Email" />
+          <SkeletonField label="Email" className="col-span-2" />
         </div>
       ) : (
-        <div className="mt-8 flex flex-col gap-8 md:grid grid-cols-3 gap-x-4 gap-y-6">
+        <div className="mt-8 flex flex-col gap-8 md:grid grid-cols-2 gap-x-4 gap-y-4">
           <InputText
             value={data?.id}
             inputColor={true}
@@ -61,7 +61,7 @@ const DriverInfoCard = ({
             inputColor={true}
             readOnly
             label="Email"
-            className="col-span-3"
+            className="col-span-2"
           />
         </div>
       )}
