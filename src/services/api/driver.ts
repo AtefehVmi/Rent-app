@@ -10,3 +10,7 @@ export async function getDrivers(params?: {
     params,
   });
 }
+
+export async function getDriverDetails(id: number): Promise<Driver> {
+  return await instance.get(`/support/drivers/${id}/`);
+}
