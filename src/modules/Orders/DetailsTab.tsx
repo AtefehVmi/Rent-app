@@ -46,8 +46,18 @@ const DetailsTab = ({
         label="Timestamps - Completion"
         value={data?.ended_at}
       />
-      <InputText inputColor readOnly label="User ID" value={data?.customer} />
-      <InputText inputColor readOnly label="Driver ID" value={data?.driver} />
+      <InputText
+        inputColor
+        readOnly
+        label="User ID"
+        value={data?.customer?.id}
+      />
+      <InputText
+        inputColor
+        readOnly
+        label="Driver ID"
+        value={data?.driver?.id}
+      />
       <InputText inputColor readOnly label="Vehicle" value={data?.vehicle} />
       <InputText
         inputColor
