@@ -8,11 +8,11 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import EyeIcon from "public/icons/eye.svg";
 import TrashIcon from "public/icons/trash.svg";
 import TrashModal from "../Shared/TrashModal";
-import { useState } from "react";
+import { use, useState } from "react";
 import DotsMenu from "public/icons/menu-dots.svg";
 import { useQuery } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/constants/keys";
-import { getUserDetails } from "@/services/api/user";
+import { getUserDetails, getUserOrders } from "@/services/api/user";
 
 const columnHelper = createColumnHelper<any>();
 
@@ -39,12 +39,12 @@ const UserOrdersTable = ({
   const page = params.get("offset") ? parseInt(params.get("offset")!) : 1;
 
   const { data: user, isLoading } = useQuery({
-    queryKey: [...QUERY_KEYS.USERS, userId, page, page_size],
-    queryFn: () => getUserDetails(userId),
+    queryKey: [...QUERY_KEYS.USER_ORDERS, userId, page, page_size],
+    queryFn: () => getUserOrders(userId, { page: page, page_size: page_size }),
   });
 
   const columns = [
-    columnHelper.accessor("shipment", {
+    columnHelper.accessor("id", {
       header: () => (
         <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
           Shipment number
@@ -58,7 +58,7 @@ const UserOrdersTable = ({
         </div>
       ),
     }),
-    columnHelper.accessor("destination", {
+    columnHelper.accessor("destination_name", {
       header: () => (
         <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
           Destination
@@ -72,7 +72,7 @@ const UserOrdersTable = ({
         </div>
       ),
     }),
-    columnHelper.accessor("origin", {
+    columnHelper.accessor("origin_name", {
       header: () => (
         <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
           Origin
@@ -86,7 +86,7 @@ const UserOrdersTable = ({
         </div>
       ),
     }),
-    columnHelper.accessor("client", {
+    columnHelper.accessor("customer", {
       header: () => (
         <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
           Client
@@ -176,14 +176,14 @@ const UserOrdersTable = ({
       <Table
         noDataClassName="h-[486px]"
         className="mt-5"
-        data={[]}
+        data={user?.items ?? []}
         columns={columns}
       />
       <Pagination
-        totalCount={0}
+        totalCount={user?.count}
         limit={page_size}
         offset={page}
-        isDataAvailable={0 >= page_size}
+        isDataAvailable={(user?.items?.length ?? 0) >= page_size}
       />
     </div>
   );

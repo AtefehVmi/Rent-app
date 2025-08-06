@@ -1,6 +1,7 @@
 import { PaginatedResponse } from "@/schema/base";
 import { User, UserDetails } from "@/schema/userSchema";
 import { instance } from "./instance";
+import { Order } from "@/schema/orderSchema";
 
 export async function getUsers(params?: {
   page: number;
@@ -13,4 +14,16 @@ export async function getUsers(params?: {
 
 export async function getUserDetails(id: number): Promise<UserDetails> {
   return await instance.get(`/support/users/${id}/`);
+}
+
+export async function getUserOrders(
+  id: number,
+  params?: {
+    page: number;
+    page_size: number | null;
+  }
+): Promise<PaginatedResponse<Order>> {
+  return await instance.get(`/support/users/${id}/orders/`, {
+    params,
+  });
 }
