@@ -1,8 +1,17 @@
 import { useState } from "react";
 import InputFile from "@/components/InputFile";
 import cn from "@/utils/cn";
+import { Driver } from "@/schema/driverSchema";
 
-const DriverDocuments = ({ className }: { className?: string }) => {
+const DriverDocuments = ({
+  className,
+  isLoading,
+  data,
+}: {
+  className?: string;
+  isLoading: boolean;
+  data: Driver | null;
+}) => {
   const [fileRegistration, setFileRegistration] = useState<File | null>(null);
   const [fileBusiness, setFileBusiness] = useState<File | null>(null);
   const [fileID, setFileID] = useState<File | null>(null);
@@ -16,7 +25,11 @@ const DriverDocuments = ({ className }: { className?: string }) => {
           variant="secondary"
           label="Registration Excerpt"
           name="registration"
-          value={fileRegistration?.name ?? "Choose file to upload"}
+          value={
+            data?.documents?.driver?.toString() ??
+            fileRegistration?.name ??
+            "Choose file to upload"
+          }
           onChange={(e) => {
             if (e.currentTarget.files?.[0]) {
               setFileRegistration(e.currentTarget.files[0]);
@@ -28,7 +41,11 @@ const DriverDocuments = ({ className }: { className?: string }) => {
           variant="secondary"
           label="Business License"
           name="business"
-          value={fileBusiness?.name ?? "Choose file to upload"}
+          value={
+            data?.documents?.license ??
+            fileBusiness?.name ??
+            "Choose file to upload"
+          }
           onChange={(e) => {
             if (e.currentTarget.files?.[0]) {
               setFileBusiness(e.currentTarget.files[0]);
@@ -40,7 +57,11 @@ const DriverDocuments = ({ className }: { className?: string }) => {
           variant="secondary"
           label="ID"
           name="id"
-          value={fileID?.name ?? "Choose file to upload"}
+          value={
+            data?.documents?.identification ??
+            fileID?.name ??
+            "Choose file to upload"
+          }
           onChange={(e) => {
             if (e.currentTarget.files?.[0]) {
               setFileID(e.currentTarget.files[0]);

@@ -9,6 +9,7 @@ import LocationIcon from "public/icons/location.svg";
 import Button from "@/components/Button";
 import EyeIcon from "public/icons/eye-outlined.svg";
 import LocationTab from "./LocationTab";
+import Link from "next/link";
 
 const tabs = [
   {
@@ -36,6 +37,9 @@ const DetailsTabgroup = () => {
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
+
+  const id = pathname.split("/").pop();
+  const driverId = Number(id);
 
   const activeTab = searchParams.get("tab") || tabs[0].key;
 
@@ -97,14 +101,20 @@ const DetailsTabgroup = () => {
                 <p className="text-sm font-medium text-white">Toyota</p>
               </div>
             </div>
-            <Button Icon={EyeIcon} className="z-10 flex lg:hidden">
-              View
-            </Button>
+            <Link
+              className="z-10 flex lg:hidden"
+              href={`/drivers/${driverId}?tab=location`}
+            >
+              <Button Icon={EyeIcon}>View</Button>
+            </Link>
           </div>
 
-          <Button Icon={EyeIcon} className="z-10 hidden lg:flex">
-            View
-          </Button>
+          <Link
+            className="z-10 hidden lg:flex"
+            href={`/drivers/${driverId}?tab=location`}
+          >
+            <Button Icon={EyeIcon}>View</Button>
+          </Link>
         </div>
       )}
 

@@ -37,7 +37,7 @@ const DriverDetailsContent = () => {
       </div>
 
       <div className="mt-4">
-        <DriverDocuments />
+        <DriverDocuments data={driver ?? null} isLoading={isLoading} />
       </div>
     </>
   );

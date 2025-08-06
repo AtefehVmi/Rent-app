@@ -35,8 +35,8 @@ const DriverTable = ({
     null
   );
 
-  const page_size = params.get("limit") ? parseInt(params.get("limit")!) : 8;
-  const page = params.get("offset") ? parseInt(params.get("offset")!) : 0;
+  const page_size = params.get("limit") ? parseInt(params.get("limit")!) : 10;
+  const page = params.get("offset") ? parseInt(params.get("offset")!) : 1;
 
   const { data: drivers, isLoading } = useQuery({
     queryKey: [...QUERY_KEYS.DRIVERS, page, page_size, filterByStatus],
@@ -123,7 +123,9 @@ const DriverTable = ({
       ),
       cell: (info) => (
         <div className="whitespace-nowrap">
-          <p className="text-sm text-black">{info.getValue()}</p>
+          <p className="text-sm text-black">
+            {info.getValue() === null ? "-" : info.getValue()}
+          </p>
         </div>
       ),
     }),

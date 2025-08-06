@@ -1,3 +1,4 @@
+import { Company } from "./companySchema";
 import { User } from "./userSchema";
 
 interface Documents {
@@ -6,7 +7,7 @@ interface Documents {
   identification: string;
 }
 export interface Driver {
-  company: string;
+  company: Company;
   id: number;
   is_online: boolean;
   current_vehicle: number;

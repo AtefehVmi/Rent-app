@@ -29,7 +29,7 @@ const BurgerMenu = ({ userId, link }: { userId: string; link: string }) => {
   }, [isOpen]);
 
   return (
-    <div ref={statusRef} className="relative">
+    <div ref={statusRef} className="relative z-50">
       <button
         onClick={() => setIsOpen((prev) => !prev)}
         className="cursor-pointer relative"
@@ -38,7 +38,7 @@ const BurgerMenu = ({ userId, link }: { userId: string; link: string }) => {
       </button>
 
       {isOpen && (
-        <div className="z-10 absolute right-0 top-7 w-[98px] shadow-dropdown rounded-lg bg-white">
+        <div className="z-10 absolute right-5 -top-1.5 w-[98px] shadow-dropdown rounded-lg bg-white">
           <button
             onClick={() => {
               router.push(link);

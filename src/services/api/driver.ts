@@ -14,3 +14,15 @@ export async function getDrivers(params?: {
 export async function getDriverDetails(id: number): Promise<Driver> {
   return await instance.get(`/support/drivers/${id}/`);
 }
+
+export async function getDriverOrders(
+  id: number,
+  params?: {
+    page: number;
+    page_size: number | null;
+  }
+): Promise<PaginatedResponse<Driver>> {
+  return await instance.get(`/support/drivers/${id}/orders/`, {
+    params,
+  });
+}

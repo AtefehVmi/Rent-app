@@ -2,104 +2,33 @@
 
 import Pagination from "@/components/Pagination";
 import Table from "@/components/Table";
+import { QUERY_KEYS } from "@/constants/keys";
+import { getDriverOrders } from "@/services/api/driver";
 import cn from "@/utils/cn";
+import { useQuery } from "@tanstack/react-query";
 import { createColumnHelper } from "@tanstack/react-table";
-import { useSearchParams } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 
 const columnHelper = createColumnHelper<any>();
 
-const mockData = [
-  {
-    shipment_id: "SHP001",
-    destination: "Berlin, Germany",
-    origin: "Hamburg, Germany",
-    client: "LogiCorp",
-    driver: "John Doe",
-    status: "completed",
-  },
-  {
-    shipment_id: "SHP002",
-    destination: "Paris, France",
-    origin: "Lyon, France",
-    client: "TransFrance",
-    driver: "Alice Dupont",
-    status: "on way",
-  },
-  {
-    shipment_id: "SHP003",
-    destination: "Rome, Italy",
-    origin: "Milan, Italy",
-    client: "FastTrack",
-    driver: "Marco Rossi",
-    status: "canceled",
-  },
-  {
-    shipment_id: "SHP004",
-    destination: "Vienna, Austria",
-    origin: "Salzburg, Austria",
-    client: "EuroHaul",
-    driver: "Lukas Gruber",
-    status: "on way",
-  },
-  {
-    shipment_id: "SHP005",
-    destination: "Amsterdam, Netherlands",
-    origin: "Rotterdam, Netherlands",
-    client: "DutchTrans",
-    driver: "Emma Jansen",
-    status: "completed",
-  },
-  {
-    shipment_id: "SHP006",
-    destination: "Madrid, Spain",
-    origin: "Barcelona, Spain",
-    client: "IberiaLog",
-    driver: "Carlos Lopez",
-    status: "on way",
-  },
-  {
-    shipment_id: "SHP007",
-    destination: "Warsaw, Poland",
-    origin: "Krakow, Poland",
-    client: "PolMove",
-    driver: "Anna Kowalski",
-    status: "canceled",
-  },
-  {
-    shipment_id: "SHP008",
-    destination: "Brussels, Belgium",
-    origin: "Antwerp, Belgium",
-    client: "BeTrans",
-    driver: "Tom Janssens",
-    status: "completed",
-  },
-  {
-    shipment_id: "SHP009",
-    destination: "Oslo, Norway",
-    origin: "Bergen, Norway",
-    client: "NordicMove",
-    driver: "Ingrid Nilsen",
-    status: "on way",
-  },
-  {
-    shipment_id: "SHP010",
-    destination: "Zurich, Switzerland",
-    origin: "Geneva, Switzerland",
-    client: "AlpineLogistics",
-    driver: "Felix Meier",
-    status: "completed",
-  },
-];
-
 const CompanyDriverTable = ({ className }: { className?: String }) => {
   const params = useSearchParams();
-  const limit = params.get("limit") ? parseInt(params.get("limit")!) : 8;
-  const offset = params.get("offset") ? parseInt(params.get("offset")!) : 0;
+  const pathname = usePathname();
 
-  const paginatedData = mockData.slice(offset, offset + limit);
+  const id = pathname.split("/").pop();
+  const driverId = Number(id);
+
+  const page_size = params.get("limit") ? parseInt(params.get("limit")!) : 10;
+  const page = params.get("offset") ? parseInt(params.get("offset")!) : 1;
+
+  const { data: driverOrders } = useQuery({
+    queryKey: QUERY_KEYS.DRIVER_ORDERS,
+    queryFn: () =>
+      getDriverOrders(driverId, { page: page, page_size: page_size }),
+  });
 
   const columns = [
-    columnHelper.accessor("shipment_id", {
+    columnHelper.accessor("id", {
       header: () => (
         <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
           Shipment number
@@ -113,7 +42,7 @@ const CompanyDriverTable = ({ className }: { className?: String }) => {
         </div>
       ),
     }),
-    columnHelper.accessor("destination", {
+    columnHelper.accessor("destination_name", {
       header: () => (
         <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
           Destination
@@ -127,7 +56,7 @@ const CompanyDriverTable = ({ className }: { className?: String }) => {
         </div>
       ),
     }),
-    columnHelper.accessor("origin", {
+    columnHelper.accessor("origin_name", {
       header: () => (
         <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
           Origin
@@ -141,7 +70,7 @@ const CompanyDriverTable = ({ className }: { className?: String }) => {
         </div>
       ),
     }),
-    columnHelper.accessor("client", {
+    columnHelper.accessor("customer", {
       header: () => (
         <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
           Client
@@ -208,14 +137,14 @@ const CompanyDriverTable = ({ className }: { className?: String }) => {
       <Table
         noDataClassName="h-[486px]"
         className="mt-5"
-        data={paginatedData}
+        data={driverOrders?.items ?? []}
         columns={columns}
       />
       <Pagination
-        totalCount={mockData.length}
-        limit={limit}
-        offset={offset}
-        isDataAvailable={mockData?.length >= limit}
+        totalCount={driverOrders?.count}
+        limit={page_size}
+        offset={page}
+        isDataAvailable={(driverOrders?.items?.length ?? 0) >= page_size}
       />
     </div>
   );

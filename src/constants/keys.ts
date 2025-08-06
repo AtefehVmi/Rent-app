@@ -8,4 +8,5 @@ export const QUERY_KEYS = {
   USERS: ["users"],
   COMPANY_DETAILS: ["company_details"],
   DRIVER_DETAILS: ["driver_details"],
+  DRIVER_ORDERS: ["driver_orders"],
 };

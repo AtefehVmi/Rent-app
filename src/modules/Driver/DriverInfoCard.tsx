@@ -45,7 +45,7 @@ const DriverInfoCard = ({
           <InputText inputColor={true} readOnly label="Account Tier" />
           <InputText inputColor={true} readOnly label="Lifetime Trip" />
           <InputText
-            value={data?.current_vehicle}
+            value={data?.current_vehicle ?? "-"}
             inputColor={true}
             readOnly
             label="Vehicle(Model-Year-Color)"
