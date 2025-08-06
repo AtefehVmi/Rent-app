@@ -28,3 +28,12 @@ export async function logout() {
 export async function getUser(): Promise<UserDetails> {
   return await instance.get("/user/me/");
 }
+
+export async function UpdateUserProfile(data: {
+  email?: string;
+  first_name?: string;
+  last_name?: string;
+  phone_number: string;
+}) {
+  return await instance.patch<UserDetails>("/user/manage/", data);
+}

@@ -5,8 +5,9 @@ import InputText from "@/components/Input";
 import PhoneInput from "@/components/PhoneInput";
 import SkeletonField from "@/components/SkeletonField";
 import { QUERY_KEYS } from "@/constants/keys";
+import useFetch from "@/hooks/useFetch";
 import { UserDetails } from "@/schema/userSchema";
-import { getUser } from "@/services/api/auth";
+import { getUser, UpdateUserProfile } from "@/services/api/auth";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 
@@ -14,7 +15,7 @@ const ProfileContent = ({
   user,
   isLoading,
 }: {
-  user: UserDetails;
+  user: UserDetails | undefined;
   isLoading?: boolean;
 }) => {
   const [profileData, setProfileData] = useState({
@@ -35,6 +36,21 @@ const ProfileContent = ({
     }
   }, [user]);
 
+  const { fetch: updateFetch, loading } = useFetch(UpdateUserProfile, false, {
+    toastOnError: true,
+  });
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    await updateFetch({
+      phone_number: profileData.phone,
+      first_name: profileData.firstname,
+      last_name: profileData.lastname,
+      email: profileData.email,
+    });
+  };
+
   return (
     <>
       {isLoading ? (
@@ -45,7 +61,7 @@ const ProfileContent = ({
           <SkeletonField label="Phone number" />
         </div>
       ) : (
-        <form>
+        <form onSubmit={handleSubmit}>
           <div className="grid md:grid-cols-2 gap-y-6 gap-x-4.5">
             <InputText
               onChange={(e) =>
@@ -86,7 +102,9 @@ const ProfileContent = ({
           </div>
 
           <div className="flex items-center justify-end mt-8">
-            <Button variant="secondary">Save Change</Button>
+            <Button type="submit" disabled={loading} variant="secondary">
+              {loading ? "Saving..." : "Save Change"}
+            </Button>
           </div>
         </form>
       )}
