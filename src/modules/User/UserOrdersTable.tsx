@@ -4,107 +4,17 @@ import Pagination from "@/components/Pagination";
 import Table from "@/components/Table";
 import cn from "@/utils/cn";
 import { createColumnHelper } from "@tanstack/react-table";
-import { useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import EyeIcon from "public/icons/eye.svg";
 import TrashIcon from "public/icons/trash.svg";
 import TrashModal from "../Shared/TrashModal";
 import { useState } from "react";
 import DotsMenu from "public/icons/menu-dots.svg";
+import { useQuery } from "@tanstack/react-query";
+import { QUERY_KEYS } from "@/constants/keys";
+import { getUserDetails } from "@/services/api/user";
 
 const columnHelper = createColumnHelper<any>();
-
-const mockData = [
-  {
-    shipment: "SHP-1001",
-    destination: "New York",
-    origin: "Los Angeles",
-    client: "Acme Corp",
-    driver: "John Doe",
-    status: "completed",
-    user_id: "USR001",
-  },
-  {
-    shipment: "SHP-1002",
-    destination: "Chicago",
-    origin: "Houston",
-    client: "Globex Inc",
-    driver: "Jane Smith",
-    status: "on way",
-    user_id: "USR002",
-  },
-  {
-    shipment: "SHP-1003",
-    destination: "Seattle",
-    origin: "San Francisco",
-    client: "Umbrella Corp",
-    driver: "Michael Lee",
-    status: "canceled",
-    user_id: "USR003",
-  },
-  {
-    shipment: "SHP-1004",
-    destination: "Miami",
-    origin: "Atlanta",
-    client: "Soylent Co",
-    driver: "Lucy Hale",
-    status: "completed",
-    user_id: "USR004",
-  },
-  {
-    shipment: "SHP-1005",
-    destination: "Denver",
-    origin: "Phoenix",
-    client: "Initech",
-    driver: "Kevin Wong",
-    status: "on way",
-    user_id: "USR005",
-  },
-  {
-    shipment: "SHP-1006",
-    destination: "Dallas",
-    origin: "Boston",
-    client: "Hooli",
-    driver: "Anna Kim",
-    status: "canceled",
-    user_id: "USR006",
-  },
-  {
-    shipment: "SHP-1007",
-    destination: "Portland",
-    origin: "San Diego",
-    client: "Vehement Capital",
-    driver: "Tom Richards",
-    status: "on way",
-    user_id: "USR007",
-  },
-  {
-    shipment: "SHP-1008",
-    destination: "Las Vegas",
-    origin: "Salt Lake City",
-    client: "Massive Dynamic",
-    driver: "Emily Black",
-    status: "completed",
-    user_id: "USR008",
-  },
-  {
-    shipment: "SHP-1009",
-    destination: "Detroit",
-    origin: "Cleveland",
-    client: "Stark Industries",
-    driver: "Steve Holmes",
-    status: "canceled",
-    user_id: "USR009",
-  },
-  {
-    shipment: "SHP-1010",
-    destination: "Baltimore",
-    origin: "Philadelphia",
-    client: "Wayne Enterprises",
-    driver: "Nina Chan",
-    status: "on way",
-    user_id: "USR010",
-  },
-];
 
 const UserOrdersTable = ({
   className,
@@ -115,23 +25,23 @@ const UserOrdersTable = ({
 }) => {
   const params = useSearchParams();
   const router = useRouter();
+
+  const pathname = usePathname();
+  const id = pathname.split("/").pop();
+  const userId = Number(id);
+
   const [open, setOpen] = useState(false);
   const [selectedCompanyId, setSelectedCompanyId] = useState<string | null>(
     null
   );
 
-  const limit = params.get("limit") ? parseInt(params.get("limit")!) : 8;
-  const offset = params.get("offset") ? parseInt(params.get("offset")!) : 0;
+  const page_size = params.get("limit") ? parseInt(params.get("limit")!) : 10;
+  const page = params.get("offset") ? parseInt(params.get("offset")!) : 1;
 
-  let filteredData = mockData;
-
-  if (filterByStatus) {
-    filteredData = mockData.filter(
-      (item) => item.status.toLowerCase() === filterByStatus.toLowerCase()
-    );
-  }
-
-  const paginatedData = filteredData.slice(offset, offset + limit);
+  const { data: user, isLoading } = useQuery({
+    queryKey: [...QUERY_KEYS.USERS, userId, page, page_size],
+    queryFn: () => getUserDetails(userId),
+  });
 
   const columns = [
     columnHelper.accessor("shipment", {
@@ -266,14 +176,14 @@ const UserOrdersTable = ({
       <Table
         noDataClassName="h-[486px]"
         className="mt-5"
-        data={paginatedData}
+        data={[]}
         columns={columns}
       />
       <Pagination
-        totalCount={mockData.length}
-        limit={limit}
-        offset={offset}
-        isDataAvailable={mockData?.length >= limit}
+        totalCount={0}
+        limit={page_size}
+        offset={page}
+        isDataAvailable={0 >= page_size}
       />
     </div>
   );
