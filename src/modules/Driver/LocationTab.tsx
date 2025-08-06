@@ -14,6 +14,7 @@ const LocationTab = () => {
   });
 
   const currentStatus: "Online" | "Offline" = "Online";
+  const onTrip = false;
 
   return (
     <div>
@@ -43,30 +44,41 @@ const LocationTab = () => {
             className={"md:w-[580px] w-[280px] h-[280px] md:h-[504px]"}
           />
 
-          <div className="border border-gray-200 bg-white rounded-lg grid lg:grid-cols-2 gap-x-4 gap-y-3 py-5 px-4.5 max-h-[480px] overflow-auto">
-            <InputText inputColor={true} readOnly label="Shipment Number" />
-            <InputText inputColor={true} readOnly label="Origin Address" />
-            <InputText inputColor={true} readOnly label="Destination Address" />
-            <InputText inputColor={true} readOnly label="Floor Number" />
-            <InputText inputColor={true} readOnly label="Date/Time" />
-            <InputText inputColor={true} readOnly label="Men" />
-            <InputText inputColor={true} readOnly label="Stairs" />
-            <InputText inputColor={true} readOnly label="Tail Lift" />
-            <InputText inputColor={true} readOnly label="Total Amount" />
-            <div>
-              <p>Payment</p>
-              <div className="py-2 flex items-center gap-3">
-                <CreditCardImage />
-                <p className="text-gray-1000 text-sm font-medium">
-                  Credit Cart
-                </p>
+          {onTrip ? (
+            <div className="border border-gray-200 bg-white rounded-lg grid lg:grid-cols-2 gap-x-4 gap-y-3 py-5 px-4.5">
+              <InputText inputColor={true} readOnly label="Shipment Number" />
+              <InputText inputColor={true} readOnly label="Origin Address" />
+              <InputText
+                inputColor={true}
+                readOnly
+                label="Destination Address"
+              />
+              <InputText inputColor={true} readOnly label="Floor Number" />
+              <InputText inputColor={true} readOnly label="Date/Time" />
+              <InputText inputColor={true} readOnly label="Men" />
+              <InputText inputColor={true} readOnly label="Stairs" />
+              <InputText inputColor={true} readOnly label="Tail Lift" />
+              <InputText inputColor={true} readOnly label="Total Amount" />
+              <div>
+                <p>Payment</p>
+                <div className="py-2 flex items-center gap-3">
+                  <CreditCardImage />
+                  <p className="text-gray-1000 text-sm font-medium">
+                    Credit Cart
+                  </p>
+                </div>
               </div>
             </div>
-            <InputText inputColor={true} readOnly label="Country" />
-            <InputText inputColor={true} readOnly label="City" />
-            <InputText inputColor={true} readOnly label="Address" />
-            <InputText inputColor={true} readOnly label="Current Order" />
-          </div>
+          ) : (
+            <div className="border border-gray-200 bg-white rounded-lg py-5 px-4.5">
+              <div className="grid lg:grid-cols-2 gap-x-4 gap-y-3">
+                <InputText inputColor={true} readOnly label="Country" />
+                <InputText inputColor={true} readOnly label="City" />
+                <InputText inputColor={true} readOnly label="Address" />
+                <InputText inputColor={true} readOnly label="Current Order" />
+              </div>
+            </div>
+          )}
         </div>
       ) : (
         <div className="flex items-center justify-center h-[500px]">
