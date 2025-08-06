@@ -9,7 +9,7 @@ const DashboardLayout: React.FC<{ children?: React.ReactNode }> = ({
     <div className="flex w-full h-screen overflow-hidden">
       <Sidebar className="hidden md:block" />
       <div className="grow flex flex-col overflow-auto">
-        <Navbar />
+        <Navbar className="z-50" />
         <main className="p-5.5">{children}</main>
       </div>
     </div>

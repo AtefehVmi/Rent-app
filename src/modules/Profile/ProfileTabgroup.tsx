@@ -5,24 +5,32 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useMemo } from "react";
 import ProfileContent from "./ProfileContent";
 import SecurityContent from "./SecurityContent";
-
-const tabs = [
-  {
-    title: "Profile",
-    key: "profile",
-    content: <ProfileContent />,
-  },
-  {
-    title: "Security",
-    key: "security",
-    content: <SecurityContent />,
-  },
-];
+import { useQuery } from "@tanstack/react-query";
+import { getUser } from "@/services/api/auth";
+import { QUERY_KEYS } from "@/constants/keys";
 
 const ProfileTabgroup = () => {
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
+
+  const { data: user, isLoading } = useQuery({
+    queryKey: QUERY_KEYS.USER,
+    queryFn: () => getUser(),
+  });
+
+  const tabs = [
+    {
+      title: "Profile",
+      key: "profile",
+      content: <ProfileContent user={user} isLoading={isLoading} />,
+    },
+    {
+      title: "Security",
+      key: "security",
+      content: <SecurityContent />,
+    },
+  ];
 
   const activeTab = searchParams.get("tab") || tabs[0].key;
 
@@ -48,12 +56,21 @@ const ProfileTabgroup = () => {
             <div className="h-16 md:h-22 w-16 md:w-22 border-2 border-accent-100 rounded-full bg-gray-400"></div>
 
             <div>
-              <p className="text-gray-1100 text-base md:text-lg font-medium">
-                Sam Perry
-              </p>
-              <p className="mt-1 text-gray-1000 text-xs md:text-sm">
-                Samperry1998@gmail.com
-              </p>
+              {!isLoading ? (
+                <p className="text-gray-1100 text-base md:text-lg font-medium">
+                  {user?.first_name || "-"} {user?.last_name || "-"}
+                </p>
+              ) : (
+                <div className="bg-gray-700 h-5 animate-pulse w-28 rounded" />
+              )}
+
+              {!isLoading ? (
+                <p className="mt-1 text-gray-1000 text-xs md:text-sm">
+                  {user?.email || "-"}
+                </p>
+              ) : (
+                <div className="bg-gray-700 h-4 animate-pulse w-36 mt-1 rounded" />
+              )}
             </div>
           </div>
 

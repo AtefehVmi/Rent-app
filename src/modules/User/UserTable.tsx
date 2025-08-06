@@ -13,7 +13,7 @@ import DotsMenu from "public/icons/menu-dots.svg";
 import BurgerMenu from "../Shared/BurgerMenu";
 import { useQuery } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/constants/keys";
-import { getUsers } from "@/services/api/user";
+import { getUserList } from "@/services/api/user";
 
 const columnHelper = createColumnHelper<any>();
 
@@ -34,7 +34,7 @@ const UsersTable = ({
 
   const { data: users, isLoading } = useQuery({
     queryKey: QUERY_KEYS.USERS,
-    queryFn: () => getUsers({ page: page, page_size: page_size }),
+    queryFn: () => getUserList({ page: page, page_size: page_size }),
   });
 
   const handleDeleteClick = (orderId: string | null) => {

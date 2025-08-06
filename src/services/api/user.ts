@@ -3,7 +3,7 @@ import { User, UserDetails } from "@/schema/userSchema";
 import { instance } from "./instance";
 import { Order } from "@/schema/orderSchema";
 
-export async function getUsers(params?: {
+export async function getUserList(params?: {
   page: number;
   page_size: number | null;
 }): Promise<PaginatedResponse<User>> {

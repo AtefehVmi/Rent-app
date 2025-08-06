@@ -1,5 +1,7 @@
 import { Admin } from "@/schema/authSchema";
 import axios from "axios";
+import { instance } from "./instance";
+import { UserDetails } from "@/schema/userSchema";
 
 export async function login(params: {
   email: string;
@@ -21,4 +23,8 @@ export async function logout() {
   return await axios.post(
     `${process.env.NEXT_PUBLIC_API_BASEURL}/user/logout/`
   );
+}
+
+export async function getUser(): Promise<UserDetails> {
+  return await instance.get("/user/me/");
 }

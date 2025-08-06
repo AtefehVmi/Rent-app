@@ -12,4 +12,5 @@ export const QUERY_KEYS = {
   DRIVER_ORDERS: ["driver_orders"],
   DRIVER_LOCATION: ["driver_location"],
   COMPANY_ORDERS: ["company_orders"],
+  USER: ["user"],
 };

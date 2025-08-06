@@ -7,7 +7,7 @@ import SidebarMenu from "../Sidebar/SidebarMenu";
 import ProfileDropdown from "./ProfileDropdown";
 import UserAccountInfo from "./UserAccountInfo";
 
-const Navbar = () => {
+const Navbar = ({ className }: { className?: string }) => {
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
