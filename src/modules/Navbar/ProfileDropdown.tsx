@@ -10,6 +10,8 @@ import ProfileIcon from "public/icons/user.svg";
 import Button from "@/components/Button";
 import SignoutIcon from "public/icons/sign-out.svg";
 import Link from "next/link";
+import useFetch from "@/hooks/useFetch";
+import { logout } from "@/services/api/auth";
 
 const ProfileDropdown = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -34,6 +36,19 @@ const ProfileDropdown = () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, [isOpen]);
+
+  const { fetch: logoutFetch } = useFetch(logout, false, {
+    toastOnError: true,
+  });
+
+  const handleLogout = async () => {
+    try {
+      await logoutFetch();
+      router.push("/login");
+    } catch (err) {
+      console.error("Logout failed", err);
+    }
+  };
 
   return (
     <div ref={statusRef} className="relative">
@@ -70,7 +85,11 @@ const ProfileDropdown = () => {
             </Link>
           </div>
 
-          <Button className="w-full mt-4" RightIcon={SignoutIcon}>
+          <Button
+            onClick={handleLogout}
+            className="w-full mt-4"
+            RightIcon={SignoutIcon}
+          >
             Log out
           </Button>
         </div>
