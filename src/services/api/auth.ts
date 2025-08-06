@@ -20,8 +20,15 @@ export async function login(params: {
 }
 
 export async function logout() {
+  const token = localStorage.getItem("token");
+
   return await axios.post(
-    `${process.env.NEXT_PUBLIC_API_BASEURL}/user/logout/`
+    `${process.env.NEXT_PUBLIC_API_BASEURL}/user/logout/`,
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }
   );
 }
 

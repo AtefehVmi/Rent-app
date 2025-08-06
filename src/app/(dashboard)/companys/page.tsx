@@ -1,5 +1,10 @@
 import CompanyTable from "@/modules/Company/CompanyTable";
 import Heading from "@/modules/Shared/Heading";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Company List | Vanmanoo",
+};
 
 const Company = () => {
   return (

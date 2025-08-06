@@ -1,5 +1,10 @@
 import Heading from "@/modules/Shared/Heading";
 import UsersTable from "@/modules/User/UserTable";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "User List | Vanmanoo",
+};
 
 const UsersPage = () => {
   return (

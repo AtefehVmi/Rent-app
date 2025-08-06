@@ -11,7 +11,10 @@ import Button from "@/components/Button";
 import SignoutIcon from "public/icons/sign-out.svg";
 import Link from "next/link";
 import useFetch from "@/hooks/useFetch";
-import { logout } from "@/services/api/auth";
+import { getUser, logout } from "@/services/api/auth";
+import { useQuery } from "@tanstack/react-query";
+import { QUERY_KEYS } from "@/constants/keys";
+import Loader from "@/components/Loader";
 
 const ProfileDropdown = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -37,6 +40,11 @@ const ProfileDropdown = () => {
     };
   }, [isOpen]);
 
+  const { data, isLoading } = useQuery({
+    queryKey: QUERY_KEYS.USER,
+    queryFn: () => getUser(),
+  });
+
   const { fetch: logoutFetch } = useFetch(logout, false, {
     toastOnError: true,
   });
@@ -44,6 +52,7 @@ const ProfileDropdown = () => {
   const handleLogout = async () => {
     try {
       await logoutFetch();
+      localStorage.removeItem("token");
       router.push("/login");
     } catch (err) {
       console.error("Logout failed", err);
@@ -64,21 +73,29 @@ const ProfileDropdown = () => {
           <div className="border border-primary-50 rounded-lg py-3 px-4 flex items-center gap-3">
             <Image src={UserImage} alt="" />
             <div>
-              <p className="text-gray-1100 text-base font-medium">Brad Bond</p>
+              <p className="text-gray-1100 text-base font-medium">
+                {isLoading ? <Loader /> : `${data?.email}`}
+              </p>
               <p className="text-gray-1000 text-xs">Admin</p>
             </div>
           </div>
 
           <div className="mt-4 border border-primary-50 rounded-lg py-3 px-2">
             <Link href={"/profile"}>
-              <button className="rounded p-2 flex items-center gap-3 cursor-pointer hover:bg-gray-200 w-full hover:*:text-black">
+              <button
+                onClick={() => setIsOpen(false)}
+                className="rounded p-2 flex items-center gap-3 cursor-pointer hover:bg-gray-200 w-full hover:*:text-black"
+              >
                 <ProfileIcon className="text-gray-1000" />
                 <p className="text-gray-1000 text-sm">Profile</p>
               </button>
             </Link>
 
             <Link href={"/profile?tab=security"}>
-              <button className="rounded p-2 flex items-center gap-3 cursor-pointer hover:bg-gray-200 w-full hover:*:text-black">
+              <button
+                onClick={() => setIsOpen(false)}
+                className="rounded p-2 flex items-center gap-3 cursor-pointer hover:bg-gray-200 w-full hover:*:text-black"
+              >
                 <SecurityIcon className="text-gray-1000" />
                 <p className="text-gray-1000 text-sm">Security</p>
               </button>
@@ -86,11 +103,12 @@ const ProfileDropdown = () => {
           </div>
 
           <Button
+            disabled={isLoading}
             onClick={handleLogout}
             className="w-full mt-4"
             RightIcon={SignoutIcon}
           >
-            Log out
+            {isLoading ? "Logging out" : "Log out"}
           </Button>
         </div>
       )}
