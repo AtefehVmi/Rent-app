@@ -2,6 +2,7 @@ import { Company, Employee, Vehicles } from "@/schema/companySchema";
 import { instance } from "./instance";
 import { PaginatedResponse } from "@/schema/base";
 import { Driver } from "@/schema/driverSchema";
+import { Order } from "@/schema/orderSchema";
 
 export async function getCompaniesList(params?: {
   page: number;
@@ -48,6 +49,18 @@ export async function getCompanyDrivers(
   }
 ): Promise<PaginatedResponse<Driver>> {
   return await instance.get(`/support/companies/${id}/drivers/`, {
+    params,
+  });
+}
+
+export async function getCompanyOrders(
+  id: number,
+  params?: {
+    page: number;
+    page_size: number | null;
+  }
+): Promise<PaginatedResponse<Order>> {
+  return await instance.get(`/support/companies/${id}/orders/`, {
     params,
   });
 }

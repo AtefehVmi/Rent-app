@@ -3,7 +3,7 @@
 import Table from "@/components/Table";
 import Heading from "../Shared/Heading";
 import { createColumnHelper } from "@tanstack/react-table";
-import { useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import EyeIcon from "public/icons/eye.svg";
 import TrashIcon from "public/icons/trash.svg";
 import cn from "@/utils/cn";
@@ -14,6 +14,9 @@ import BasicMemberIcon from "public/icons/layers.svg";
 import { JSX, useState } from "react";
 import TrashModal from "../Shared/TrashModal";
 import DotsIcon from "public/icons/menu-dots.svg";
+import { useQuery } from "@tanstack/react-query";
+import { QUERY_KEYS } from "@/constants/keys";
+import { getCompanyOrders } from "@/services/api/company";
 
 const columnHelper = createColumnHelper<any>();
 
@@ -102,16 +105,25 @@ const mockData = [
 
 const CompanyOrdersTab = () => {
   const params = useSearchParams();
+  const pathname = usePathname();
   const router = useRouter();
+
+  const id = pathname.split("/").pop();
+  const companyId = Number(id);
+
   const [open, setOpen] = useState(false);
   const [selectedCompanyId, setSelectedCompanyId] = useState<string | null>(
     null
   );
 
-  const limit = params.get("limit") ? parseInt(params.get("limit")!) : 8;
-  const offset = params.get("offset") ? parseInt(params.get("offset")!) : 0;
+  const page_size = params.get("limit") ? parseInt(params.get("limit")!) : 10;
+  const page = params.get("offset") ? parseInt(params.get("offset")!) : 1;
 
-  const paginatedData = mockData.slice(offset, offset + limit);
+  const { data: companyOrders } = useQuery({
+    queryKey: [...QUERY_KEYS.COMPANY_ORDERS, page, page_size],
+    queryFn: () =>
+      getCompanyOrders(companyId, { page: page, page_size: page_size }),
+  });
 
   const handleDeleteClick = (orderId: string | null) => {
     setSelectedCompanyId(orderId);
@@ -124,7 +136,7 @@ const CompanyOrdersTab = () => {
   };
 
   const columns = [
-    columnHelper.accessor("driver_id", {
+    columnHelper.accessor("id", {
       header: () => (
         <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
           Order ID
@@ -138,7 +150,7 @@ const CompanyOrdersTab = () => {
         </div>
       ),
     }),
-    columnHelper.accessor("company_name", {
+    columnHelper.accessor("origin_name", {
       header: () => (
         <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
           Origin Address
@@ -146,13 +158,11 @@ const CompanyOrdersTab = () => {
       ),
       cell: (info) => (
         <div className="whitespace-nowrap">
-          <p className="text-sm text-black">
-            {info.getValue() === null ? "-" : info.getValue()}
-          </p>
+          <p className="text-sm text-black">{info.getValue()}</p>
         </div>
       ),
     }),
-    columnHelper.accessor("lifetime", {
+    columnHelper.accessor("destination_name", {
       header: () => (
         <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
           Destination Address
@@ -164,7 +174,7 @@ const CompanyOrdersTab = () => {
         </div>
       ),
     }),
-    columnHelper.accessor("vehicle", {
+    columnHelper.accessor("started_at", {
       header: () => (
         <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
           Order Start
@@ -176,7 +186,7 @@ const CompanyOrdersTab = () => {
         </div>
       ),
     }),
-    columnHelper.accessor("email", {
+    columnHelper.accessor("customer", {
       header: () => (
         <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
           User
@@ -188,7 +198,7 @@ const CompanyOrdersTab = () => {
         </div>
       ),
     }),
-    columnHelper.accessor("email", {
+    columnHelper.accessor("driver", {
       header: () => (
         <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
           Driver
@@ -274,15 +284,15 @@ const CompanyOrdersTab = () => {
       <Table
         noDataClassName="h-[486px]"
         className="mt-5"
-        data={paginatedData}
+        data={companyOrders?.items ?? []}
         columns={columns}
       />
 
       <Pagination
-        totalCount={mockData.length}
-        limit={limit}
-        offset={offset}
-        isDataAvailable={mockData?.length >= limit}
+        totalCount={companyOrders?.count}
+        limit={page_size}
+        offset={page}
+        isDataAvailable={(companyOrders?.items?.length ?? 0) >= page_size}
       />
     </div>
   );

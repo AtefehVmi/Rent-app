@@ -22,7 +22,7 @@ const CompanyDriverTable = ({ className }: { className?: String }) => {
   const page = params.get("offset") ? parseInt(params.get("offset")!) : 1;
 
   const { data: driverOrders } = useQuery({
-    queryKey: QUERY_KEYS.DRIVER_ORDERS,
+    queryKey: [...QUERY_KEYS.DRIVER_ORDERS, page, page_size],
     queryFn: () =>
       getDriverOrders(driverId, { page: page, page_size: page_size }),
   });
