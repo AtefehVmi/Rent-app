@@ -1,4 +1,4 @@
-import { formatDate } from "@/constants/FromatDate";
+import { formatDate } from "@/constants/FormatDate";
 import { Driver } from "@/schema/driverSchema";
 import Image from "next/image";
 

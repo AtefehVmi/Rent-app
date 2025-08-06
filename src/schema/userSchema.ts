@@ -1,3 +1,5 @@
+import { Order } from "./orderSchema";
+
 export interface User {
   id: number;
   last_login: string;
@@ -15,3 +17,17 @@ export interface User {
   groups: number[];
   user_permissions: number[];
 }
+
+export type UserDetails = {
+  id: number;
+  email: string;
+  first_name: string;
+  last_name: string;
+  phone_number: string;
+  phone_verified: boolean;
+  email_verified: boolean;
+  signup_complete: boolean;
+  last_login: string;
+  date_joined: string;
+  orders: Order[];
+};

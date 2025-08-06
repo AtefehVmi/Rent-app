@@ -1,11 +1,27 @@
+"use client";
+
 import GoldMemberIcon from "public/icons/diamonds.svg";
 import BasicMemberIcon from "public/icons/layers.svg";
 import BusinessMemberIcon from "public/icons/badge.svg";
 import TotalTopupCard from "./TotalTopupCard";
 import TripsDoneCard from "./TripsDoneCard";
 import ClientInfoCard from "./ClientInfoCard";
+import { useQuery } from "@tanstack/react-query";
+import { QUERY_KEYS } from "@/constants/keys";
+import { getUserDetails } from "@/services/api/user";
+import { usePathname } from "next/navigation";
+import { formatDate } from "@/constants/FormatDate";
 
 const ProfileDetails = () => {
+  const pathname = usePathname();
+  const id = pathname.split("/").pop();
+  const userId = Number(id);
+
+  const { data: user, isLoading } = useQuery({
+    queryKey: [...QUERY_KEYS.USERS, userId],
+    queryFn: () => getUserDetails(userId),
+  });
+
   const memebrTier = "Gold Memebr";
 
   return (
@@ -16,10 +32,21 @@ const ProfileDetails = () => {
             <div className="flex items-center gap-4">
               <div className="h-16 w-16 md:h-22 md:w-22 border-2 border-accent-100 rounded-full bg-gray-400"></div>
               <div className="md:pl-4.5">
-                <p className="text-gray-1100 text-lg font-medium">Sam Perry</p>
-                <p className="mt-1 text-gray-1000 text-sm">
-                  Samperry1998@gmail.com
-                </p>
+                {!isLoading ? (
+                  <p className="text-gray-1100 text-base md:text-lg font-medium">
+                    {user?.first_name || "-"} {user?.last_name || "-"}
+                  </p>
+                ) : (
+                  <div className="bg-gray-700 h-5 animate-pulse w-28 rounded" />
+                )}
+
+                {!isLoading ? (
+                  <p className="mt-1 text-gray-1000 text-xs md:text-sm">
+                    {user?.email || "-"}
+                  </p>
+                ) : (
+                  <div className="bg-gray-700 h-4 animate-pulse w-36 mt-1 rounded" />
+                )}
               </div>
             </div>
 
@@ -37,12 +64,16 @@ const ProfileDetails = () => {
 
               <div className="mt-3 flex items-center gap-1">
                 <p className="text-gray-900 text-xs">Sign up Date: </p>
-                <p className="text-gray-1100 text-xs">11 Jan 2025</p>
+                <p className="text-gray-1100 text-xs">
+                  {formatDate(user?.date_joined ?? "-")}
+                </p>
               </div>
 
               <div className="mt-3 flex items-center gap-1">
                 <p className="text-gray-900 text-xs">Last Active timestamp: </p>
-                <p className="text-gray-1100 text-xs">12 Jan 2025</p>
+                <p className="text-gray-1100 text-xs">
+                  {formatDate(user?.last_login ?? "-")}
+                </p>
               </div>
             </div>
           </div>
@@ -56,7 +87,11 @@ const ProfileDetails = () => {
         </div>
       </div>
 
-      <ClientInfoCard className="mt-5" />
+      <ClientInfoCard
+        data={user ?? null}
+        isLoading={isLoading}
+        className="mt-5"
+      />
     </>
   );
 };

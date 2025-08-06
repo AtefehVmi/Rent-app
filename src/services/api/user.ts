@@ -1,5 +1,5 @@
 import { PaginatedResponse } from "@/schema/base";
-import { User } from "@/schema/userSchema";
+import { User, UserDetails } from "@/schema/userSchema";
 import { instance } from "./instance";
 
 export async function getUsers(params?: {
@@ -9,4 +9,8 @@ export async function getUsers(params?: {
   return await instance.get(`/support/users/`, {
     params,
   });
+}
+
+export async function getUserDetails(id: number): Promise<UserDetails> {
+  return await instance.get(`/support/users/${id}/`);
 }

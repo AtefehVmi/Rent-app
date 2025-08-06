@@ -94,7 +94,7 @@ const UsersTable = ({
       id: "actions",
       header: () => null,
       cell: ({ row }) => {
-        const userId = row.original.user_id;
+        const userId = row.original.id;
 
         return (
           <div className="flex items-center gap-3">
