@@ -6,6 +6,13 @@ interface Documents {
   license: string;
   identification: string;
 }
+
+export interface Location {
+  id: number;
+  time: string;
+  driver: number;
+  location: { lat: number; lng: number };
+}
 export interface Driver {
   company: Company;
   id: number;

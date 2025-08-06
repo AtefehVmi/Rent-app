@@ -129,19 +129,6 @@ const DriverTable = ({
         </div>
       ),
     }),
-    columnHelper.accessor((row) => row.user.email, {
-      id: "email",
-      header: () => (
-        <p className="text-gray-1100 whitespace-nowrap font-medium text-xs">
-          Email
-        </p>
-      ),
-      cell: (info) => (
-        <div className="whitespace-nowrap">
-          <p className="text-sm text-black">{info.getValue()}</p>
-        </div>
-      ),
-    }),
     columnHelper.accessor((row) => row.user.phone_number, {
       id: "phone_number",
       header: () => (

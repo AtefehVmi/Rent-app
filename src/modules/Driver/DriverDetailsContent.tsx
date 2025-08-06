@@ -3,7 +3,7 @@
 import DriverInfoCard from "./DriverInfoCard";
 import { useQuery } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/constants/keys";
-import { getDriverDetails } from "@/services/api/driver";
+import { getDriverDetails, getDriverLocation } from "@/services/api/driver";
 import { usePathname } from "next/navigation";
 import DriverLocation from "./DriverLocation";
 import DriverProfile from "./DriverProfile";
@@ -20,13 +20,18 @@ const DriverDetailsContent = () => {
     queryFn: () => getDriverDetails(driverId),
   });
 
+  const { data: driverLocation } = useQuery({
+    queryKey: QUERY_KEYS.DRIVER_LOCATION,
+    queryFn: () => getDriverLocation(driverId),
+  });
+
   return (
     <>
       <div className="grid grid-cols-1 lg:grid-cols-18 gap-4 h-full">
         <div className="lg:col-span-10 h-full">
           <DriverProfile driver={driver || null} isLoading={isLoading} />
 
-          <DriverLocation className="" driver={driver || null} />
+          <DriverLocation className="" location={driverLocation || null} />
         </div>
 
         <DriverInfoCard

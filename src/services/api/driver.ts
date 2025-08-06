@@ -1,6 +1,6 @@
 import { PaginatedResponse } from "@/schema/base";
 import { instance } from "./instance";
-import { Driver } from "@/schema/driverSchema";
+import { Driver, Location } from "@/schema/driverSchema";
 
 export async function getDrivers(params?: {
   page: number;
@@ -25,4 +25,8 @@ export async function getDriverOrders(
   return await instance.get(`/support/drivers/${id}/orders/`, {
     params,
   });
+}
+
+export async function getDriverLocation(id: number): Promise<Location> {
+  return await instance.get(`/support/drivers/${id}/location/`);
 }

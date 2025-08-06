@@ -1,21 +1,27 @@
 "use client";
 
 import Map from "@/components/Map";
-import { Driver } from "@/schema/driverSchema";
+import { Location } from "@/schema/driverSchema";
 import cn from "@/utils/cn";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const DriverLocation = ({
-  driver,
+  location,
   className,
 }: {
-  driver: Driver | null;
+  location: Location | null;
   className?: string;
 }) => {
   const [locationData, setLocationData] = useState({
     lat: 0,
     lng: 0,
   });
+
+  useEffect(() => {
+    if (location?.location) {
+      setLocationData(location.location);
+    }
+  }, [location]);
 
   return (
     <div
