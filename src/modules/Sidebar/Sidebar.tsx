@@ -30,7 +30,10 @@ const Sidebar = ({ className }: { className?: string }) => {
                 href={item.href}
                 className={`flex items-center gap-2 px-[18px] py-2.5 cursor-pointer rounded-lg 
     ${
-      pathname.startsWith(item.href) ? "bg-primary-200" : "hover:bg-primary-200"
+      pathname === item.href ||
+      (item.href !== "/" && pathname.startsWith(item.href))
+        ? "bg-primary-200"
+        : "hover:bg-primary-200"
     }`}
               >
                 <item.src className="text-white" />

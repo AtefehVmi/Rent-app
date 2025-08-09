@@ -26,15 +26,15 @@ export default [
     src: driver,
   },
   {
-    text: "Tickets",
-    key: "tickets",
-    href: "/tickets",
-    src: tickets,
-  },
-  {
     text: "User List",
     key: "user",
     href: "/users",
     src: UserIcon,
+  },
+  {
+    text: "Tickets",
+    key: "tickets",
+    href: "/tickets",
+    src: tickets,
   },
 ];
