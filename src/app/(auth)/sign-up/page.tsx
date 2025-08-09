@@ -2,6 +2,7 @@
 
 import Button from "@/components/Button";
 import InputText from "@/components/Input";
+import PasswordInput from "@/components/PasswordInput";
 import PhoneInput from "@/components/PhoneInput";
 import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
@@ -105,7 +106,7 @@ const SignUpPage = () => {
               }}
             />
 
-            <InputText
+            <PasswordInput
               error={!!errors.password?.message}
               description={errors.password?.message}
               value={values.password}
@@ -124,7 +125,10 @@ const SignUpPage = () => {
             <div className="text-gray-1100 text-sm font-medium">
               Already have an account ?{" "}
               <Link href={"/login"}>
-                <button className="text-accent-100 text-gr underline underline-offset-2 cursor-pointer">
+                <button
+                  type="button"
+                  className="text-accent-100 text-gr underline underline-offset-2 cursor-pointer"
+                >
                   Login
                 </button>
               </Link>

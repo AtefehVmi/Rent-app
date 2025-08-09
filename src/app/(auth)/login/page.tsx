@@ -12,6 +12,7 @@ import { login } from "@/services/api/auth";
 import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
 import { clientStorage } from "@/utils/clientStorage";
+import PasswordInput from "@/components/PasswordInput";
 
 const loginSchema = z.object({
   email: z.email({ message: "Invalid email address" }),
@@ -79,7 +80,7 @@ const LoginPage = () => {
             className="w-full"
             placeholder="Enter Email"
           />
-          <InputText
+          <PasswordInput
             error={!!errors.password?.message}
             description={errors.password?.message}
             value={values.password}
