@@ -1,9 +1,9 @@
-import orderListIcon from "public/icons/order-list.svg";
+import orderListIcon from "public/icons/order.svg";
 import company from "public/icons/company.svg";
-import driver from "public/icons/user.svg";
+import driver from "public/icons/driver.svg";
 import tickets from "public/icons/ticket.svg";
-import UserIcon from "public/icons/user-filled.svg";
-import DashboardIcon from "public/icons/dashboard.svg";
+import UserIcon from "public/icons/user.svg";
+import DashboardIcon from "public/icons/home.svg";
 
 export default [
   { text: "Dashboard", key: "dashboard", href: "/", src: DashboardIcon },

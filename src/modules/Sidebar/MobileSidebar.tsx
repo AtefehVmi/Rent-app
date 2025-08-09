@@ -53,7 +53,9 @@ const MobileSidebar = ({ className, onClose, isOpen }: Props) => {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between py-2 px-5 border-b border-gray-1000">
-              <Logo className="my-3.25" />
+              <Link href={"/"}>
+                <Logo className="my-3.25" />
+              </Link>
               <button onClick={onClose} className="cursor-pointer">
                 <CrossIcon />
               </button>
