@@ -14,8 +14,9 @@ instance.interceptors.request.use(
         config.headers.Authorization = `Token ${process.env.NEXT_PUBLIC_TOKEN}`;
       }
     } else {
+      const token = clientStorage.getToken();
+
       if (process.env.NODE_ENV === "development") {
-        const token = clientStorage.getToken();
         if (token) {
           config.headers.Authorization = `Token ${token}`;
         } else {
