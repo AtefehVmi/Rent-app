@@ -3,8 +3,10 @@ import company from "public/icons/company.svg";
 import driver from "public/icons/user.svg";
 import tickets from "public/icons/ticket.svg";
 import UserIcon from "public/icons/user-filled.svg";
+import DashboardIcon from "public/icons/dashboard.svg";
 
 export default [
+  { text: "Dashboard", key: "dashboard", href: "/", src: DashboardIcon },
   {
     text: "Order List",
     key: "orders",

@@ -11,6 +11,7 @@ import useFetch from "@/hooks/useFetch";
 import { login } from "@/services/api/auth";
 import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
+import { clientStorage } from "@/utils/clientStorage";
 
 const loginSchema = z.object({
   email: z.email({ message: "Invalid email address" }),
@@ -45,7 +46,7 @@ const LoginPage = () => {
 
       const res = await loginFetch(payload);
       toast.success("Logged in successfully!");
-      localStorage.setItem("token", res?.token);
+      clientStorage.setToken(res.token);
       router.push("/");
       reset();
     } catch (error) {

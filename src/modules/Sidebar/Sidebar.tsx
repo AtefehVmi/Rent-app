@@ -18,9 +18,9 @@ const Sidebar = ({ className }: { className?: string }) => {
         className
       )}
     >
-      <div className="flex justify-center mt-8">
+      <Link href={"/"} className="flex justify-center mt-8">
         <Logo className="my-3.25" />
-      </div>
+      </Link>
 
       <nav className="px-[11px]">
         <ul className="mt-12 flex flex-col gap-1">
