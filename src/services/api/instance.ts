@@ -11,15 +11,15 @@ instance.interceptors.request.use(
   async function (config) {
     if (isServer()) {
       if (process.env.NODE_ENV === "development") {
-        config.headers.Authorization = `Token ${process.env.NEXT_PUBLIC_TOKEN}`;
+        config.headers.Authorization = `Bearer ${process.env.NEXT_PUBLIC_TOKEN}`;
       }
     } else {
       if (process.env.NODE_ENV === "development") {
         const token = clientStorage.getToken();
         if (token) {
-          config.headers.Authorization = `Token ${token}`;
+          config.headers.Authorization = `Bearer ${token}`;
         } else {
-          config.headers.Authorization = `Token ${process.env.NEXT_PUBLIC_TOKEN}`;
+          config.headers.Authorization = `Bearer ${process.env.NEXT_PUBLIC_TOKEN}`;
         }
       }
     }

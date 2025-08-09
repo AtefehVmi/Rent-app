@@ -24,6 +24,7 @@ export async function logout() {
 
   return await axios.post(
     `${process.env.NEXT_PUBLIC_API_BASEURL}/user/logout/`,
+    null,
     {
       headers: {
         Authorization: `Bearer ${token}`,
