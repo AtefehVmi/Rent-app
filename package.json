@@ -42,5 +42,8 @@
     "tailwindcss": "^4",
     "typescript": "^5"
   },
+  "overrides": {
+    "react-is": "19.1.0"
+  },
   "packageManager": "yarn@4.8.1+sha256.8c8cf7bef23cced7c138d0da3ea72d43d2626727f1ae309edb853c41ab18ef1c"
 }

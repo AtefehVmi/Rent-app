@@ -15,13 +15,10 @@ instance.interceptors.request.use(
       }
     } else {
       const token = clientStorage.getToken();
+      if (token) config.headers.Authorization = `Token ${token}`;
 
       if (process.env.NODE_ENV === "development") {
-        if (token) {
-          config.headers.Authorization = `Token ${token}`;
-        } else {
-          config.headers.Authorization = `Token ${process.env.NEXT_PUBLIC_TOKEN}`;
-        }
+        config.headers.Authorization = `Token ${process.env.NEXT_PUBLIC_TOKEN}`;
       }
     }
 
