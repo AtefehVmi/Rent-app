@@ -27,13 +27,17 @@ const StatCard: React.FC<Props> = ({ title, count, percent, chartData }) => {
                 ? "bg-[#198754]"
                 : percent < 0
                 ? "bg-danger"
-                : "bg-gray-1000"
+                : "bg-gray-900"
             )}
           >
             <div
               className={cn(
-                "rounded-2xl h-3 w-3",
-                percent > 0 ? "bg-[#2FA766]" : percent < 0 ? "bg-danger/25" : ""
+                "rounded-2xl h-3 w-3 flex items-center justify-center",
+                percent > 0
+                  ? "bg-[#2FA766]"
+                  : percent < 0
+                  ? "bg-[#EE4E5D]"
+                  : "bg-primary-100"
               )}
             >
               {percent > 0 ? (
@@ -41,7 +45,7 @@ const StatCard: React.FC<Props> = ({ title, count, percent, chartData }) => {
               ) : percent < 0 ? (
                 <ArrowIcon className="m-0.5 rotate-90" />
               ) : (
-                "-"
+                <p className="text-gray-1000">-</p>
               )}
             </div>
           </div>
@@ -49,10 +53,14 @@ const StatCard: React.FC<Props> = ({ title, count, percent, chartData }) => {
           <p
             className={cn(
               "text-[10px] font-semibold",
-              percent > 0 ? "text-[#2FA766]" : percent < 0 ? "text-danger" : ""
+              percent > 0
+                ? "text-[#2FA766]"
+                : percent < 0
+                ? "text-[#EE4E5D]"
+                : "text-gray-1000"
             )}
           >
-            {percent > 0 ? "+" : percent < 0 ? "-" : ""}
+            {percent > 0 ? "+" : ""}
             {percent}%
           </p>
         </div>

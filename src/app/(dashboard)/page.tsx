@@ -40,7 +40,7 @@ const HomePage = () => {
         <StatCard
           title="Current Active Trips"
           count={23}
-          percent={21}
+          percent={-21}
           chartData={CHART_DATA}
         />
         <StatCard
@@ -52,7 +52,7 @@ const HomePage = () => {
         <StatCard
           title="Current Active Users"
           count={23}
-          percent={21}
+          percent={0}
           chartData={CHART_DATA}
         />
       </div>
