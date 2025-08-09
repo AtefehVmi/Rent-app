@@ -66,7 +66,13 @@ const StatCard: React.FC<Props> = ({ title, count, percent, chartData }) => {
         </div>
       </div>
       <AreaLineChart
-        tooltipColor=""
+        tooltipColor={
+          percent > 0
+            ? "bg-[#0AA37F]/15"
+            : percent < 0
+            ? "bg-[#EE4E5D]/15"
+            : "bg-[#C8C8C8]/15"
+        }
         data={chartData}
         color={percent > 0 ? "#198754" : percent < 0 ? "#DC3545" : "#929292"}
       />
