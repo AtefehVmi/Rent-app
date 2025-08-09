@@ -13,14 +13,12 @@ instance.interceptors.request.use(
       if (process.env.NODE_ENV === "development") {
         config.headers.Authorization = `Token ${process.env.NEXT_PUBLIC_TOKEN}`;
       }
-      // see: https://github.com/vercel/next.js/issues/49757
-      const cookies = await import("next/headers");
-      const headers = await cookies.headers();
-      config.headers.Cookie = headers.get("Cookie");
     } else {
       if (process.env.NODE_ENV === "development") {
         const token = clientStorage.getToken();
         if (token) {
+          config.headers.Authorization = `Token ${token}`;
+        } else {
           config.headers.Authorization = `Token ${process.env.NEXT_PUBLIC_TOKEN}`;
         }
       }
