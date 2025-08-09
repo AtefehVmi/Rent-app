@@ -1,3 +1,4 @@
+import ActiveOrdersTable from "@/modules/Dashboard/ActiveOrdersTable";
 import OnlineDriversMap from "@/modules/Dashboard/OnlineDriversMap";
 import StatCard from "@/modules/Dashboard/StatCard";
 
@@ -58,6 +59,8 @@ const HomePage = () => {
 
       <div className="grid grid-cols-2 gap-4 mt-6">
         <OnlineDriversMap />
+
+        <ActiveOrdersTable />
       </div>
     </div>
   );

@@ -2,12 +2,14 @@ import { useEffect, useState } from "react";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import NativeSelect from "@mui/material/NativeSelect";
 import ChevronRightIcon from "public/icons/chevron-right.svg";
+import cn from "@/utils/cn";
 
 interface PaginationProps {
   limit: number;
   offset: number;
   totalCount?: number;
   isDataAvailable: boolean;
+  className?: string;
 }
 
 const Pagination = ({
@@ -15,6 +17,7 @@ const Pagination = ({
   offset,
   totalCount,
   isDataAvailable,
+  className,
 }: PaginationProps) => {
   const router = useRouter();
   const pathname = usePathname();
@@ -144,7 +147,7 @@ const Pagination = ({
   };
 
   return (
-    <div className="flex flex-row-reverse pb-8 pt-10">
+    <div className={cn("flex flex-row-reverse pb-8 pt-10", className)}>
       <div className="flex items-center gap-12 text-[#B9B9B9]">
         <div className="text-xs">
           <span className="px-2.5">Items per page: </span>

@@ -17,7 +17,7 @@ const OnlineDriversMap = () => {
       <Map
         location={location}
         setLocation={setLocation}
-        className="p-5 w-full h-[220px] md:h-[410px]"
+        className="p-5 w-full h-[220px] md:h-[450px]"
       />
     </div>
   );
