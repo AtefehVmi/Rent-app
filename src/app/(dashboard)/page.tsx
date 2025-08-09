@@ -1,3 +1,4 @@
+import OnlineDriversMap from "@/modules/Dashboard/OnlineDriversMap";
 import StatCard from "@/modules/Dashboard/StatCard";
 
 const CHART_DATA = [
@@ -53,6 +54,10 @@ const HomePage = () => {
           percent={21}
           chartData={CHART_DATA}
         />
+      </div>
+
+      <div className="grid grid-cols-2 gap-4 mt-6">
+        <OnlineDriversMap />
       </div>
     </div>
   );
