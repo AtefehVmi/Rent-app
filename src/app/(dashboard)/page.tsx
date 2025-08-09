@@ -36,7 +36,7 @@ const CHART_DATA = [
 const HomePage = () => {
   return (
     <div>
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <StatCard
           title="Current Active Trips"
           count={23}
@@ -57,7 +57,7 @@ const HomePage = () => {
         />
       </div>
 
-      <div className="grid grid-cols-2 gap-4 mt-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-6">
         <OnlineDriversMap />
 
         <ActiveOrdersTable />
