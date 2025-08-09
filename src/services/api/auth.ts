@@ -27,7 +27,7 @@ export async function logout() {
     null,
     {
       headers: {
-        Authorization: `Bearer ${token}`,
+        Authorization: `Token ${token}`,
       },
     }
   );
