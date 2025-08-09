@@ -1,17 +1,29 @@
+"use client";
+
 import React from "react";
 import { Area, AreaChart, ResponsiveContainer, Tooltip } from "recharts";
 
-const AreaLineChart = ({ data, color }: { data: any[]; color: string }) => {
+const AreaLineChart = ({
+  data,
+  color,
+  tooltipColor = "text-[#C8C8C8]/75",
+}: {
+  data: any[];
+  color: string;
+  tooltipColor: string;
+}) => {
   return (
-    <ResponsiveContainer width="100%" height="100%">
+    <ResponsiveContainer width={190} height={64}>
       <AreaChart data={data}>
-        <defs>
-          <linearGradient id="customColor" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="5%" stopColor={color} stopOpacity={0.8} />
-            <stop offset="95%" stopColor={color} stopOpacity={0} />
-          </linearGradient>
-        </defs>
-        <Tooltip />
+        <Tooltip
+        // style={{
+        //   padding: "5px 10px",
+        //   borderRadius: 4,
+        //   color: "#000",
+        //   boxShadow: "none",
+        //   pointerEvents: "none",
+        // }}
+        />
         <Area
           type="monotone"
           dataKey="usage"

@@ -56,14 +56,14 @@ const LoginPage = () => {
   const values = watch();
 
   return (
-    <form
-      onSubmit={handleSubmit(onSubmit)}
-      className="flex items-center h-screen"
-    >
+    <div className="flex items-center h-screen">
       <div className="w-[560px] mx-auto">
         <LogoIcon />
 
-        <div className="mt-12 flex flex-col gap-6">
+        <form
+          onSubmit={handleSubmit(onSubmit)}
+          className="mt-12 flex flex-col gap-6"
+        >
           <p className="text-black font-bold text-lg">Welcome back!</p>
 
           <InputText
@@ -97,7 +97,10 @@ const LoginPage = () => {
             <div className="text-gray-1100 text-sm font-medium">
               Don’t have an account?{" "}
               <Link href={"/sign-up"}>
-                <button className="text-accent-100 text-gr underline underline-offset-2 cursor-pointer">
+                <button
+                  type="button"
+                  className="text-accent-100 text-gr underline underline-offset-2 cursor-pointer"
+                >
                   Sign up
                 </button>
               </Link>
@@ -107,9 +110,9 @@ const LoginPage = () => {
               Log in
             </Button>
           </div>
-        </div>
+        </form>
       </div>
-    </form>
+    </div>
   );
 };
 export default LoginPage;
