@@ -23,6 +23,10 @@ const Navbar = ({ className }: { className?: string }) => {
       orders: "Order’s List",
     };
 
+    if (segments.length === 0) {
+      return "Dashboard";
+    }
+
     if (segments.length > 0) {
       const root = segments[0];
       const baseTitle =

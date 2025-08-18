@@ -13,6 +13,7 @@ type Props = {
 const StatCard: React.FC<Props> = ({ title, count, percent, chartData }) => {
   return (
     <div className="relative bg-primary-50 rounded-lg p-4 flex items-end justify-between overflow-hidden">
+      <div className="bg-[#D5D5D51F] w-48 h-48 rounded-full absolute -top-24 -right-24"></div>
       <div className="bg-[#D5D5D533] w-32 h-32 rounded-full absolute -top-16 -right-16"></div>
 
       <div>
