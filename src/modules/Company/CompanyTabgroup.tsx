@@ -5,9 +5,6 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useMemo } from "react";
 import CompanyDetailsContent from "./CompanyDetialsContent";
 import ActiveDriversContent from "./ActiveDriversContent";
-import { QUERY_KEYS } from "@/constants/keys";
-import { getCompaniesList } from "@/services/api/company";
-import { useQuery } from "@tanstack/react-query";
 import VehiclesTab from "./VehiclesTab";
 import CompanyOrdersTab from "./CompanyOrdersTab";
 

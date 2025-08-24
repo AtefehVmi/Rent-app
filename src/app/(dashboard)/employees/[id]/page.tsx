@@ -1,4 +1,6 @@
+import EmployeeTabGroup from "@/modules/Employee/EmployeeTabGroup";
+
 const EmployeeDetailsPage = () => {
-  return <div>details</div>;
+  return <EmployeeTabGroup />;
 };
 export default EmployeeDetailsPage;
