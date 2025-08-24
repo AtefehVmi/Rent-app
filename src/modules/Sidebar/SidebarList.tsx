@@ -4,6 +4,7 @@ import driver from "public/icons/driver.svg";
 import tickets from "public/icons/ticket.svg";
 import UserIcon from "public/icons/user.svg";
 import DashboardIcon from "public/icons/home.svg";
+import EmployeeIcon from "public/icons/employees.svg";
 
 export default [
   { text: "Dashboard", key: "dashboard", href: "/", src: DashboardIcon },
@@ -32,9 +33,15 @@ export default [
     src: UserIcon,
   },
   {
-    text: "Tickets",
-    key: "tickets",
-    href: "/tickets",
-    src: tickets,
+    text: "Employee List",
+    key: "employee",
+    href: "/employees",
+    src: EmployeeIcon,
   },
+  // {
+  //   text: "Tickets",
+  //   key: "tickets",
+  //   href: "/tickets",
+  //   src: tickets,
+  // },
 ];

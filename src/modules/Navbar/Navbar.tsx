@@ -21,6 +21,7 @@ const Navbar = ({ className }: { className?: string }) => {
       drivers: "Driver’s List",
       companys: "Company’s List",
       orders: "Order’s List",
+      employees: "Employee’s List",
     };
 
     if (segments.length === 0) {
