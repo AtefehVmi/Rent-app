@@ -3,7 +3,7 @@ import Heading from "@/modules/Shared/Heading";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Employee List | Vanmanoo",
+  title: "Employee List | Project",
 };
 
 const UsersPage = () => {

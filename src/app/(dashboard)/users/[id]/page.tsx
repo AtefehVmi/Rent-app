@@ -2,7 +2,7 @@ import UserDetailTabgroup from "@/modules/User/UserDetailTabgroup";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "User Details | Vanmanoo",
+  title: "User Details | Project",
 };
 
 const UserDetailsPage = () => {

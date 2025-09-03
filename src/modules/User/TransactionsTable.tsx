@@ -218,7 +218,7 @@ const TransactionsTable = ({
           const url = URL.createObjectURL(blob);
           const link = document.createElement("a");
           link.href = url;
-          link.download = `Vanmanoo_transaction.txt`;
+          link.download = `Project_transaction.txt`;
           link.click();
           URL.revokeObjectURL(url);
         }

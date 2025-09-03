@@ -2,7 +2,7 @@ import CompanyTabgroup from "@/modules/Company/CompanyTabgroup";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Company Details | Vanmanoo",
+  title: "Company Details | Project",
 };
 
 const CompanyDetails = () => {

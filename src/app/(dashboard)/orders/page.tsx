@@ -2,7 +2,7 @@ import OrdersTabGroup from "@/modules/Orders/OrdersTabGroup";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Order List | Vanmanoo",
+  title: "Order List | Project",
 };
 
 const OrdersPage = () => {

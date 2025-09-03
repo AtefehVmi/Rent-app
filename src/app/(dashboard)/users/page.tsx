@@ -3,7 +3,7 @@ import UsersTable from "@/modules/User/UserTable";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "User List | Vanmanoo",
+  title: "User List | Project",
 };
 
 const UsersPage = () => {
